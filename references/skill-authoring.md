@@ -32,6 +32,7 @@ Write only from what you read. Prefer repo-local facts; use **web search** only 
 | `DEVLOG.md` | Human | Chinese update log — **required**; newest entry first, one entry per meaningful update — § Update log |
 | `kind.txt` | Agent | Rewrite policy: one line `演进` or `底本` — § Skill kind |
 | `<agent>-spec.md` | Agent | Optional, **only on that agent app's branch** of the skill repo: the part only that app understands. Indexed from `SKILL.md` by the naming rule alone — see § Agent-specific spec file |
+| `memory/` | Agent | Experience records of an evolving skill — § Experience records |
 | `examples/` | Both | Layer-3 cases (see **Three layers**) |
 | `scripts/` | Agent / local | Bound to flags / SKILL actions |
 
@@ -355,6 +356,28 @@ Must have a written update mechanism (how observation becomes a write). After ea
 ### Base-text kind — no spontaneous rewrite
 
 Do not add a learn-from-runs or agent-driven rewrite loop. Source-change updates still need one-line **依据** naming the source. Other writes only when the user directly commands them.
+
+## Experience records (`memory/`)
+
+Applies to evolving skills (`kind.txt` = `演进`) that accumulate experience from use. Every such skill stores it the same way, so any agent finds it without learning a new layout (Jeffrey 2026-11-29).
+
+**Which skill.** Experience goes into the skill whose work it improves: what it is about decides the home, not where it was noticed. Experience that fits no skill is not a skill record (`content-boundaries.md`).
+
+**Where.** `memory/` in that skill's root, one file per kind of experience, named by the kind: `tendencies.md` (preferences), `pitfalls.md` (right or wrong), or a name for the subject (for example `estimates.md`).
+
+**File layout.**
+
+1. Title and one line saying what the file records.
+2. `## Distilled` — the table or short list distilled from the log; consult it first; empty until the log supports one.
+3. `## Log` — entries appended at the end.
+
+**Entry layout.** `### <short title>`, then bold-labelled fields: **Applies to**, the fields that kind needs (defined in the owning skill's update reference), and **Logged** (date) last.
+
+**Content.** Entries are generic: task kind, observation, numbers. Project names, file paths, accounts and other machine- or person-specific values stay out.
+
+**Using it.** Before the work the records cover, read `## Distilled`, then matching log entries. After the work, append what it showed; distil into `## Distilled` when the log shows a pattern.
+
+**Must:** one `memory/` layout across skills, and the owning skill's update reference and hub file index name each file. **Must not:** keep a skill's experience in a second location. *(← Must: one layout, one home)*
 
 ## Synchronize companion files on create/update
 
