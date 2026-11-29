@@ -295,7 +295,7 @@ Skill frontmatter = control plane. The README tells the person how they invoke t
 | **条件自动** | Often `disable-model-invocation: true` + AGENTS；**or** omit disable and rely on `description` match | If AGENTS path: add pointer |
 | **常驻 / 默认** | **Omit** `disable-model-invocation`；`description` 写清常驻意图 | Optional |
 
-Defaults if unanswered: **ask** — do not guess. Current set: **`jeffrey-agent-workflow-skill`** → **常驻 / 默认**（description）；**`jeffrey-ue-dev-skill`**（UE 唯一入口，域内容在其 `modules/`）→ **条件自动**（`AGENTS.md` + `disable-model-invocation: true`）；**`jeffrey-agent-check-skill`** → **条件自动 / 相关内容触发**（description：创建、修改、审阅或使用 skill、插件（含 customize）、MCP、记忆、项目规则、应用规格时加载并先检查；挂载后整条对话生效。Jeffrey 2026-11-21 由常驻改为内容触发——常驻式描述被模型当可选噪声，实测不挂载）。
+Defaults if unanswered: **ask** — do not guess. Current set: **`jeffrey-agent-workflow-skill`** → **常驻 / 默认**（description）；**`jeffrey-ue-dev-skill`**（UE 唯一入口，域内容在其 `modules/`）→ **条件自动**（`AGENTS.md` + `disable-model-invocation: true`）；**`jeffrey-agent-check-skill`** → **条件自动 / 相关内容触发**（description：创建、修改、审阅或使用 skill、插件（含 customize）、MCP、记忆、项目规则、应用规格时加载并先检查；挂载后整条对话生效；Jeffrey 2026-11-21 定为内容触发）。
 
 ## Partial read (skills & rules → context/cache)
 
