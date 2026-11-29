@@ -248,7 +248,7 @@ Project skills (a skill that lives in a project, not in that default skills path
 
 Every skill answers to the names the user actually says. This skill owns that rule for all skills.
 
-1. **Ask the user for the 叫法 first**, before writing the skill. Use the names he gives.
+1. **Ask the user for the 叫法 first**, before writing the skill. Use the names the user gives.
 2. **Record them only in the YAML `description` of that skill’s own `SKILL.md`.** The agent app matches skills from `description`, so every spoken name goes there; that lets a Chinese-only invoke load the skill. The body needs no separate names section.
 3. **To look up a skill’s 叫法, open the `description` in its `SKILL.md`.** Product `AGENTS.md` files and `.mdc` files point at the skill and leave the name catalog to `SKILL.md`.
 
@@ -262,7 +262,7 @@ Every skill answers to the names the user actually says. This skill owns that ru
 | Everything else: `SKILL.md`, `references/`, `examples/`, headings, body | English |
 
 - The YAML `description` is English and also carries the skill’s spoken names (which may be Chinese) — § Spoken names.
-- Speak to the user in his language in conversation; the table above governs files only.
+- Speak to the user in their language in conversation; the table above governs files only.
 - A language violation is **must-fix** at both depths: the quick check (before use) and the full check (before update) both verify this table — `agent-check.md` § Depth.
 - A product / project repo (not a skill) follows its own file rules in `jeffrey-agent-workflow-skill` § Projects.
 

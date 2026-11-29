@@ -1,13 +1,18 @@
 # DEVLOG
 
+## 2026-11-29 17:40 +08
+- 改了什么：正文、两份 README 和更新日志里仍指用户的「他、他的、him、his」改成中性写法（英文用 they/their，容易歧义处直接写 the user；中文写「用户」「用户的」），共十处。
+- 为何：用户 2026-11-29 要求改成中性写法。
+- 涉及：`DEVLOG.md`、`references/memory-norms.md`、`references/agent-check.md`、`references/content-boundaries.md`、`references/skill-authoring.md`；无 `##` 标题改动。
+
 ## 2026-11-29 17:10 +08
-- 改了什么：全文去掉人名：把正文、两份 README 和更新日志里指代使用者的「Jeffrey」改成「用户」（英文写 the user），日期署名只留日期；脚本里的一处说明同步。技能文件夹名、仓库名、网址等标识符不动。引用工作流程技能「Asking Jeffrey」一节的两处，随该节改名为「Asking the user」。
-- 为何：用户 2026-11-29 要求所有技能和配置里不写他本人或其他人的名字。
+- 改了什么：全文去掉人名：把正文、两份 README 和更新日志里指代使用者的人名改成「用户」（英文写 the user），日期署名只留日期；脚本里的一处说明同步。技能文件夹名、仓库名、网址等标识符不动。引用工作流程技能里那一节的两处，随该节标题改名为「Asking the user」。
+- 为何：用户 2026-11-29 要求所有技能和配置里不写用户本人或其他人的名字。
 - 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`、`scripts/run_agent_check.py`、`references/` 下七个文件；无 `##` 标题改动；`kind.txt` 不变。
 
 ## 2026-11-29 17:00 +08
 - 改了什么：`references/skill-authoring.md` § Loose where judgment is needed, tight where it is not 里，「逐处问一句」改成「自己判断这一处要不要根据实际情况判断，拿不准再问用户」；这一节里不再出现人名（标题的日期署名去掉，「<人名>的决定」改成「用户的决定」）。两份 README 的对应句子同步。
-- 为何：用户 2026-11-29 指出：判断「要不要按实际情况判断」是写技能的人自己的事，不该每处都问他，只在拿不准时才问；并要求技能正文里不写他的名字。
+- 为何：用户 2026-11-29 指出：判断「要不要按实际情况判断」是写技能的人自己的事，不该每处都问用户，只在拿不准时才问；并要求技能正文里不写用户的名字。
 - 涉及：`references/skill-authoring.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；节标题的括号署名去掉，被引的标题主体未改，关联记录不改。
 
 ## 2026-11-29 16:05 +08
@@ -27,7 +32,7 @@
 
 ## 2026-11-29 15:20 +08
 - 改了什么：`references/skill-authoring.md` 在「正向、反向写法」一节之后新增 § Leave the model's autonomy alone：写 skill 默认不限制模型自主性，只写要什么结果、有什么边界、怎么算做对；只有两种情况可以写死步骤（步骤特别确定且基本不改；步骤很多或流程很长、不按固定顺序就容易漏或跑偏）；写死的步骤要能说出属于哪一种，为了结果稳定、省检查、以防万一都不算；边界照常可写。节末加一项需人判断的检查项：限制模型做法却说不出属于哪种例外的步骤，标出来交用户决定。`agent-check.md` § Domains 的 skill 一行补指向，关联记录和两份 README 同步。
-- 为何：用户 2026-11-29 裁定：大模型的价值在自主性，不能为了要稳定结果就把它限制死；这条适用于所有 skill，要写进写作规范，并把所有个人 skill 按它过一遍。「特别长」经他确认包含「步骤多、顺序乱了会漏」和「流程长、做到一半会偏」两种。
+- 为何：用户 2026-11-29 裁定：大模型的价值在自主性，不能为了要稳定结果就把它限制死；这条适用于所有 skill，要写进写作规范，并把所有个人 skill 按它过一遍。「特别长」经用户确认包含「步骤多、顺序乱了会漏」和「流程长、做到一半会偏」两种。
 - 涉及：`references/skill-authoring.md`、`references/agent-check.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 `##` 标题改名；`kind.txt` 不变；其他个人 skill 的逐个检查另行进行。
 
 ## 2026-11-29 18:20 +08
@@ -87,7 +92,7 @@
 
 ## 2026-11-22 00:35 +08
 - 改了什么：新增跨域分派器 `references/content-boundaries.md`：四种家（技能、用户级 AGENTS.md、项目规则、自动记忆——记忆与 Memory 是同一机制的两个作用域）的加载模型表（技能按描述触发挂载、用户级 AGENTS.md 每会话全文注入、项目规则进项目即注入、记忆只注入索引正文按需读），四步决策树（不持久→不记；事实→记忆用户级／项目级，决策语言事实归档案；指令→项目规则／用户级 AGENTS.md／应用专属归属／对应技能，先分类再确认；一句含事实＋指令→拆开各归其家），事实与指令的判别试金石（「我偏好X」是事实、「以后都要X」是指令），冲突优先级（项目内项目规则覆盖技能、技能规则压记忆复述、用户级 AGENTS.md 只管配置目录）。`SKILL.md` 路由表加行、frontmatter 触发词补 内容边界／记到哪／该写进哪个；`references/hub-norms.md` 文件索引加行；`references/cross-reference.md` 新增本文件组并给 memory-norms 组补被引行；两份 README 功能条各加一条。
-- 为何：用户 2026-11-21：要在检查技能拟定记忆、AGENTS.md、SKILL、Memory 的边界——用户提出值得记录的内容时能依规则判定写成哪一个，定好给他看，并说明这几个东西 agent 怎么调用。
+- 为何：用户 2026-11-21：要在检查技能拟定记忆、AGENTS.md、SKILL、Memory 的边界——用户提出值得记录的内容时能依规则判定写成哪一个，定好给用户看，并说明这几个东西 agent 怎么调用。
 - 涉及：`references/content-boundaries.md`（新建）、`SKILL.md`、`references/hub-norms.md`、`references/cross-reference.md`、两份 README、`DEVLOG.md`。草案留本地待用户审。
 
 ## 2026-11-22 00:10 +08

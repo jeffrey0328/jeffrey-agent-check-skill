@@ -19,7 +19,7 @@ Four homes: **Skill**, **user-level AGENTS.md** (agent config home), **project r
    - Shared procedure, workflow, or domain method → the owning skill; shared operating rules → `jeffrey-agent-workflow-skill`. Rule-vs-Skill triage and the user's confirmation come first (§ Rule vs Skill triage below).
 4. **Both fact and directive in one statement?** Split: the directive to its skill/rule home, the fact as a one-line pointer in the profile. Full content lives in exactly one home (`memory-norms.md` § Write, single home).
 
-Fact-vs-directive test: 「我偏好 X」/「我看重 X」 describes him → fact (memory). 「以后都要 X」/「不要 Y」 instructs the agent → directive (skill/rule). Skill-vs-rule ambiguity: the two core tests in § Rule vs Skill triage. When genuinely unsure, ask the user on a card.
+Fact-vs-directive test: 「我偏好 X」/「我看重 X」 describes the user → fact (memory). 「以后都要 X」/「不要 Y」 instructs the agent → directive (skill/rule). Skill-vs-rule ambiguity: the two core tests in § Rule vs Skill triage. When genuinely unsure, ask the user on a card.
 
 **One kind, one skill (2026-11-22):** the same content or same-kind content never lives in two skills — the owning skill carries it, every other skill points to it. A relevant skill is attached in the conversation anyway, so restating it elsewhere adds nothing. Restate only when the content must stand alone without the owning skill attached (rare); the default is a pointer.
 
