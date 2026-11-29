@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 11:20 +08
+- 改了什么：偏好记录里「不加说明性小字」一条去掉指向 `jeffrey-web-dev-skill` hub-norms 的尾巴，偏好本身保留。
+- 为何：该技能已改名为 `jeffrey-product-dev-skill`，且其中「安静界面」硬规则被 Jeffrey 删除（2026-11-29），原指向已失效；偏好是否保留仍待 Jeffrey 裁定。
+- 涉及：`references/preferences.md`、`DEVLOG.md`。
+
 ## 2026-11-24 13:45 +08
 - 改了什么：命名禁令加「外部命令行派单目标」豁免。`references/skill-authoring.md` § Agent-app names 末尾新增豁免段：被禁名称作为 agent 代跑的外部命令行派单目标（命令、启动器/配置路径、模型键）时是工具标识符，可出现在记录该派单流程的共享文件（家：jeffrey-agent-workflow-skill `references/external-cli-dispatch.md`）；流程仍须任何代理照做即可，宿主应用命名与宿主专属流程进共享文件依旧禁止。`references/content-boundaries.md` § Judging agent-specific content 试金石后新增「派单目标命名不是宿主命名」段：归属测试 1／5 指宿主应用，不指被派单的工具。`scripts/run_agent_check.py`：NAME_EXCEPTION 加 `external-cli-dispatch`，新增 NAME_EXEMPT_FILES 跳过派单流程文件本身的名称检查。
 - 为何：Jeffrey 2026-11-24 指示把 Cursor／Claude Code／Codex 派单流程迁进工作流程 skill 共享部分，选定共享参考文件落点；原禁令使这些名称无法进共享文件，先加豁免再迁移。
