@@ -6,7 +6,7 @@ Records **who references each tracked file** and whether the reference is to the
 
 ## Maintenance rule (required)
 
-- **Before editing** any file listed below (rename, move, delete, or rename/remove a `##` / `§` heading that appears in the Scope column), **read this record first** and update every listed referencer. Fixed on purpose (settled protocol, Jeffrey 2026-11-29): the record is the only complete map of referencers, so reading it first is the one reliable way to find them all.
+- **Before editing** any file listed below (rename, move, delete, or rename/remove a `##` / `§` heading that appears in the Scope column), **read this record first** and update every listed referencer.
 - **After editing**, keep this record in sync.
 - **Scope of tracking:** all `references/*.md`, `examples/*`, `scripts/*`, and `kind.txt`. `SKILL.md` / `README.md` / `README-EN.md` appear as **referencers** only.
 
@@ -33,7 +33,7 @@ Records **who references each tracked file** and whether the reference is to the
 |---------------|------|
 | `SKILL.md` Route「Create/update Skill」+ Always「Authoring」| whole file + § Install prompt + § Global skill id + § Agent-specific spec file |
 | `hub-norms.md` File index + Must + DoD | whole file + § File roles / § Spoken names / § Language / § Update log / § Global skill id / § Agent-specific spec file |
-| `agent-check.md` § Domains | whole file + § Leave the model's autonomy alone |
+| `agent-check.md` § Domains | whole file + § Loose where judgment is needed, tight where it is not |
 | `plugin-norms.md` § Structure | § Agent-app names + whole file (bundled skills) |
 | `project-norms.md` § Check list | § Positive / negative norms |
 | `rule-norms.md` § Which home + § Check list | § Agent-specific spec file + § Positive / negative norms |

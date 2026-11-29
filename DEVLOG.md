@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 16:05 +08
+- 改了什么：`references/skill-authoring.md` 把「默认不限制模型自主性、只有两种例外可写死」重写为 § Loose where judgment is needed, tight where it is not：写 skill 时逐处问「这一处要不要根据实际情况判断」。要判断的地方只写结果、边界、怎么算做对，不规定做法，也不内置现成答案（模板库、案例库、对照表、「情况类似就照搬」）；不需要判断、结果是定的地方，写得很具体、一步一步写清楚；边界两种地方都写。检查项改为：要判断的地方规定了做法或内置了现成答案、该写具体的地方写得含糊，都标出来交 Jeffrey 决定。`agent-check.md`、`cross-reference.md`、两份 README 同步；并删掉上一条写进关联记录维护规则里的「特意写死」理由句。
+- 为何：Jeffrey 2026-11-29 澄清了自主性的真正含义：只有需要根据实际情况判断的地方才要留给模型；不需要判断的流程反而要写得具体，流程本身有必要。上一版把所有流程都当成要放宽的对象，范围写宽了。上一条「读参考文件读任务需要的」仍然成立，读哪些文件看任务而定，属于要判断。
+- 涉及：`references/skill-authoring.md`、`references/agent-check.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；节标题改名，关联记录里被引的标题已同步；`kind.txt` 不变。
+
 ## 2026-11-29 15:40 +08
 - 改了什么：`references/skill-authoring.md` § Partial read 去掉「只读一个参考文件、先搜标题再按行读」的做法规定，改成只写要的结果（上下文里只放任务需要的内容）；§ Thin hub 表里「只读一个匹配的参考文件」改成「读任务需要的」；`SKILL.md` 路由说明和 `references/agent-check.md` 流程第 2 步同步改成同样的说法。
 - 为何：按新原则（默认不限制模型自主性）检查个人技能时，Jeffrey 2026-11-29 裁定这类读法规定放宽成只写结果；这里是源头，其他技能的同类说法照它改。
