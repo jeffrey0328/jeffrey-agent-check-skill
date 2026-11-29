@@ -35,6 +35,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `hub-norms.md` File index + Must + DoD | whole file + § File roles / § Spoken names / § Language / § Update log / § Global skill id / § Agent-specific spec file |
 | `agent-check.md` § Domains | whole file + § Loose where judgment is needed, tight where it is not + § Person names |
 | `plugin-norms.md` § Structure | § Agent-app names + whole file (bundled skills) |
+| `memory-norms.md` § Check list | § Person names |
 | `project-norms.md` § Check list | § Positive / negative norms |
 | `rule-norms.md` § Which home + § Check list | § Agent-specific spec file + § Positive / negative norms |
 | `preferences.md` § Skill shape & language | § Skill kind |

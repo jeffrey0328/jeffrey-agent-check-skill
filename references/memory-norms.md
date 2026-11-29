@@ -29,6 +29,7 @@ Auto-memory (user scope and project scope) is written and read per the current a
 | Freshness | Entries naming files/functions/flags verified against current state; stale entries updated or marked |
 | Secrets / machine values | None in synced memory content |
 | Scope | User-scope facts in user memory; project facts in project memory; no cross-scope duplication |
+| Person names | No person's name in an entry, its title or its file name; the person is "the user" (「用户」); identifiers that already carry a name (a skill id, a repository name, a URL) are exempt — `skill-authoring.md` § Person names |
 
 Quick check (before use): the entry’s factual claims verified against current state; index link resolves.
 
@@ -36,9 +37,11 @@ Quick check (before use): the entry’s factual claims verified against current 
 
 - Verify a memory’s factual claims against current files before recommending or acting on them.
 - Keep each scope’s index and topic files in sync.
+- Write the person as "the user" (「用户」), with neutral pronouns, and name no one in an entry, its title or its file name.
 - Trust current observation over a conflicting memory, and update the entry.
 
 ## Must not
 
 - Store conversation-only state in memory. *(← Must: memory holds cross-conversation facts; plans/tasks hold the rest)*
 - Act on a memory-named path or symbol without verifying it exists now. *(← Must: verify before acting)*
+- Put a person's name in a memory entry, its title or its file name. *(← Must: "the user", neutral pronouns)*
