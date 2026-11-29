@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 11:20 +08
+- 改了什么：偏好记录里「不加说明性小字」一条去掉指向 `jeffrey-web-dev-skill` hub-norms 的尾巴，偏好本身保留。
+- 为何：该技能已改名为 `jeffrey-product-dev-skill`，且其中「安静界面」硬规则被 Jeffrey 删除（2026-11-29），原指向已失效；偏好是否保留仍待 Jeffrey 裁定。
+- 涉及：`references/preferences.md`、`DEVLOG.md`。
+
 ## 2026-11-28 15:18 +08
 - 改了什么：`references/preferences.md` § Working style 提问卡片那条把「合并成一轮」改成「一张卡只问一件事」，指针仍指向工作流程 skill 的提问规则。
 - 为何：Jeffrey 2026-11-28 把提问卡片改成一张卡只问一件事，偏好页若仍写合并一轮会和现行规则打架。

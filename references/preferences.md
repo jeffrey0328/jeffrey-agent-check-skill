@@ -34,7 +34,7 @@ The second half of the check standard (the first half is the current agent appâ€
 
 ## Product & UI taste
 
-- No helper captions or process-restating microcopy unless Jeffrey asks; follow `jeffrey-web-dev-skill` hub-norms for web UI.
+- No helper captions or process-restating microcopy unless Jeffrey asks.
 - Projects keep a Chinese `README.md` with an English `README-EN.md` companion and a Chinese `DEVLOG.md`: `jeffrey-agent-workflow-skill` Â§ Projects.
 
 ## Adding a preference
