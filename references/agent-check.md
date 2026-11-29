@@ -32,7 +32,7 @@ A check reads the current app’s spec for that content type first (the same spe
 ## Flow
 
 1. Resolve the target(s): one item, one domain, or all five. Skills root = the current agent app’s default personal-skills path; skip non-skill dirs (`logs`, `scripts`, `.git`, dot-names).
-2. Read the matched norms file(s) — one per domain, partial-read by `##` when long. Read `preferences.md` once per full check.
+2. Read the norms file(s) the checked domains need, and `preferences.md` for a full check.
 3. Run the checks at the required depth. **Script first:** run `python scripts/run_agent_check.py --depth quick|full [--json] [target …]` (this skill's `scripts/`) for the scriptable checks — structure, id, pointers, machine-local values, file language, README pair shape, DEVLOG presence and language. The agent judges the script's `review` findings and everything it does not cover. When a new repeatable check is discovered, add it to this script (or the owning skill's `scripts/` for domain-specific checks) instead of writing chat-only code. Verify claims against the files as they are now (a memory or a rule may be stale).
 4. **Must-fix found:** fix it before proceeding with the use/update (rename leftovers, broken pointers, missing required files, machine-local values in committed content, id mismatch, file language against the norms). Fixes follow the norms files and the git workflow of `jeffrey-agent-workflow-skill`.
 5. **Preference-level findings** (wording, structure taste): report them; fix in the same turn when the user asked for a check-and-fix, otherwise list them for his decision.

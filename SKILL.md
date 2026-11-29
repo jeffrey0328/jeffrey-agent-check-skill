@@ -18,7 +18,7 @@ description: >-
 
 # Agent content check (hub)
 
-Thin control plane. **`/` and `@` paste this entire file** — keep routing-only. After attach: match intent → Read **one** `references/*.md` (Grep `^## ` → offset/limit if multi-section).
+Thin control plane. **`/` and `@` paste this entire file** — keep routing-only. After attach: match intent → read the `references/*.md` the task needs; keep the context light.
 
 **Skill root:** `jeffrey-agent-check-skill/` under the current agent app’s default skills path.
 

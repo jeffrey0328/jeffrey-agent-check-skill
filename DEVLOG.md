@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 15:40 +08
+- 改了什么：`references/skill-authoring.md` § Partial read 去掉「只读一个参考文件、先搜标题再按行读」的做法规定，改成只写要的结果（上下文里只放任务需要的内容）；§ Thin hub 表里「只读一个匹配的参考文件」改成「读任务需要的」；`SKILL.md` 路由说明和 `references/agent-check.md` 流程第 2 步同步改成同样的说法。
+- 为何：按新原则（默认不限制模型自主性）检查个人技能时，Jeffrey 2026-11-29 裁定这类读法规定放宽成只写结果；这里是源头，其他技能的同类说法照它改。
+- 涉及：`references/skill-authoring.md`、`references/agent-check.md`、`SKILL.md`、`DEVLOG.md`；无 `##` 标题改名，关联记录不改。
+
 ## 2026-11-29 15:35 +08
 - 改了什么：`references/cross-reference.md` 的维护规则里，「改文件前先读关联记录」一条补了一句理由，写明它是特意写死的固定步骤。
 - 为何：按新原则（默认不限制模型自主性）逐个检查个人技能时，Jeffrey 2026-11-29 裁定这条保留，属于「步骤特别确定」，要在旁边写明属于哪种例外。
