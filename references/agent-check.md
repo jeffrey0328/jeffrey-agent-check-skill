@@ -42,7 +42,7 @@ A check reads the current app’s spec for that content type first (the same spe
 
 Route each domain to its norms file; the check items live there, not here:
 
-- skill → `skill-authoring.md` (shape, companions, id, 叫法, language, agent-spec conformance)
+- skill → `skill-authoring.md` (shape, companions, id, 叫法, language, agent-spec conformance; person-judged review item: steps that restrict the model without naming a fixed-steps case, § Leave the model's autonomy alone)
 - plugin → `plugin-norms.md`
 - project → `project-norms.md`
 - rule → `rule-norms.md`

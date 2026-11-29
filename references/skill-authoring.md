@@ -327,6 +327,23 @@ Write a negative (**Must not / Do not / Never / 禁止 / 不要**) **only when**
 
 Authoring / update check: every new or touched Must not has an explicit paired Must (same file or clearly cited). The skill-domain check (`agent-check.md`) flags unpaired negatives **and** redundant paren negatives.
 
+## Leave the model's autonomy alone (Skills **and** Rules; Jeffrey 2026-11-29)
+
+The model's autonomy is its main value: it often finds things the author did not think of. Wording that fences it in to get a stable result makes it rigid, so a skill does not do that.
+
+**Default:** state the result wanted, the boundaries it must not cross, and how to tell it came out right. Do not prescribe how to get there, and do not spell out what the model already does well on its own.
+
+**Fixed steps are allowed in exactly two cases:**
+
+1. **Settled and stable:** the steps are fully determined and rarely change (a fixed command sequence, a required file layout, a protocol with set order).
+2. **Long or easy to drop:** the steps are many, or the process is long and spans many turns, so without a set order the model would skip a step or drift partway.
+
+A prescriptive step names its case where the reader can see it (a short phrase beside the step is enough). Wanting a steadier result, saving a check, or "just in case" is not a case.
+
+Boundaries stay: what must not be touched, what needs Jeffrey's decision first, and hard requirements of the format or the platform. They limit the outcome, not the model's method.
+
+Authoring / update check (judged by a person, not scriptable; belongs with the `review` findings): a skill step that restricts how the model works but cannot name which of the two cases it falls under is flagged and listed for Jeffrey's decision. Reference for wording that passes: the fallback principles of `jeffrey-design-taste-skill`.
+
 ## Skill kind (rewrite policy)
 
 Each skill is one type, stored as `kind.txt` (single line, UTF-8, only `演进` or `底本`; missing or any other value = must-fix).

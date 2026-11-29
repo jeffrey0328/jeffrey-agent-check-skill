@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 15:20 +08
+- 改了什么：`references/skill-authoring.md` 在「正向、反向写法」一节之后新增 § Leave the model's autonomy alone：写 skill 默认不限制模型自主性，只写要什么结果、有什么边界、怎么算做对；只有两种情况可以写死步骤（步骤特别确定且基本不改；步骤很多或流程很长、不按固定顺序就容易漏或跑偏）；写死的步骤要能说出属于哪一种，为了结果稳定、省检查、以防万一都不算；边界照常可写。节末加一项需人判断的检查项：限制模型做法却说不出属于哪种例外的步骤，标出来交 Jeffrey 决定。`agent-check.md` § Domains 的 skill 一行补指向，关联记录和两份 README 同步。
+- 为何：Jeffrey 2026-11-29 裁定：大模型的价值在自主性，不能为了要稳定结果就把它限制死；这条适用于所有 skill，要写进写作规范，并把所有个人 skill 按它过一遍。「特别长」经他确认包含「步骤多、顺序乱了会漏」和「流程长、做到一半会偏」两种。
+- 涉及：`references/skill-authoring.md`、`references/agent-check.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 `##` 标题改名；`kind.txt` 不变；其他个人 skill 的逐个检查另行进行。
+
 ## 2026-11-29 18:20 +08
 - 改了什么：`references/skill-authoring.md` § Auto-invocation 的现用清单里，去掉检查 skill 一项「由常驻改为内容触发、实测不挂载」的缘由，保留「内容触发」的结论和触发条件。
 - 为何：Jeffrey 2026-11-29 裁定：「某天从哪里迁来、以前是什么」这类历史句可以删，历史归更新日志。
