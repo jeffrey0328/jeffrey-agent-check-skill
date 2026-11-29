@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 14:00 +08
+- 改了什么：`references/skill-authoring.md` 新增 § Experience records：会积累经验的演进型 skill 统一存放结构——经验按「改进的是哪个 skill 的工作」归到那个 skill，放在它自己的 `memory/`，一种经验一个文件（倾向、踩坑，或按主题命名如预估对账）；文件开头是 `Distilled` 提炼表，下面是追加的 `Log` 记录；每条记录用 `###` 标题加加粗字段，`Applies to` 在前、`Logged` 在最后；内容只写通用事实，不写项目名、路径、账号；用之前先查提炼表，做完把新发现追加进去，出现规律就提炼。§ File roles 表加 `memory/` 一行；关联记录、两份 README 同步。
+- 为何：Jeffrey 2026-11-29 讨论「纯执行要不要派新对话」的预估怎么积累经验时裁定：经验跨项目通用，应先判断它属于哪个 skill 再放进去，各 skill 的存放结构要一致，并要求把这条存放规范写进检查 skill。
+- 涉及：`references/skill-authoring.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；`kind.txt` 不变；产品开发 skill 的倾向和踩坑文件格式与新规范尚未完全对齐，待另行处理。
+
 ## 2026-11-29 11:20 +08
 - 改了什么：偏好记录里「不加说明性小字」一条去掉指向 `jeffrey-web-dev-skill` hub-norms 的尾巴，偏好本身保留。
 - 为何：该技能已改名为 `jeffrey-product-dev-skill`，且其中「安静界面」硬规则被 Jeffrey 删除（2026-11-29），原指向已失效；偏好是否保留仍待 Jeffrey 裁定。

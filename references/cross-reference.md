@@ -45,6 +45,7 @@ Records **who references each tracked file** and whether the reference is to the
 | sibling `jeffrey-ue-dev-skill` (authoring pointer) | whole file |
 | `examples/three-layer-layout.md` | § Three layers |
 | `examples/agent-snippet.md` | § Prefer static / § Positive / negative norms |
+| sibling skills' `memory/` files and their update references (`jeffrey-product-dev-skill` `references/learn-from-runs.md`) | § Experience records |
 | sibling `jeffrey-agent-workflow-skill/references/external-cli-dispatch.md` (intro) | § Agent-app names (dispatch-target exemption) |
 | **Cites:** sibling `jeffrey-agent-workflow-skill/references/external-cli-dispatch.md` (dispatch-target home) | pointer |
 
