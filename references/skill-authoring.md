@@ -325,17 +325,17 @@ Write a negative (**Must not / Do not / Never / 禁止 / 不要**) **only when**
 
 Authoring / update check: every new or touched Must not has an explicit paired Must (same file or clearly cited). The skill-domain check (`agent-check.md`) flags unpaired negatives **and** redundant paren negatives.
 
-## Loose where judgment is needed, tight where it is not (Skills **and** Rules; Jeffrey 2026-11-29)
+## Loose where judgment is needed, tight where it is not (Skills **and** Rules)
 
 The model's autonomy is its main value: it often finds things the author did not think of. Autonomy is needed only where the answer depends on the actual situation. Elsewhere the skill should be exact.
 
-For each place in a skill, ask once: does this need a judgment that depends on the actual situation?
+Judge each place in a skill yourself: does it need a judgment that depends on the actual situation? Ask the user only when you cannot tell.
 
 - **Yes, it needs judgment:** state the result wanted, the boundaries, and how to tell it came out right. Do not prescribe the method, and do not build in ready-made answers: template libraries, case libraries, lookup tables, "same industry or similar, so copy it".
 - **No, the result is fixed:** write it concretely, step by step, leaving nothing for the model to guess. Long or easy-to-drop sequences belong here.
-- **Boundaries stay in both:** what must not be touched, what needs Jeffrey's decision first, hard requirements of the format or the platform.
+- **Boundaries stay in both:** what must not be touched, what needs the user's decision first, hard requirements of the format or the platform.
 
-Authoring / update check (judged by a person, not scriptable; belongs with the `review` findings): flag, for Jeffrey's decision, a judgment place that prescribes the method or carries a ready-made answer, and a fixed place written vaguely. Reference for wording that passes: `jeffrey-design-taste-skill` (a firm flow, a concrete precedence order, no style templates).
+Authoring / update check (judged by a person, not scriptable; belongs with the `review` findings): flag, for the user's decision, a judgment place that prescribes the method or carries a ready-made answer, and a fixed place written vaguely. Reference for wording that passes: `jeffrey-design-taste-skill` (a firm flow, a concrete precedence order, no style templates).
 
 ## Skill kind (rewrite policy)
 
