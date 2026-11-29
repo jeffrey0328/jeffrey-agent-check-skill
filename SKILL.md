@@ -7,7 +7,7 @@ description: >-
   agent specs. Do not wait to be asked; load it BEFORE touching such content
   and run its check first. Once loaded, it stays in effect for the rest of
   the conversation. Norms and mandatory-check hub: everything is created and
-  maintained per the current agent app's own spec plus Jeffrey's preferences.
+  maintained per the current agent app's own spec plus the user's preferences.
   Triggers: 检查, 体检, agent 检查, agent-check, 内容规范, agent 规范, 规范检查,
   偏好, 创建skill, 更新skill, 改skill, 编辑skill, 写skill, skill规范, 插件规范,
   plugin, customize, MCP, 项目规范, AGENTS.md, 规则规范, memory, 记忆, 写记忆,
@@ -47,7 +47,7 @@ Thin control plane. **`/` and `@` paste this entire file** — keep routing-only
 | Rule / `.mdc` / user-rules check, 规则规范 | `references/rule-norms.md` |
 | Memory write/read/check, 记忆规范, memory 检查 | `references/memory-norms.md` |
 | Where recordable content goes (memory vs AGENTS.md vs skill), Rule vs Skill, 创建规则, 内容边界, 记到哪, 该写进哪个, judging which content belongs to the current agent, which home | `references/content-boundaries.md` |
-| Jeffrey’s standing preferences, 偏好 | `references/preferences.md` |
+| The user’s standing preferences, 偏好 | `references/preferences.md` |
 | Norms / DoD / where is file X? | `references/hub-norms.md` |
 | Editing/renaming/moving any references/scripts/examples file or `##` heading | `references/cross-reference.md` **first** |
 | 其他 skill 本轮被创建或修改 / 同步配套 | `references/sync-on-update.md` |
@@ -55,7 +55,7 @@ Thin control plane. **`/` and `@` paste this entire file** — keep routing-only
 ## Always (minimal)
 
 - **Content-triggered + mandatory gate:** load whenever covered content is touched; once loaded, stay in effect for the rest of the conversation. Before **using or updating** any covered content (skill, plugin, project governance files, rule, memory), run the check in `references/agent-check.md` first.
-- **The standard is two-part:** the current agent app’s own spec for that content type, plus Jeffrey’s preferences (`references/preferences.md`). Read the current app’s spec first; never apply another app’s spec from memory.
+- **The standard is two-part:** the current agent app’s own spec for that content type, plus the user’s preferences (`references/preferences.md`). Read the current app’s spec first; never apply another app’s spec from memory.
 - **Authoring:** creating or editing any skill → read `references/skill-authoring.md` first (then that skill’s own `cross-reference.md`). Global skills only: folder, frontmatter `name`, and git repo name are one `jeffrey-<function>-skill` id. After a global skill rename, update the old directory name in global skills, commands, and rules.
 - When any other skill is created or updated this turn, follow `references/sync-on-update.md`.
 - Before editing any file of this skill, read `references/cross-reference.md`; update it after any cross-reference change. Full Must / DoD → `references/hub-norms.md`.

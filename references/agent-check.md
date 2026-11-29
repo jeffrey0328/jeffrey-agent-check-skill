@@ -1,6 +1,6 @@
 # Agent content check — the mandatory gate
 
-Every covered content type is created and maintained to **two standards**: the **current agent app’s own spec** for that type, and **Jeffrey’s preferences** (`preferences.md`). This file is the check that runs before content is used or updated. There is no Review page; checks run in the conversation and report in chat.
+Every covered content type is created and maintained to **two standards**: the **current agent app’s own spec** for that type, and **the user’s preferences** (`preferences.md`). This file is the check that runs before content is used or updated. There is no Review page; checks run in the conversation and report in chat.
 
 **读法:** § When + § Depth on every gate; § Flow for the steps; § Domains to route one domain; § Cross-domain for fleet-wide sweeps; § Report for the reply shape.
 
@@ -57,7 +57,7 @@ Run these on `/agent-check` (all) and whenever a rename or move happened:
 | **Renamed-skill leftovers** | No path in global skills, commands, or rules still points at a missing skill directory (`skills/<old-name>`, `<old-name>/SKILL.md`, `<old-name>/references/`) |
 | **Pointer resolution** | Every skill/rule/memory-index pointer to another file resolves to an existing file |
 | **Machine-local values** | Committed content carries no absolute paths, drive letters, usernames, host names, local ports/URLs, account ids, or tokens; such values live in git-ignored `local.md` with a committed `local.example.md` |
-| **Preference drift** | Content that states a preference contradicts `preferences.md` → update the content or ask Jeffrey which wins |
+| **Preference drift** | Content that states a preference contradicts `preferences.md` → update the content or ask the user which wins |
 
 ## Report
 
@@ -72,7 +72,7 @@ Short Chinese summary in chat:
 - Run the gate before using or updating covered content; quick before use, full before update.
 - Run the fixed check script for scriptable checks; sediment newly discovered repeatable checks into the script's proper home (`scripts/` of the owning skill).
 - Read the current agent app’s spec for the content type before checking it.
-- Fix must-fix findings before proceeding; report preference-level findings for Jeffrey’s decision.
+- Fix must-fix findings before proceeding; report preference-level findings for the user’s decision.
 - Verify against current file state, not against what a memory or an old rule claims.
 
 ## Must not

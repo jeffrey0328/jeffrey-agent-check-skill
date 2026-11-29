@@ -15,7 +15,7 @@ Exit code: 1 when any must-fix finding exists, else 0.
 
 Heuristics (language ratio, machine-local values, forbidden names) emit
 `review` findings with context; the agent decides exceptions per the norms.
-DEVLOG.md is Jeffrey's progress log (Chinese in practice) — language-exempt.
+DEVLOG.md is the user's progress log (Chinese in practice) — language-exempt.
 """
 
 from __future__ import annotations

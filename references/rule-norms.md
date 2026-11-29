@@ -6,7 +6,7 @@ Rules (user-level `AGENTS.md` in the agent config home, project `.mdc`, global c
 
 ## Which home
 
-Triage before creating (Rule vs Skill, wait for Jeffrey’s confirmation) follows `content-boundaries.md` § Rule vs Skill triage. Placement of agent-only content is canonical here:
+Triage before creating (Rule vs Skill, wait for the user’s confirmation) follows `content-boundaries.md` § Rule vs Skill triage. Placement of agent-only content is canonical here:
 
 | Content | Home |
 | --- | --- |
@@ -33,11 +33,11 @@ Quick check (before use): pointers resolve, no machine-local values, the rule’
 
 ## Must
 
-- Run the Rule-vs-Skill triage and wait for Jeffrey’s confirmation before creating either.
+- Run the Rule-vs-Skill triage and wait for the user’s confirmation before creating either.
 - Keep agent-only rule content on the owning skill’s `<agent>/main` base branch in `<agent>-spec.md`.
 - Verify a rule’s factual claims against current state before applying it.
 
 ## Must not
 
-- Create a Rule or Skill before Jeffrey confirms the triage. *(← Must: triage + confirmation first)*
+- Create a Rule or Skill before the user confirms the triage. *(← Must: triage + confirmation first)*
 - Write agent-only content into shared rule files to make one app work. *(← Must: agent-only content on <agent>/main base branches)*

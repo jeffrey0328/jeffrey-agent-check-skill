@@ -1,116 +1,121 @@
 # DEVLOG
 
+## 2026-11-29 17:10 +08
+- 改了什么：全文去掉人名：把正文、两份 README 和更新日志里指代使用者的「Jeffrey」改成「用户」（英文写 the user），日期署名只留日期；脚本里的一处说明同步。技能文件夹名、仓库名、网址等标识符不动。引用工作流程技能「Asking Jeffrey」一节的两处，随该节改名为「Asking the user」。
+- 为何：用户 2026-11-29 要求所有技能和配置里不写他本人或其他人的名字。
+- 涉及：`SKILL.md`、`README.md`、`README-EN.md`、`DEVLOG.md`、`scripts/run_agent_check.py`、`references/` 下七个文件；无 `##` 标题改动；`kind.txt` 不变。
+
 ## 2026-11-29 17:00 +08
-- 改了什么：`references/skill-authoring.md` § Loose where judgment is needed, tight where it is not 里，「逐处问一句」改成「自己判断这一处要不要根据实际情况判断，拿不准再问用户」；这一节里不再出现人名（标题的日期署名去掉，「Jeffrey 的决定」改成「用户的决定」）。两份 README 的对应句子同步。
-- 为何：Jeffrey 2026-11-29 指出：判断「要不要按实际情况判断」是写技能的人自己的事，不该每处都问他，只在拿不准时才问；并要求技能正文里不写他的名字。
+- 改了什么：`references/skill-authoring.md` § Loose where judgment is needed, tight where it is not 里，「逐处问一句」改成「自己判断这一处要不要根据实际情况判断，拿不准再问用户」；这一节里不再出现人名（标题的日期署名去掉，「<人名>的决定」改成「用户的决定」）。两份 README 的对应句子同步。
+- 为何：用户 2026-11-29 指出：判断「要不要按实际情况判断」是写技能的人自己的事，不该每处都问他，只在拿不准时才问；并要求技能正文里不写他的名字。
 - 涉及：`references/skill-authoring.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；节标题的括号署名去掉，被引的标题主体未改，关联记录不改。
 
 ## 2026-11-29 16:05 +08
-- 改了什么：`references/skill-authoring.md` 把「默认不限制模型自主性、只有两种例外可写死」重写为 § Loose where judgment is needed, tight where it is not：写 skill 时逐处问「这一处要不要根据实际情况判断」。要判断的地方只写结果、边界、怎么算做对，不规定做法，也不内置现成答案（模板库、案例库、对照表、「情况类似就照搬」）；不需要判断、结果是定的地方，写得很具体、一步一步写清楚；边界两种地方都写。检查项改为：要判断的地方规定了做法或内置了现成答案、该写具体的地方写得含糊，都标出来交 Jeffrey 决定。`agent-check.md`、`cross-reference.md`、两份 README 同步；并删掉上一条写进关联记录维护规则里的「特意写死」理由句。
-- 为何：Jeffrey 2026-11-29 澄清了自主性的真正含义：只有需要根据实际情况判断的地方才要留给模型；不需要判断的流程反而要写得具体，流程本身有必要。上一版把所有流程都当成要放宽的对象，范围写宽了。上一条「读参考文件读任务需要的」仍然成立，读哪些文件看任务而定，属于要判断。
+- 改了什么：`references/skill-authoring.md` 把「默认不限制模型自主性、只有两种例外可写死」重写为 § Loose where judgment is needed, tight where it is not：写 skill 时逐处问「这一处要不要根据实际情况判断」。要判断的地方只写结果、边界、怎么算做对，不规定做法，也不内置现成答案（模板库、案例库、对照表、「情况类似就照搬」）；不需要判断、结果是定的地方，写得很具体、一步一步写清楚；边界两种地方都写。检查项改为：要判断的地方规定了做法或内置了现成答案、该写具体的地方写得含糊，都标出来交用户决定。`agent-check.md`、`cross-reference.md`、两份 README 同步；并删掉上一条写进关联记录维护规则里的「特意写死」理由句。
+- 为何：用户 2026-11-29 澄清了自主性的真正含义：只有需要根据实际情况判断的地方才要留给模型；不需要判断的流程反而要写得具体，流程本身有必要。上一版把所有流程都当成要放宽的对象，范围写宽了。上一条「读参考文件读任务需要的」仍然成立，读哪些文件看任务而定，属于要判断。
 - 涉及：`references/skill-authoring.md`、`references/agent-check.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；节标题改名，关联记录里被引的标题已同步；`kind.txt` 不变。
 
 ## 2026-11-29 15:40 +08
 - 改了什么：`references/skill-authoring.md` § Partial read 去掉「只读一个参考文件、先搜标题再按行读」的做法规定，改成只写要的结果（上下文里只放任务需要的内容）；§ Thin hub 表里「只读一个匹配的参考文件」改成「读任务需要的」；`SKILL.md` 路由说明和 `references/agent-check.md` 流程第 2 步同步改成同样的说法。
-- 为何：按新原则（默认不限制模型自主性）检查个人技能时，Jeffrey 2026-11-29 裁定这类读法规定放宽成只写结果；这里是源头，其他技能的同类说法照它改。
+- 为何：按新原则（默认不限制模型自主性）检查个人技能时，用户 2026-11-29 裁定这类读法规定放宽成只写结果；这里是源头，其他技能的同类说法照它改。
 - 涉及：`references/skill-authoring.md`、`references/agent-check.md`、`SKILL.md`、`DEVLOG.md`；无 `##` 标题改名，关联记录不改。
 
 ## 2026-11-29 15:35 +08
 - 改了什么：`references/cross-reference.md` 的维护规则里，「改文件前先读关联记录」一条补了一句理由，写明它是特意写死的固定步骤。
-- 为何：按新原则（默认不限制模型自主性）逐个检查个人技能时，Jeffrey 2026-11-29 裁定这条保留，属于「步骤特别确定」，要在旁边写明属于哪种例外。
+- 为何：按新原则（默认不限制模型自主性）逐个检查个人技能时，用户 2026-11-29 裁定这条保留，属于「步骤特别确定」，要在旁边写明属于哪种例外。
 - 涉及：`references/cross-reference.md`、`DEVLOG.md`；无 `##` 标题改动。
 
 ## 2026-11-29 15:20 +08
-- 改了什么：`references/skill-authoring.md` 在「正向、反向写法」一节之后新增 § Leave the model's autonomy alone：写 skill 默认不限制模型自主性，只写要什么结果、有什么边界、怎么算做对；只有两种情况可以写死步骤（步骤特别确定且基本不改；步骤很多或流程很长、不按固定顺序就容易漏或跑偏）；写死的步骤要能说出属于哪一种，为了结果稳定、省检查、以防万一都不算；边界照常可写。节末加一项需人判断的检查项：限制模型做法却说不出属于哪种例外的步骤，标出来交 Jeffrey 决定。`agent-check.md` § Domains 的 skill 一行补指向，关联记录和两份 README 同步。
-- 为何：Jeffrey 2026-11-29 裁定：大模型的价值在自主性，不能为了要稳定结果就把它限制死；这条适用于所有 skill，要写进写作规范，并把所有个人 skill 按它过一遍。「特别长」经他确认包含「步骤多、顺序乱了会漏」和「流程长、做到一半会偏」两种。
+- 改了什么：`references/skill-authoring.md` 在「正向、反向写法」一节之后新增 § Leave the model's autonomy alone：写 skill 默认不限制模型自主性，只写要什么结果、有什么边界、怎么算做对；只有两种情况可以写死步骤（步骤特别确定且基本不改；步骤很多或流程很长、不按固定顺序就容易漏或跑偏）；写死的步骤要能说出属于哪一种，为了结果稳定、省检查、以防万一都不算；边界照常可写。节末加一项需人判断的检查项：限制模型做法却说不出属于哪种例外的步骤，标出来交用户决定。`agent-check.md` § Domains 的 skill 一行补指向，关联记录和两份 README 同步。
+- 为何：用户 2026-11-29 裁定：大模型的价值在自主性，不能为了要稳定结果就把它限制死；这条适用于所有 skill，要写进写作规范，并把所有个人 skill 按它过一遍。「特别长」经他确认包含「步骤多、顺序乱了会漏」和「流程长、做到一半会偏」两种。
 - 涉及：`references/skill-authoring.md`、`references/agent-check.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；无 `##` 标题改名；`kind.txt` 不变；其他个人 skill 的逐个检查另行进行。
 
 ## 2026-11-29 18:20 +08
 - 改了什么：`references/skill-authoring.md` § Auto-invocation 的现用清单里，去掉检查 skill 一项「由常驻改为内容触发、实测不挂载」的缘由，保留「内容触发」的结论和触发条件。
-- 为何：Jeffrey 2026-11-29 裁定：「某天从哪里迁来、以前是什么」这类历史句可以删，历史归更新日志。
+- 为何：用户 2026-11-29 裁定：「某天从哪里迁来、以前是什么」这类历史句可以删，历史归更新日志。
 - 涉及：`references/skill-authoring.md`、`DEVLOG.md`；被引标题未改。
 
 ## 2026-11-29 16:00 +08
 - 改了什么：`references/skill-authoring.md` § Experience records 新增「记录还是改 skill 内容」一段：经验先留在记录里，只有能写成「做一件事的有序步骤」时才升级进 skill 本身的内容，写进对应参考文件的合适位置，并在记录上标明已转成步骤、去了哪里；出现次数多、语气重都不作为升级依据；写不成步骤的（偏好、数字、一次性失败、没有先后的内容）留在记录里，做事前先读；skill 自己写错或过时的文字不算经验，直接就地改。结尾 Must 一行同步。两份 README 的经验记录一条各加一句。
-- 为何：Jeffrey 2026-11-29 指出要分清什么时候写进 memory、什么时候增加或修改 skill 内容，并裁定升级的唯一条件是能写成一个做事的有序流程；同时要求写进共用规范，产品开发 skill 的写法跟它一致。
+- 为何：用户 2026-11-29 指出要分清什么时候写进 memory、什么时候增加或修改 skill 内容，并裁定升级的唯一条件是能写成一个做事的有序流程；同时要求写进共用规范，产品开发 skill 的写法跟它一致。
 - 涉及：`references/skill-authoring.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；被引的 `##` 标题未改名，关联记录不改；`kind.txt` 不变。
 
 ## 2026-11-29 14:00 +08
 - 改了什么：`references/skill-authoring.md` 新增 § Experience records：会积累经验的演进型 skill 统一存放结构——经验按「改进的是哪个 skill 的工作」归到那个 skill，放在它自己的 `memory/`，一种经验一个文件（倾向、踩坑，或按主题命名如预估对账）；文件开头是 `Distilled` 提炼表，下面是追加的 `Log` 记录；每条记录用 `###` 标题加加粗字段，`Applies to` 在前、`Logged` 在最后；内容只写通用事实，不写项目名、路径、账号；用之前先查提炼表，做完把新发现追加进去，出现规律就提炼。§ File roles 表加 `memory/` 一行；关联记录、两份 README 同步。
-- 为何：Jeffrey 2026-11-29 讨论「纯执行要不要派新对话」的预估怎么积累经验时裁定：经验跨项目通用，应先判断它属于哪个 skill 再放进去，各 skill 的存放结构要一致，并要求把这条存放规范写进检查 skill。
+- 为何：用户 2026-11-29 讨论「纯执行要不要派新对话」的预估怎么积累经验时裁定：经验跨项目通用，应先判断它属于哪个 skill 再放进去，各 skill 的存放结构要一致，并要求把这条存放规范写进检查 skill。
 - 涉及：`references/skill-authoring.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；`kind.txt` 不变；产品开发 skill 的倾向和踩坑文件格式与新规范尚未完全对齐，待另行处理。
 
 ## 2026-11-29 11:20 +08
 - 改了什么：偏好记录里「不加说明性小字」一条去掉指向 `jeffrey-web-dev-skill` hub-norms 的尾巴，偏好本身保留。
-- 为何：该技能已改名为 `jeffrey-product-dev-skill`，且其中「安静界面」硬规则被 Jeffrey 删除（2026-11-29），原指向已失效；偏好是否保留仍待 Jeffrey 裁定。
+- 为何：该技能已改名为 `jeffrey-product-dev-skill`，且其中「安静界面」硬规则被用户删除（2026-11-29），原指向已失效；偏好是否保留仍待用户裁定。
 - 涉及：`references/preferences.md`、`DEVLOG.md`。
 
 ## 2026-11-28 15:18 +08
 - 改了什么：`references/preferences.md` § Working style 提问卡片那条把「合并成一轮」改成「一张卡只问一件事」，指针仍指向工作流程 skill 的提问规则。
-- 为何：Jeffrey 2026-11-28 把提问卡片改成一张卡只问一件事，偏好页若仍写合并一轮会和现行规则打架。
+- 为何：用户 2026-11-28 把提问卡片改成一张卡只问一件事，偏好页若仍写合并一轮会和现行规则打架。
 - 涉及：`references/preferences.md`（§ Working style）、`DEVLOG.md`（本条）；无被引 `##` 改名，不改关联记录；两份说明页未写这一条细节，不改；kind.txt 不变。
 
 ## 2026-11-24 13:45 +08
 - 改了什么：命名禁令加「外部命令行派单目标」豁免。`references/skill-authoring.md` § Agent-app names 末尾新增豁免段：被禁名称作为 agent 代跑的外部命令行派单目标（命令、启动器/配置路径、模型键）时是工具标识符，可出现在记录该派单流程的共享文件（家：jeffrey-agent-workflow-skill `references/external-cli-dispatch.md`）；流程仍须任何代理照做即可，宿主应用命名与宿主专属流程进共享文件依旧禁止。`references/content-boundaries.md` § Judging agent-specific content 试金石后新增「派单目标命名不是宿主命名」段：归属测试 1／5 指宿主应用，不指被派单的工具。`scripts/run_agent_check.py`：NAME_EXCEPTION 加 `external-cli-dispatch`，新增 NAME_EXEMPT_FILES 跳过派单流程文件本身的名称检查。
-- 为何：Jeffrey 2026-11-24 指示把 Cursor／Claude Code／Codex 派单流程迁进工作流程 skill 共享部分，选定共享参考文件落点；原禁令使这些名称无法进共享文件，先加豁免再迁移。
+- 为何：用户 2026-11-24 指示把 Cursor／Claude Code／Codex 派单流程迁进工作流程 skill 共享部分，选定共享参考文件落点；原禁令使这些名称无法进共享文件，先加豁免再迁移。
 - 涉及：`references/skill-authoring.md`、`references/content-boundaries.md`、`scripts/run_agent_check.py`、`references/cross-reference.md`（skill-authoring 行组加派单文件引用与 Cites，content-boundaries Cites 加 § Agent-app names）、`DEVLOG.md`（本条）；README 对未描述禁令细节，无需改；无文件/标题增删改名。
 
 ## 2026-11-24 14:06 +08
 - 改了什么：scripts/run_agent_check.py 新增 heading-language 必修项——agent 面向文件的标题必须纯英文（跳过 frontmatter 与代码块，正文比例检查原先漏掉少量双语标题）；本技能 SKILL.md 四个双语标题与 references/skill-authoring.md 四个含中文标题改为纯英文。
-- 为何：Jeffrey 指出双语标题违反语言规范且不想再重复；要求全舰队查一遍，并把这项可重复检查沉淀进脚本。
+- 为何：用户指出双语标题违反语言规范且不想再重复；要求全舰队查一遍，并把这项可重复检查沉淀进脚本。
 - 涉及：scripts/run_agent_check.py、SKILL.md、references/skill-authoring.md、DEVLOG.md；references/cross-reference.md 已核对，所引 § Spoken names 等改名后仍解析，无需改。
 
 ## 2026-11-22 01:03 +08
 - 改了什么：跨 skill 复述清成指针。`references/content-boundaries.md` 决策树后新增「一类内容一个 skill」规矩（同样／同类内容不进两个 skill，其余 skill 只指针；相关 skill 会挂进对话故复述无意义；仅须脱离归属 skill 独立成立时才复述）。`references/preferences.md` 各节复述工作流／编写规范／枢纽规范的条目改指针，只留本页独有的偏好（建库先问、报告按内容讲、MCP 与插件锁卫生、UI 微文案）；`references/project-norms.md` 人类页与文件语言行改指工作流 § Projects。
-- 为何：Jeffrey 2026-11-22：不同 skill 里不要有同样的内容和同类内容；非必要不复述；涉及对应 skill 的内容对话里会挂上该 skill。
+- 为何：用户 2026-11-22：不同 skill 里不要有同样的内容和同类内容；非必要不复述；涉及对应 skill 的内容对话里会挂上该 skill。
 - 涉及：`references/content-boundaries.md`、`references/preferences.md`、`references/project-norms.md`、`DEVLOG.md`。工作流侧同轮另记。
 
 ## 2026-11-22 01:25 +08
-- 改了什么：`references/content-boundaries.md` 删 § Loading model（四种家加载方式表＋推论段）——加载机制只是讲给 Jeffrey 听的背景，不是规范条文；读法行同步删该节指针。「规则不只放记忆」的规范结论已由决策树事实/指令分流与 memory-norms 单一归属条承载，不丢。`references/hub-norms.md` 文件索引行、两份 README 功能条去掉「怎么加载」表述。
-- 为何：Jeffrey 2026-11-22：「什么时候加载只是我想知道这个不用是规范」。
+- 改了什么：`references/content-boundaries.md` 删 § Loading model（四种家加载方式表＋推论段）——加载机制只是讲给用户听的背景，不是规范条文；读法行同步删该节指针。「规则不只放记忆」的规范结论已由决策树事实/指令分流与 memory-norms 单一归属条承载，不丢。`references/hub-norms.md` 文件索引行、两份 README 功能条去掉「怎么加载」表述。
+- 为何：用户 2026-11-22：「什么时候加载只是我想知道这个不用是规范」。
 - 涉及：`references/content-boundaries.md`、`references/hub-norms.md`、两份 README、`DEVLOG.md`；无被引节丢失（cross-reference 各组未引用 § Loading model），关联记录不变。
 
 ## 2026-11-22 01:10 +08
 - 改了什么：`references/content-boundaries.md` 吸收工作流程 skill `references/rule-vs-skill.md` 整文件（该仓已删）：新增 § Rule vs Skill triage（决策标准表、启发式、两条核心判断、写作规范指针、分类确认流程）、§ Rule creation workflow（A–F，原文重复的 E 编号顺手改为 E/F）、§ Where agent-specific content lives、§ Judging agent-specific content（五条归属测试＋共用判定＋试金石＋行动）；决策树与试金石段的跨文件指针改为内部节指针；外部指针补全限定（project-rules §1.1.1、skill-authoring 各节、rule-norms § Which home、工作流 SKILL.md § Agent-specific spec index）。`SKILL.md` 路由行意图扩（Rule vs Skill／创建规则／归属判断）、触发词补 创建规则／rule vs skill／规则还是技能／归属判断；`references/rule-norms.md` 头部与 § Which home 正典指针改本文件；`references/project-norms.md` 治理文件表存放指针改本文件；`references/preferences.md` 分类偏好指针改本文件；`references/cross-reference.md` 本文件组扩为完整被引/引用记录，skill-authoring 与 rule-norms 组的旧 sibling 引用行改名。
-- 为何：Jeffrey 2026-11-22：「有边界文件就不需要 rule vs skill 了吧，都写到一起就好了」。
+- 为何：用户 2026-11-22：「有边界文件就不需要 rule vs skill 了吧，都写到一起就好了」。
 - 涉及：`references/content-boundaries.md`、`SKILL.md`、`references/rule-norms.md`、`references/project-norms.md`、`references/preferences.md`、`references/cross-reference.md`、`DEVLOG.md`；两份 README 功能条已述边界分派含分类与归属，无需再改。
 
 ## 2026-11-22 00:50 +08
 - 改了什么：`references/content-boundaries.md` § Decision tree 试金石段后补一行指针：技能还是规则模糊时用工作流程 skill `references/rule-vs-skill.md` § Decision criteria 的两条核心判断（已有技能且条目多→就地迭代；能写成一步步执行步骤→技能，否则规则）。判据正文落在工作流程 skill（该仓另记），本处不复述。
-- 为何：Jeffrey 审定边界草案时补充模糊情形的核心判据。
+- 为何：用户审定边界草案时补充模糊情形的核心判据。
 - 涉及：`references/content-boundaries.md`、`DEVLOG.md`；无文件/标题增删，cross-reference 不变。
 
 ## 2026-11-22 00:35 +08
 - 改了什么：新增跨域分派器 `references/content-boundaries.md`：四种家（技能、用户级 AGENTS.md、项目规则、自动记忆——记忆与 Memory 是同一机制的两个作用域）的加载模型表（技能按描述触发挂载、用户级 AGENTS.md 每会话全文注入、项目规则进项目即注入、记忆只注入索引正文按需读），四步决策树（不持久→不记；事实→记忆用户级／项目级，决策语言事实归档案；指令→项目规则／用户级 AGENTS.md／应用专属归属／对应技能，先分类再确认；一句含事实＋指令→拆开各归其家），事实与指令的判别试金石（「我偏好X」是事实、「以后都要X」是指令），冲突优先级（项目内项目规则覆盖技能、技能规则压记忆复述、用户级 AGENTS.md 只管配置目录）。`SKILL.md` 路由表加行、frontmatter 触发词补 内容边界／记到哪／该写进哪个；`references/hub-norms.md` 文件索引加行；`references/cross-reference.md` 新增本文件组并给 memory-norms 组补被引行；两份 README 功能条各加一条。
-- 为何：Jeffrey 2026-11-21：要在检查技能拟定记忆、AGENTS.md、SKILL、Memory 的边界——用户提出值得记录的内容时能依规则判定写成哪一个，定好给他看，并说明这几个东西 agent 怎么调用。
-- 涉及：`references/content-boundaries.md`（新建）、`SKILL.md`、`references/hub-norms.md`、`references/cross-reference.md`、两份 README、`DEVLOG.md`。草案留本地待 Jeffrey 审。
+- 为何：用户 2026-11-21：要在检查技能拟定记忆、AGENTS.md、SKILL、Memory 的边界——用户提出值得记录的内容时能依规则判定写成哪一个，定好给他看，并说明这几个东西 agent 怎么调用。
+- 涉及：`references/content-boundaries.md`（新建）、`SKILL.md`、`references/hub-norms.md`、`references/cross-reference.md`、两份 README、`DEVLOG.md`。草案留本地待用户审。
 
 ## 2026-11-22 00:10 +08
-- 改了什么：`references/memory-norms.md` § Write 就地补一条「单一归属、不重复记录」：一条事实的完整内容只存一个文件；Jeffrey 的决策倾向／语言体系事实归用户级档案 user-decision-language-profile，从其他条目吸收（搬移后删源条目或修剪成指针）；索引钩子与档案一行指针是导航不算第二份记录；行为规则归对应 skill。
-- 为何：Jeffrey 2026-11-21 整理过往记忆进档案时明确「不要重复记录」。配套记忆整理（档案吸收工程选型标准整条、UI 插件兴趣条修剪重叠句）在用户级记忆侧执行。
+- 改了什么：`references/memory-norms.md` § Write 就地补一条「单一归属、不重复记录」：一条事实的完整内容只存一个文件；用户的决策倾向／语言体系事实归用户级档案 user-decision-language-profile，从其他条目吸收（搬移后删源条目或修剪成指针）；索引钩子与档案一行指针是导航不算第二份记录；行为规则归对应 skill。
+- 为何：用户 2026-11-21 整理过往记忆进档案时明确「不要重复记录」。配套记忆整理（档案吸收工程选型标准整条、UI 插件兴趣条修剪重叠句）在用户级记忆侧执行。
 - 涉及：`references/memory-norms.md`、`DEVLOG.md`；无文件/标题增删，cross-reference 不变；README 不列规范明细，无需改。
 
 ## 2026-11-22 00:02 +08
 - 改了什么：`references/skill-authoring.md` § Agent-specific spec file 开头句纠正：分支集与命名从「agent 特定内容、由规格与项目规则承载」改「共用规则，以 `<agent>` 占位写在工作流程 skill § Git workflow」。
-- 为何：Jeffrey 2026-11-22 纠正：分支机制可以不带 agent 名写成共用规则，不属特定内容；上一轮表述把它推去了特定内容。
+- 为何：用户 2026-11-22 纠正：分支机制可以不带 agent 名写成共用规则，不属特定内容；上一轮表述把它推去了特定内容。
 - 涉及：`references/skill-authoring.md`、`DEVLOG.md`；无文件/标题增删，cross-reference 不变。本仓其他未提交改动原样保留、未随本次提交。
 
 ## 2026-11-21 23:58 +08
 - 改了什么：`references/skill-authoring.md` § Agent-specific spec file 原地迭代：删去指向工作流程 skill 已删 `references/agent-branches.md` 的悬空指针，分支集与命名改「属 agent 特定内容，由该代理的规格与项目自身规则承载」；本节 `<agent>/main` 字面全改通用「基分支」表述；索引行规范改「命名规则＋存放位置（当前代理基分支）」；新增一条规则：专属 spec 文件不写自己在哪个分支，存放位置只由索引行承载。
-- 为何：Jeffrey 2026-11-21：工作流程 skill 收敛删除 agent-branches.md 后指针悬空；补充指示「agent 专属内容的文件不需要写文件在哪个分支」，按规范落进本节。
+- 为何：用户 2026-11-21：工作流程 skill 收敛删除 agent-branches.md 后指针悬空；补充指示「agent 专属内容的文件不需要写文件在哪个分支」，按规范落进本节。
 - 涉及：`references/skill-authoring.md`、`DEVLOG.md`；无文件/标题增删，cross-reference 不变。本仓其他未提交改动（memory-norms、preferences 及 DEVLOG 既有未提交条目）原样保留、未随本次提交；hub-norms／rule-norms／sync-on-update 里的 `<agent>/main` 字面本次未动。
 
 ## 2026-11-21 23:55 +08
-- 改了什么：`references/preferences.md` § Working style 就地补两条偏好：提问卡自带上下文（主题＋一句背景＋问题，冷读卡）、已答过的不再问、开放决策合并一轮卡片（指针到工作流程 skill § Asking Jeffrey）；对话出现新信号时自动维护用户级记忆里的决策倾向／语言体系档案 user-decision-language-profile（指针到工作流程 skill § Memory updates）。
-- 为何：Jeffrey 2026-11-21：「通过记忆记住我的决策倾向、语言体系，每次检测到有可更新的就要更新进去，沟通要高效不要一个问题让我反复重复」。操作规则正文写进工作流程 skill（该仓另记），本页按 § Adding a preference 收录偏好。
+- 改了什么：`references/preferences.md` § Working style 就地补两条偏好：提问卡自带上下文（主题＋一句背景＋问题，冷读卡）、已答过的不再问、开放决策合并一轮卡片（指针到工作流程 skill § Asking the user）；对话出现新信号时自动维护用户级记忆里的决策倾向／语言体系档案 user-decision-language-profile（指针到工作流程 skill § Memory updates）。
+- 为何：用户 2026-11-21：「通过记忆记住我的决策倾向、语言体系，每次检测到有可更新的就要更新进去，沟通要高效不要一个问题让我反复重复」。操作规则正文写进工作流程 skill（该仓另记），本页按 § Adding a preference 收录偏好。
 - 涉及：`references/preferences.md`、`DEVLOG.md`；无文件/标题增删，cross-reference 不变；README 只述枢纽职责不列偏好明细，无需改。
 
 ## 2026-11-21 23:20 +08
 - 改了什么：自动挂载由「常驻」改为「相关内容触发」。frontmatter description 重写：对话创建、修改、审阅或使用任何 agent 相关内容（skill、插件含 customize、MCP 服务器与配置、记忆、项目规则 AGENTS.md/.agents//.mdc、应用规格）时即加载，先检查再动手，挂载后整条对话生效；触发词表补 改skill／编辑skill／写skill／plugin／customize／MCP／AGENTS.md／memory／记忆／写记忆／改记忆。`SKILL.md` Always 首条「Resident + mandatory gate」改「Content-triggered + mandatory gate」；`references/hub-norms.md` 常驻条、`references/sync-on-update.md` 开头常驻声明、`references/skill-authoring.md` § Auto-invocation decision 当前模式表（本 skill 改「条件自动 / 相关内容触发」并记实测依据）、两份 README 怎么用首行与功能条（常驻同步→配套同步）同步。
-- 为何：Jeffrey 2026-11-21：一整轮编辑 skill／记忆／插件／AGENTS.md 的对话里本 skill 从未自动挂载；先按祈使式常驻重写 description，新对话实测仍不挂——测试对话自述看到了新描述、知道「按规则应首轮加载」但仍未加载，证明常驻式被模型当可选噪声。Jeffrey 定调：不应常驻触发，应通过相关内容触发。
-- 涉及：`SKILL.md`（frontmatter＋Always）、`references/hub-norms.md`、`references/sync-on-update.md`、`references/skill-authoring.md`、`references/rule-norms.md`、两份 README、`DEVLOG.md`；无文件/标题增删（§ Resident 标题语义为「挂载期间的常设职责」，保留），cross-reference 不变。另按 Jeffrey 同日在另一对话定下的分支命名（`agent/<agent>`→`<agent>/main`，见工作流程 skill `references/agent-branches.md`）就地更新本 skill 承载的命名规则：skill-authoring § Agent-specific spec file 三处、rule-norms § Which home／Check list／Must／Must not 四处、sync-on-update 更新时检查条一处、hub-norms 三处。改完另开新对话复测内容触发。
+- 为何：用户 2026-11-21：一整轮编辑 skill／记忆／插件／AGENTS.md 的对话里本 skill 从未自动挂载；先按祈使式常驻重写 description，新对话实测仍不挂——测试对话自述看到了新描述、知道「按规则应首轮加载」但仍未加载，证明常驻式被模型当可选噪声。用户定调：不应常驻触发，应通过相关内容触发。
+- 涉及：`SKILL.md`（frontmatter＋Always）、`references/hub-norms.md`、`references/sync-on-update.md`、`references/skill-authoring.md`、`references/rule-norms.md`、两份 README、`DEVLOG.md`；无文件/标题增删（§ Resident 标题语义为「挂载期间的常设职责」，保留），cross-reference 不变。另按用户同日在另一对话定下的分支命名（`agent/<agent>`→`<agent>/main`，见工作流程 skill `references/agent-branches.md`）就地更新本 skill 承载的命名规则：skill-authoring § Agent-specific spec file 三处、rule-norms § Which home／Check list／Must／Must not 四处、sync-on-update 更新时检查条一处、hub-norms 三处。改完另开新对话复测内容触发。
 
 ## 2026-11-21 14:30 +08
 - 改了什么：新增 skill 必备配套「全中文更新日志」规范。`references/skill-authoring.md`：§ File roles 加 `DEVLOG.md` 行；新增 § Update log（根目录、全中文、最新在前、每条 改了什么/为何/涉及、每次实质更新一条、缺失或非中文两档均 must-fix、旧外文条目就地翻译）；§ Language 表加 `DEVLOG.md` 中文行；§ Synchronize companion files、§ Post-write user brief、§ Prefer static 同步。`references/hub-norms.md`：File index 加行、Human entry 段、配套必备条、语言条、DoD 同步。`references/agent-check.md` Quick 档语言口径与 § Flow 脚本描述同步。`references/preferences.md` skill 形态语言条同步。`references/sync-on-update.md` 配套表加 `DEVLOG.md` 行。`scripts/run_agent_check.py`：`check_skill` 加 DEVLOG 存在与中文检查，英文语言循环豁免 `DEVLOG.md`。本 skill 补建本文件；`jeffrey-agent-config-skill`、`jeffrey-repo-sync-skill` 补建种子日志；`jeffrey-agent-workflow-skill` 英文日志就地转中文并补记当日更新。
-- 为何：Jeffrey 2026-11-21：skill 除了中文 README.md 其余全英文（README 中英对仍强制必备，经卡片确认维持现状），并再加一个全中文的更新日志。
+- 为何：用户 2026-11-21：skill 除了中文 README.md 其余全英文（README 中英对仍强制必备，经卡片确认维持现状），并再加一个全中文的更新日志。
 - 涉及：`references/skill-authoring.md`、`references/hub-norms.md`、`references/agent-check.md`、`references/preferences.md`、`references/sync-on-update.md`、`references/cross-reference.md`、`scripts/run_agent_check.py`、两份 README、`DEVLOG.md`（新建）；舰队其余 skill 的 DEVLOG 补齐与检查另记。

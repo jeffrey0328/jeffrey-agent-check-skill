@@ -205,7 +205,7 @@ A skill repo can be referenced by several agent apps (each app's skills parent r
 - **Naming rule:** `<agent>-spec.md`, where `<agent>` is the lowercase agent app name (one lowercase word, no spaces). It is the only file in a skill where an agent app name may appear, in its name and in its text.
 - **Index:** `SKILL.md` on the default branch carries one line that states this naming rule and where the file sits (`<agent>-spec.md` in this folder, on the current agent's base branch; read the one for the current agent app if it exists). It names no agent and does not describe the file.
 - **Where it exists:** only on that agent's branch. The default branch holds no `*-spec.md`. Files the spec needs (scripts, examples) go on the same branch; rules that belong to that part go on it too.
-- **No branch self-location:** the spec file never states which branch it lives on; placement is stated only by the index line (Jeffrey 2026-11-21).
+- **No branch self-location:** the spec file never states which branch it lives on; placement is stated only by the index line (2026-11-21).
 - The check skips root files matching `*-spec.md` in the agent-app-name check.
 
 **Update-time check (required when updating any skill):**
@@ -218,7 +218,7 @@ A skill repo can be referenced by several agent apps (each app's skills parent r
 
 This section is the ban list (needed so the check can name what is forbidden). CSS `cursor:` in stylesheets is the CSS property, not an agent app name. A git host (`origin.cursor.com`, `cursor.com`), a hyphenated command or record id (`/push-cursor`, `cursor-config`), a git remote name written as a code span or after `add ` / `-u `, or a protocol prompt deeplink (`cursor://…`), is a host/CLI identifier, not an agent app name.
 
-**External CLI dispatch targets (exception, Jeffrey 2026-11-24).** When a banned name is the *target* of a shell dispatch — an external CLI the agent runs for Jeffrey — the name, its commands, launcher/config paths and model keys are tool identifiers, not the host agent app, and may appear in shared files that document that dispatch flow (their home: sibling `jeffrey-agent-workflow-skill/references/external-cli-dispatch.md`). The flow must stay one any agent app can follow as-is; naming the *host* app or writing host-specific procedure into shared files is still forbidden.
+**External CLI dispatch targets (exception, 2026-11-24).** When a banned name is the *target* of a shell dispatch — an external CLI the agent runs for the user — the name, its commands, launcher/config paths and model keys are tool identifiers, not the host agent app, and may appear in shared files that document that dispatch flow (their home: sibling `jeffrey-agent-workflow-skill/references/external-cli-dispatch.md`). The flow must stay one any agent app can follow as-is; naming the *host* app or writing host-specific procedure into shared files is still forbidden.
 
 ## Global skill id (required)
 
@@ -246,9 +246,9 @@ Project skills (a skill that lives in a project, not in that default skills path
 
 ## Spoken names (required when creating)
 
-Every skill answers to the names Jeffrey actually says. This skill owns that rule for all skills.
+Every skill answers to the names the user actually says. This skill owns that rule for all skills.
 
-1. **Ask Jeffrey for the 叫法 first**, before writing the skill. Use the names he gives.
+1. **Ask the user for the 叫法 first**, before writing the skill. Use the names he gives.
 2. **Record them only in the YAML `description` of that skill’s own `SKILL.md`.** The agent app matches skills from `description`, so every spoken name goes there; that lets a Chinese-only invoke load the skill. The body needs no separate names section.
 3. **To look up a skill’s 叫法, open the `description` in its `SKILL.md`.** Product `AGENTS.md` files and `.mdc` files point at the skill and leave the name catalog to `SKILL.md`.
 
@@ -262,16 +262,16 @@ Every skill answers to the names Jeffrey actually says. This skill owns that rul
 | Everything else: `SKILL.md`, `references/`, `examples/`, headings, body | English |
 
 - The YAML `description` is English and also carries the skill’s spoken names (which may be Chinese) — § Spoken names.
-- Speak to Jeffrey in his language in conversation; the table above governs files only.
+- Speak to the user in his language in conversation; the table above governs files only.
 - A language violation is **must-fix** at both depths: the quick check (before use) and the full check (before update) both verify this table — `agent-check.md` § Depth.
 - A product / project repo (not a skill) follows its own file rules in `jeffrey-agent-workflow-skill` § Projects.
 
 ## Update log (DEVLOG, required)
 
-Every skill keeps `DEVLOG.md` at its root, written **entirely in Chinese** (file paths, identifiers and commands keep their original form). It is the skill's update history: what changed, why, and which files were touched. Jeffrey reads it.
+Every skill keeps `DEVLOG.md` at its root, written **entirely in Chinese** (file paths, identifiers and commands keep their original form). It is the skill's update history: what changed, why, and which files were touched. The user reads it.
 
 - Newest entry first. Entry heading: `## YYYY-MM-DD HH:MM +08` (local time).
-- Each entry carries three bullets: **改了什么** (the concrete change), **为何** (the trigger: Jeffrey's instruction, an observed pitfall, a cited source change), **涉及** (files touched; companions checked, or why skipped).
+- Each entry carries three bullets: **改了什么** (the concrete change), **为何** (the trigger: the user's instruction, an observed pitfall, a cited source change), **涉及** (files touched; companions checked, or why skipped).
 - Write one entry per meaningful update (content, scripts, layout). A pure typo/format fix may skip the entry but still runs the companion check.
 - Missing `DEVLOG.md`, or a non-Chinese body, is must-fix at both depths.
 - Entries already written in another language are translated into Chinese in place (same facts), not left bilingual.
@@ -295,7 +295,7 @@ Skill frontmatter = control plane. The README tells the person how they invoke t
 | **条件自动** | Often `disable-model-invocation: true` + AGENTS；**or** omit disable and rely on `description` match | If AGENTS path: add pointer |
 | **常驻 / 默认** | **Omit** `disable-model-invocation`；`description` 写清常驻意图 | Optional |
 
-Defaults if unanswered: **ask** — do not guess. Current set: **`jeffrey-agent-workflow-skill`** → **常驻 / 默认**（description）；**`jeffrey-ue-dev-skill`**（UE 唯一入口，域内容在其 `modules/`）→ **条件自动**（`AGENTS.md` + `disable-model-invocation: true`）；**`jeffrey-agent-check-skill`** → **条件自动 / 相关内容触发**（description：创建、修改、审阅或使用 skill、插件（含 customize）、MCP、记忆、项目规则、应用规格时加载并先检查；挂载后整条对话生效；Jeffrey 2026-11-21 定为内容触发）。
+Defaults if unanswered: **ask** — do not guess. Current set: **`jeffrey-agent-workflow-skill`** → **常驻 / 默认**（description）；**`jeffrey-ue-dev-skill`**（UE 唯一入口，域内容在其 `modules/`）→ **条件自动**（`AGENTS.md` + `disable-model-invocation: true`）；**`jeffrey-agent-check-skill`** → **条件自动 / 相关内容触发**（description：创建、修改、审阅或使用 skill、插件（含 customize）、MCP、记忆、项目规则、应用规格时加载并先检查；挂载后整条对话生效；2026-11-21 定为内容触发）。
 
 ## Partial read (skills & rules → context/cache)
 
@@ -369,7 +369,7 @@ Do not add a learn-from-runs or agent-driven rewrite loop. Source-change updates
 
 ## Experience records (`memory/`)
 
-Applies to evolving skills (`kind.txt` = `演进`) that accumulate experience from use. Every such skill stores it the same way, so any agent finds it without learning a new layout (Jeffrey 2026-11-29).
+Applies to evolving skills (`kind.txt` = `演进`) that accumulate experience from use. Every such skill stores it the same way, so any agent finds it without learning a new layout (2026-11-29).
 
 **Which skill.** Experience goes into the skill whose work it improves: what it is about decides the home, not where it was noticed. Experience that fits no skill is not a skill record (`content-boundaries.md`).
 
@@ -387,7 +387,7 @@ Applies to evolving skills (`kind.txt` = `演进`) that accumulate experience fr
 
 **Using it.** Before the work the records cover, read `## Distilled`, then matching log entries. After the work, append what it showed; distil into `## Distilled` when the log shows a pattern.
 
-**Record or skill content.** An experience stays a record until it can be written as a procedure: ordered steps for doing one task (what to do first, what next, how to tell it is done). Only then does it go into the skill's own content, in the fitting reference, as those steps, and the record is marked as turned into steps and names where (Jeffrey 2026-11-29). How often it recurred or how firmly it was said does not decide this. What cannot be steps (preferences, numbers, one-off failures, anything without an order) stays a record and is read before the work. A skill's own wrong or outdated text is not experience: correct it in place, no record first.
+**Record or skill content.** An experience stays a record until it can be written as a procedure: ordered steps for doing one task (what to do first, what next, how to tell it is done). Only then does it go into the skill's own content, in the fitting reference, as those steps, and the record is marked as turned into steps and names where (2026-11-29). How often it recurred or how firmly it was said does not decide this. What cannot be steps (preferences, numbers, one-off failures, anything without an order) stays a record and is read before the work. A skill's own wrong or outdated text is not experience: correct it in place, no record first.
 
 **Must:** one `memory/` layout across skills, and the owning skill's update reference and hub file index name each file. **Must not:** keep a skill's experience in a second location, or put an experience into skill content before it can be written as steps. *(← Must: one layout, one home, steps before content)*
 

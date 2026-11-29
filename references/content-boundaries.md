@@ -10,18 +10,18 @@ Four homes: **Skill**, **user-level AGENTS.md** (agent config home), **project r
 
 1. **Not durable?** One-off conversation state, task progress, or a one-off investigation result → do not persist; keep it in the conversation, plan, or task. (`memory-norms.md` § Write)
 2. **A fact, not a directive?**
-   - About Jeffrey (role, decision tendency, language habit, preference stated as fact) or an external-resource pointer → auto-memory **user scope**; decision/language facts go to the single-home profile `user-decision-language-profile`.
+   - About the user (role, decision tendency, language habit, preference stated as fact) or an external-resource pointer → auto-memory **user scope**; decision/language facts go to the single-home profile `user-decision-language-profile`.
    - A project fact not derivable from code or git (decision, owner, absolute deadline) → auto-memory **project scope**.
 3. **A directive — how the agent must act?**
    - Applies only inside one project → project `AGENTS.md` / `.agents/` (`jeffrey-agent-workflow-skill/references/project-rules.md`).
    - Governs the agent config home itself (sync, plugin inventory, machine setup) → user-level `AGENTS.md`.
    - One agent app only → that app's config repo, or the owning skill's `<agent>/main` spec (`rule-norms.md` § Which home).
-   - Shared procedure, workflow, or domain method → the owning skill; shared operating rules → `jeffrey-agent-workflow-skill`. Rule-vs-Skill triage and Jeffrey's confirmation come first (§ Rule vs Skill triage below).
+   - Shared procedure, workflow, or domain method → the owning skill; shared operating rules → `jeffrey-agent-workflow-skill`. Rule-vs-Skill triage and the user's confirmation come first (§ Rule vs Skill triage below).
 4. **Both fact and directive in one statement?** Split: the directive to its skill/rule home, the fact as a one-line pointer in the profile. Full content lives in exactly one home (`memory-norms.md` § Write, single home).
 
-Fact-vs-directive test: 「我偏好 X」/「我看重 X」 describes him → fact (memory). 「以后都要 X」/「不要 Y」 instructs the agent → directive (skill/rule). Skill-vs-rule ambiguity: the two core tests in § Rule vs Skill triage. When genuinely unsure, ask Jeffrey on a card.
+Fact-vs-directive test: 「我偏好 X」/「我看重 X」 describes him → fact (memory). 「以后都要 X」/「不要 Y」 instructs the agent → directive (skill/rule). Skill-vs-rule ambiguity: the two core tests in § Rule vs Skill triage. When genuinely unsure, ask the user on a card.
 
-**One kind, one skill (Jeffrey 2026-11-22):** the same content or same-kind content never lives in two skills — the owning skill carries it, every other skill points to it. A relevant skill is attached in the conversation anyway, so restating it elsewhere adds nothing. Restate only when the content must stand alone without the owning skill attached (rare); the default is a pointer.
+**One kind, one skill (2026-11-22):** the same content or same-kind content never lives in two skills — the owning skill carries it, every other skill points to it. A relevant skill is attached in the conversation anyway, so restating it elsewhere adds nothing. Restate only when the content must stand alone without the owning skill attached (rare); the default is a pointer.
 
 ## Rule vs Skill triage (required before creating)
 
@@ -39,7 +39,7 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 
 **Heuristic**: A **few bullets** (&lt; 10 lines) that apply repo-wide → **inline in `AGENTS.md`**. Same length but **one directory only**, or **≥ 10 lines** → satellite **`.md` anywhere** + AGENTS pointer with **trigger** — no fixed `docs/` layout; **`.mdc` only** for globs/alwaysApply. **Steps / deep workflow** → **Skill**. Details: `jeffrey-agent-workflow-skill/references/project-rules.md` §1.1.1.
 
-**Core tests when skill-vs-rule is ambiguous (Jeffrey 2026-11-22):**
+**Core tests when skill-vs-rule is ambiguous (2026-11-22):**
 
 1. **Existing accumulation**: is there already a skill on this topic, with many entries accumulated in it? Yes → iterate that skill in place; do not spawn a parallel rule beside it.
 2. **Step-writability**: can the content be written as step-by-step execution steps? Yes → skill (a procedure). No — it stays a declarative constraint that cannot be turned into steps → rule.
@@ -130,20 +130,20 @@ Run this judgment **automatically**, without being asked, whenever reading or ap
 2. **Executable only there**: following it requires a capability only that app has (its session/chat tools, deeplink or watcher mechanism, transcript format, UI).
 3. **Homed**: it sits in that app's designated home per `rule-norms.md` § Which home — the app's branch/spec, the app's config repo, or the project's thin adapter file for that app.
 4. **Values**: it carries identifiers only that app understands (its model keys or display names, its config keys).
-5. **Model-related**: anything that specifies a model — model names or keys, tier→model maps, model-selection rules, model config — belongs to the app whose models it names (Jeffrey 2026-11-21).
+5. **Model-related**: anything that specifies a model — model names or keys, tier→model maps, model-selection rules, model config — belongs to the app whose models it names (2026-11-21).
 
 A passage is **shared** when it is written app-agnostically ("the current agent app", or `<agent>`-style placeholders each app fills with its own name), sits in a shared home (default branch, neutral `AGENTS.md`, plugin), and any app can follow it as-is. Project data such as `.stride/` is shared.
 
 **Litmus when unclear**: could another agent app follow this passage as-is, substituting nothing but its own name and paths for `<agent>`-style placeholders? Yes → shared. Only the current app can → current app. Only another app can → another app's.
 
-**Dispatch-target naming is not host naming (Jeffrey 2026-11-24).** A passage naming an external CLI as the *target* of a shell dispatch (its commands, launcher/config paths, its model keys) is shared when any agent app can run it as-is — ownership tests 1 and 5 name the *host* app, not the dispatched tool. The naming exemption: `skill-authoring.md` § Agent-app names (external CLI dispatch targets).
+**Dispatch-target naming is not host naming (2026-11-24).** A passage naming an external CLI as the *target* of a shell dispatch (its commands, launcher/config paths, its model keys) is shared when any agent app can run it as-is — ownership tests 1 and 5 name the *host* app, not the dispatched tool. The naming exemption: `skill-authoring.md` § Agent-app names (external CLI dispatch targets).
 
 **Act on the judgment**:
 
 - Apply only shared + current-app content; read the current app's spec when it exists (`jeffrey-agent-workflow-skill` `SKILL.md` § Agent-specific spec index). Another app's rules are never applied to the current app, even when found inside a shared file.
 - Write new agent-specific content into that app's home; keep shared content app-agnostic.
-- On misplacement (one app's content sitting in a shared home), report both locations and move it per `rule-norms.md` § Which home; when it is unclear whether the placement is wrong or intentional, ask Jeffrey.
-- When the classification itself is genuinely ambiguous, ask Jeffrey rather than guess.
+- On misplacement (one app's content sitting in a shared home), report both locations and move it per `rule-norms.md` § Which home; when it is unclear whether the placement is wrong or intentional, ask the user.
+- When the classification itself is genuinely ambiguous, ask the user rather than guess.
 
 ## Precedence
 

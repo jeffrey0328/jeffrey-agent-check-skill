@@ -2,7 +2,7 @@
 
 [中文](README.md)
 
-Norms and mandatory checks for all agent-related content — skills, plugins, projects, rules, and memory. Everything is created and maintained to two standards: the current agent app’s own spec for that content type, plus Jeffrey’s standing preferences. A check runs before any covered content is used or updated; results are reported in the conversation (there is no Review page).
+Norms and mandatory checks for all agent-related content — skills, plugins, projects, rules, and memory. Everything is created and maintained to two standards: the current agent app’s own spec for that content type, plus the user’s standing preferences. A check runs before any covered content is used or updated; results are reported in the conversation (there is no Review page).
 
 ## Install
 
@@ -19,16 +19,16 @@ Steps:
 
 ## Features
 
-- Covers five domains: skills, plugins, projects (governance files), rules, and memory — each with its own norms and check list, all measured against the current agent app’s spec plus Jeffrey’s preferences.
+- Covers five domains: skills, plugins, projects (governance files), rules, and memory — each with its own norms and check list, all measured against the current agent app’s spec plus the user’s preferences.
 - Record-boundary dispatch: when a statement is worth keeping, a decision tree picks its single home (skill / user-level AGENTS.md / project rules / auto-memory), with explicit conflict precedence; Rule-vs-Skill criteria, rule-creation steps, and content-ownership judgment (shared / current app / another app) live in the same boundary file.
-- Mandatory gate: a quick check before covered content is used, a full check before it is created or updated. Must-fix findings are fixed before proceeding; preference-level findings are listed for Jeffrey’s decision.
+- Mandatory gate: a quick check before covered content is used, a full check before it is created or updated. Must-fix findings are fixed before proceeding; preference-level findings are listed for the user’s decision.
 - Scriptable checks run through a fixed check script (structure, id, pointers, machine-local values, file language, README pair shape, update log) instead of throwaway code each run; newly discovered repeatable checks are added to the script.
 - `/agent-check` checks all five domains and reports in chat; it can be narrowed to one domain or one specific item.
-- Keeps every skill in the same shape: thin routing hub, three layers, bilingual README pair (`README.md` Chinese default + `README-EN.md` English), an all-Chinese update log `DEVLOG.md` (newest first, each entry 改了什么 / 为何 / 涉及), spoken names (叫法) from Jeffrey, one `jeffrey-<function>-skill` id for folder / name / repo, and old-name cleanup after a rename.
+- Keeps every skill in the same shape: thin routing hub, three layers, bilingual README pair (`README.md` Chinese default + `README-EN.md` English), an all-Chinese update log `DEVLOG.md` (newest first, each entry 改了什么 / 为何 / 涉及), spoken names (叫法) from the user, one `jeffrey-<function>-skill` id for folder / name / repo, and old-name cleanup after a rename.
 - A skill is written loose or tight by one question per place, which the writer answers itself and takes to the user only when unsure: does this need a judgment that depends on the actual situation? Where it does, the skill states the result, the boundaries and how to tell it came out right, and neither prescribes the method nor builds in ready-made answers (template libraries, case libraries, lookup tables, "similar, so copy it"). Where the result is fixed, it is written concretely, step by step. Boundaries are written in both. Violations are flagged in the check and left to the user to decide.
 - Evolving skills that accumulate experience all store it the same way: experience goes into the `memory/` of the skill it belongs to, one file per kind, with a distilled table at the top and appended entries below, written as generic facts without project names or paths. An experience moves into the skill's own content only when it can be written as ordered steps for doing one task; what cannot be steps (preferences, numbers, one-off failures) stays in the records.
 - Agent-specific settings keep their own branch: what only one agent app needs lives on its `agent/<agent>` branch in `<agent>-spec.md`, never in the shared default branch; every skill update runs this conformance split.
-- Records Jeffrey’s standing preferences in one page; a newly stated preference is written in place and existing content is checked for contradictions.
+- Records the user’s standing preferences in one page; a newly stated preference is written in place and existing content is checked for contradictions.
 - Companion sync: when any other skill is created or updated in the same turn, its companions are checked and aligned before the turn ends.
 
 ## How to use

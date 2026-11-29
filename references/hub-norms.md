@@ -26,7 +26,7 @@
 | `references/rule-norms.md` | Agent | Rule placement, format, checks |
 | `references/memory-norms.md` | Agent | Memory write/read norms and checks |
 | `references/content-boundaries.md` | Agent | Cross-home dispatcher: which home a recordable item goes to, Rule-vs-Skill triage and rule creation, ownership judgment, conflict precedence |
-| `references/preferences.md` | Agent | Jeffrey’s standing preferences (second half of the standard) |
+| `references/preferences.md` | Agent | The user’s standing preferences (second half of the standard) |
 | `references/sync-on-update.md` | Agent | Sync after another skill is created/updated this turn |
 | `scripts/run_agent_check.py` | Agent / local | Fixed gate check script: structure, id, pointers, machine-local values, file language, README pair, DEVLOG; quick/full depth — `agent-check.md` § Flow |
 | `kind.txt` | Agent | This skill’s rewrite policy: one line `演进` or `底本` |
@@ -44,7 +44,7 @@
 - **Check the 关联记录 before editing:** Read `cross-reference.md` first; update it after any cross-reference change.
 - Keep this hub thin; long runbooks stay in `references/`.
 - **Every skill must have the companion files** (README pair, `DEVLOG.md`, `kind.txt`). This skill is the only place that states the requirement — `skill-authoring.md` § File roles; other skills point here instead of restating it.
-- **叫法 and file language are decided here for every skill:** ask Jeffrey for the 叫法 first and record them only in that skill’s `SKILL.md` `description`; `README.md` is the Chinese default human page with an English `README-EN.md` companion, `DEVLOG.md` is the Chinese update log, and everything else is English — `skill-authoring.md` § Spoken names / § Language / § Update log.
+- **叫法 and file language are decided here for every skill:** ask the user for the 叫法 first and record them only in that skill’s `SKILL.md` `description`; `README.md` is the Chinese default human page with an English `README-EN.md` companion, `DEVLOG.md` is the Chinese update log, and everything else is English — `skill-authoring.md` § Spoken names / § Language / § Update log.
 - Updating any skill runs the agent-spec conformance check: generic fixes on the default branch; fixes only the current agent app needs go to its `<agent>/main` base branch (create if missing) in `<agent>-spec.md` — `skill-authoring.md` § Agent-specific spec file.
 - Global skills (direct children of the current app’s default skills path) use one id for the folder, frontmatter `name`, and origin repo name: `jeffrey-<function>-skill` (`aaa` or `aaa-bbb-ccc`). A Stride skill uses the `stride-` prefix instead, for example `stride-workbench`. The check marks a mismatch must-fix. Project skills and system skills stay out of this rule — `skill-authoring.md` § Global skill id.
 - After a global skill rename, update the old directory name in global skills, commands, and rules. The check marks a leftover path to a missing skill directory must-fix.

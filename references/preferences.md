@@ -1,8 +1,8 @@
-# Jeffrey’s standing preferences
+# The user’s standing preferences
 
-The second half of the check standard (the first half is the current agent app’s spec). These are Jeffrey’s stated preferences that apply across agents and projects; a domain norms file plus this page is what a full check measures against. When a preference here conflicts with a project’s `AGENTS.md`, the project file wins inside that project — report the conflict.
+The second half of the check standard (the first half is the current agent app’s spec). These are the user’s stated preferences that apply across agents and projects; a domain norms file plus this page is what a full check measures against. When a preference here conflicts with a project’s `AGENTS.md`, the project file wins inside that project — report the conflict.
 
-**读法:** scan the section matching the domain being checked; § Adding a preference when Jeffrey states a new one.
+**读法:** scan the section matching the domain being checked; § Adding a preference when the user states a new one.
 
 ## Naming & creation
 
@@ -17,14 +17,14 @@ The second half of the check standard (the first half is the current agent app�
 
 ## Working style
 
-- Question cards, context-on-card, one-card-one-question, repeat-avoidance: `jeffrey-agent-workflow-skill` § Asking Jeffrey.
+- Question cards, context-on-card, one-card-one-question, repeat-avoidance: `jeffrey-agent-workflow-skill` § Asking the user.
 - Memory-update announcements and profile auto-maintenance: `jeffrey-agent-workflow-skill` § Memory updates.
-- Feedback and reports describe every change or gap by its content and purpose in plain language, never by bare file name — Jeffrey does not memorize file roles. A file path may follow as a trailing hint, never as the subject of the finding.
+- Feedback and reports describe every change or gap by its content and purpose in plain language, never by bare file name — the user does not memorize file roles. A file path may follow as a trailing hint, never as the subject of the finding.
 - Scriptable checks through the fixed gate script: `agent-check.md` § Flow.
 - One conversation one thing; unrelated input: `jeffrey-agent-workflow-skill` § Unrelated input.
 - Edit the original in place: `jeffrey-agent-workflow-skill` § Updating skills.
 - Tell-then-ask before push: `jeffrey-agent-workflow-skill` § Updating skills.
-- Jeffrey's decisions asked before execution: `jeffrey-agent-workflow-skill` § Workflow.
+- The user's decisions asked before execution: `jeffrey-agent-workflow-skill` § Workflow.
 
 ## Content hygiene
 
@@ -34,9 +34,9 @@ The second half of the check standard (the first half is the current agent app�
 
 ## Product & UI taste
 
-- No helper captions or process-restating microcopy unless Jeffrey asks.
+- No helper captions or process-restating microcopy unless the user asks.
 - Projects keep a Chinese `README.md` with an English `README-EN.md` companion and a Chinese `DEVLOG.md`: `jeffrey-agent-workflow-skill` § Projects.
 
 ## Adding a preference
 
-When Jeffrey states a new standing preference: record it here at the fitting section (in place, not appended), in English, agent-agnostic wording; then check whether existing covered content contradicts it and report what needs updating. A preference stated for one project only goes to that project’s `AGENTS.md`, not here.
+When the user states a new standing preference: record it here at the fitting section (in place, not appended), in English, agent-agnostic wording; then check whether existing covered content contradicts it and report what needs updating. A preference stated for one project only goes to that project’s `AGENTS.md`, not here.
