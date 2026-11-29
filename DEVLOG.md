@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-11-29 18:40 +08
+- 改了什么：`references/skill-authoring.md` 新增 § Person names (forbidden)：技能里任何位置（含标题和显示名）都不写人名；指使用者一律写「用户」，用中性说法（中文「用户」「用户的」不写「他」，英文 they 或 the user），其他人写角色或占位符；技能 id、文件夹名、仓库名、网址等固定标识符不在此限，但不抄进正文和标题；人名没有名单，靠读来判断。`agent-check.md` § Domains 的技能一行、`cross-reference.md` 引用表、两份 README 同步。
+- 为何：用户 2026-11-29 要求把「不写人名、指用户一律写用户」这条要求写进检查技能，今后写技能时照此执行。
+- 涉及：`references/skill-authoring.md`、`references/agent-check.md`、`references/cross-reference.md`、`README.md`、`README-EN.md`、`DEVLOG.md`；新增一个 `##` 标题，关联记录已加引用；`kind.txt` 不变。
+
 ## 2026-11-29 17:40 +08
 - 改了什么：正文、两份 README 和更新日志里仍指用户的「他、他的、him、his」改成中性写法（英文用 they/their，容易歧义处直接写 the user；中文写「用户」「用户的」），共十处。
 - 为何：用户 2026-11-29 要求改成中性写法。

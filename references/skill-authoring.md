@@ -220,6 +220,16 @@ This section is the ban list (needed so the check can name what is forbidden). C
 
 **External CLI dispatch targets (exception, 2026-11-24).** When a banned name is the *target* of a shell dispatch — an external CLI the agent runs for the user — the name, its commands, launcher/config paths and model keys are tool identifiers, not the host agent app, and may appear in shared files that document that dispatch flow (their home: sibling `jeffrey-agent-workflow-skill/references/external-cli-dispatch.md`). The flow must stay one any agent app can follow as-is; naming the *host* app or writing host-specific procedure into shared files is still forbidden.
 
+## Person names (forbidden)
+
+Do **not** write the name of any person (the user, a teammate, a reviewer, an owner) anywhere in a skill: hub, README, references, examples, scripts, templates, the update log. This holds for headings and display titles as well.
+
+**Must:** call the person who uses the skill **the user** (「用户」 in Chinese). Refer to them with neutral wording: in Chinese 「用户」「用户的」 rather than 「他」「他的」; in English **they / their**, or **the user** where that reads ambiguously. For any other person write the role (reviewer, owner, the toolbox owner) or a placeholder such as `<reviewer>`.
+
+**Must not:** Write a person's name, or **he / his / him** and 「他」 for the user. *(← Must: "the user" and neutral pronouns, a role or placeholder for anyone else)*
+
+**Exempt:** identifiers that already carry a name and must stay stable: the skill id and folder name, a repository name, a URL, a command or file name. Do not copy an identifier into running text, a title or a display name. A person name has no list; the check judges it by reading.
+
 ## Global skill id (required)
 
 This id applies only to **global** skills: directories directly under the current agent app’s default skills path. Three strings are the same id:
