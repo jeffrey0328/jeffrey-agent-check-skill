@@ -377,7 +377,9 @@ Applies to evolving skills (`kind.txt` = `演进`) that accumulate experience fr
 
 **Using it.** Before the work the records cover, read `## Distilled`, then matching log entries. After the work, append what it showed; distil into `## Distilled` when the log shows a pattern.
 
-**Must:** one `memory/` layout across skills, and the owning skill's update reference and hub file index name each file. **Must not:** keep a skill's experience in a second location. *(← Must: one layout, one home)*
+**Record or skill content.** An experience stays a record until it can be written as a procedure: ordered steps for doing one task (what to do first, what next, how to tell it is done). Only then does it go into the skill's own content, in the fitting reference, as those steps, and the record is marked as turned into steps and names where (Jeffrey 2026-11-29). How often it recurred or how firmly it was said does not decide this. What cannot be steps (preferences, numbers, one-off failures, anything without an order) stays a record and is read before the work. A skill's own wrong or outdated text is not experience: correct it in place, no record first.
+
+**Must:** one `memory/` layout across skills, and the owning skill's update reference and hub file index name each file. **Must not:** keep a skill's experience in a second location, or put an experience into skill content before it can be written as steps. *(← Must: one layout, one home, steps before content)*
 
 ## Synchronize companion files on create/update
 
