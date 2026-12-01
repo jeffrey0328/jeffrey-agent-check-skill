@@ -42,7 +42,7 @@ A check reads the current app’s spec for that content type first (the same spe
 
 Route each domain to its norms file; the check items live there, not here:
 
-- skill → `skill-authoring.md` (shape, companions, id, trigger description, language, no person names and neutral pronouns for the user (§ Person names), agent-spec conformance; person-judged review item: judgment places over-prescribed or carrying ready-made answers, fixed places written vaguely, § Loose where judgment is needed, tight where it is not)
+- skill → `skill-authoring.md` (shape, companions, id, trigger description, language, no person names and no pronoun for the user, only "the user" (§ Person names), agent-spec conformance; person-judged review item: judgment places over-prescribed or carrying ready-made answers, fixed places written vaguely, § Loose where judgment is needed, tight where it is not)
 - plugin → `plugin-norms.md`
 - project → `project-norms.md`
 - rule → `rule-norms.md`

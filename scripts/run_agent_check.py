@@ -53,6 +53,9 @@ MACHINE_LOCAL = [
     (re.compile(r"\b(?:ghp_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9]{20,}|xox[baprs]-[A-Za-z0-9-]+)"), "token"),
     (re.compile(r"\bBasic [A-Za-z0-9+/=]{16,}"), "embedded Basic credential"),
 ]
+# A pronoun for the user is a review finding: the norm is "the user" every time.
+USER_PRONOUN = re.compile(r"\b(?:he|his|him|himself|she|her)\b|(?<![其另别])[他她](?![人山国乡])", re.I)
+USER_PRONOUN_EXAMPLE = re.compile(r"he / his|「他」")
 SKIP_FILE_NAMES = {"local.md", "local.example.md"}
 # Standard install locations and documented product defaults are generic, not
 # machine-local: Program Files paths, and Unreal Remote Control API port 30010.
@@ -224,6 +227,9 @@ def check_hygiene(report: Report, path: Path, rel: str):
                 if label == "user home path" and snippet in DOCUMENTED_HOME_ALIASES:
                     continue
                 report.review("machine-local", f"possible {label}: {snippet!r} — confirm or move to local.md", rel, i)
+        if path.suffix == ".md" and not USER_PRONOUN_EXAMPLE.search(line):
+            for m in USER_PRONOUN.finditer(strip_inline_code(line)):
+                report.review("user-pronoun", f"pronoun {m.group(0)!r} — if it points at the user, write \"the user\" (用户)", rel, i)
         if path.suffix == ".md" and path.name not in NAME_EXEMPT_FILES and not NAME_EXCEPTION.search(line):
             for m in FORBIDDEN_NAMES.finditer(line):
                 report.review("agent-name", f"forbidden app name {m.group(0)!r} — confirm exception or rewrite", rel, i)
