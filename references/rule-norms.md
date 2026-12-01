@@ -22,6 +22,7 @@ A shared skill mentions an agent-specific procedure only generically (“the cur
 | Check | Pass |
 |-------|------|
 | Placement | Content sits in the home § Which home assigns; agent-only content is on the `<agent>/main` base branch, not in shared files |
+| User-level scope | Every line of user-level `AGENTS.md` applies to every session whatever the task, at most 10 lines in total; situation-bound content sits in a skill, and the file keeps at most a pointer (`content-boundaries.md` § Decision tree) |
 | Format | `.mdc` frontmatter and structure per `project-rules.md` § 3; user `AGENTS.md` sections current |
 | Subagent definitions | Structure and fields per the current app's subagent spec, read first; every skill, tool or file it names exists; it holds the role and its limits, and procedures that other work reuses live in a skill |
 | Writing norms | Positive/negative pairing per `skill-authoring.md` § Positive / negative norms; partial-read friendly (sectioned, 读法 table when long) |
