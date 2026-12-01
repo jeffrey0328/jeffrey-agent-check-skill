@@ -269,7 +269,7 @@ The `description` is the only thing the agent sees when deciding whether to load
 **Must:**
 
 1. **Name every situation** that needs the skill, as action plus object (for example "creating or editing a skill", not "skill management"), phrased the way a user would describe the need in their own words. When unsure whether a situation belongs, ask the user before finalizing.
-2. **Include questions about the skill itself.** When the user asks what the skill says or whether it has a rule or feature ("does the workflow have a rule for X"), that is a situation for loading it; the description says so.
+2. **Let the description carry what the skill covers.** List its topics, rules and features in the words the user would use, so that a question about that content ("does the workflow have a rule for X") matches the description by itself. A generic sentence such as "also load when asked about this skill" is not needed and not written (tested: a question about a skill's content, without naming it, loaded it from its content list alone).
 3. **Put the trigger first.** The app's skill listing cuts a description at about 300 characters (seen in the current app's listing; confirm against the app's own spec). Everything that decides loading sits inside the first 300 characters; later text is detail.
 4. **Say when, not only what.** The opening states the moment to load ("Load before you …", "Use when …"), not a description of the skill's contents.
 5. **Leave the skill auto-loadable.** `disable-model-invocation: true` means the skill is never loaded from its description; set it only when the user chose manual-only (§ Auto-invocation decision).

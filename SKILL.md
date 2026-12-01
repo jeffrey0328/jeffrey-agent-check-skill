@@ -4,8 +4,7 @@ description: >-
   Load BEFORE you create a skill or add a norm or rule ("创建一个XX的skill",
   "加一条XX规范"), and before you edit, review, install, rename, move or use any
   agent content: skills, plugins, MCP, memory, rules (AGENTS.md, .mdc, hooks,
-  commands), subagents, settings, project README/DEVLOG; also when the user
-  asks what these norms say or whether they cover something.
+  commands), subagents, settings, project README/DEVLOG.
   Do not wait to be asked; run its check first. It stays in effect for the
   rest of the conversation. Norms and mandatory-check hub: everything is created and
   maintained per the current agent app's own spec plus the user's preferences.
