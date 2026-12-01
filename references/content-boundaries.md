@@ -14,9 +14,9 @@ Four homes: **Skill**, **user-level AGENTS.md** (agent config home), **project r
    - A project fact not derivable from code or git (decision, owner, absolute deadline) → auto-memory **project scope**.
 3. **A directive — how the agent must act?**
    - Applies only inside one project → project `AGENTS.md` / `.agents/` (`jeffrey-agent-workflow-skill/references/project-rules.md`).
-   - Governs the agent config home itself (sync, plugin inventory, machine setup) → user-level `AGENTS.md`.
    - One agent app only → that app's config repo, or the owning skill's `<agent>/main` spec (`rule-norms.md` § Which home).
-   - Shared procedure, workflow, or domain method → the owning skill; shared operating rules → `jeffrey-agent-workflow-skill`. Rule-vs-Skill triage and the user's confirmation come first (§ Rule vs Skill triage below).
+   - Every session must follow it, whatever the task → user-level `AGENTS.md`; this is its only entry condition, at most 10 lines in total.
+   - Needed only in one kind of situation or task (including work on the agent config home: sync, plugin inventory, machine setup) → the owning skill, whose description is the trigger; shared operating rules → `jeffrey-agent-workflow-skill`. Rule-vs-Skill triage and the user's confirmation come first (§ Rule vs Skill triage below).
 4. **Both fact and directive in one statement?** Split: the directive to its skill/rule home, the fact as a one-line pointer in the profile. Full content lives in exactly one home (`memory-norms.md` § Write, single home).
 
 Fact-vs-directive test: 「我偏好 X」/「我看重 X」 describes the user → fact (memory). 「以后都要 X」/「不要 Y」 instructs the agent → directive (skill/rule). Skill-vs-rule ambiguity: the two core tests in § Rule vs Skill triage. When genuinely unsure, ask the user on a card.
@@ -149,4 +149,4 @@ A passage is **shared** when it is written app-agnostically ("the current agent 
 
 - Inside a project, project `AGENTS.md` overrides a skill rule it explicitly covers; report the conflict (`preferences.md` header).
 - A skill rule beats any memory restatement of it; memory keeps at most a pointer.
-- User-level `AGENTS.md` governs the config directory itself, not project behavior.
+- User-level `AGENTS.md` carries only what every session must follow; anything that applies to one kind of task lives in a skill.
