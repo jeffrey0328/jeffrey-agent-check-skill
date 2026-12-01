@@ -224,9 +224,9 @@ This section is the ban list (needed so the check can name what is forbidden). C
 
 Do **not** write the name of any person (the user, a teammate, a reviewer, an owner) anywhere in a skill: hub, README, references, examples, scripts, templates, the update log. This holds for headings and display titles as well.
 
-**Must:** call the person who uses the skill **the user** (「用户」 in Chinese). Refer to them with neutral wording: in Chinese 「用户」「用户的」 rather than 「他」「他的」; in English **they / their**, or **the user** where that reads ambiguously. For any other person write the role (reviewer, owner, the toolbox owner) or a placeholder such as `<reviewer>`.
+**Must:** call the person who uses the skill **the user** (「用户」 in Chinese) every time, with no pronoun standing in for them: write 「用户」「用户的」 and **the user / the user's**, and rephrase when repeating it reads heavy. For any other person write the role (reviewer, owner, the toolbox owner) or a placeholder such as `<reviewer>`.
 
-**Must not:** Write a person's name, or **he / his / him** and 「他」 for the user. *(← Must: "the user" and neutral pronouns, a role or placeholder for anyone else)*
+**Must not:** Write a person's name, or any pronoun for the user: **he / his / him / himself / she / her** and 「他」「她」, and equally **they / their / them / themselves** when they point at the user. *(← Must: "the user" every time, a role or placeholder for anyone else)*
 
 **Exempt:** identifiers that already carry a name and must stay stable: the skill id and folder name, a repository name, a URL, a command or file name. Do not copy an identifier into running text, a title or a display name. A person name has no list; the check judges it by reading.
 

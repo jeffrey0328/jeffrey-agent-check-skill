@@ -37,11 +37,11 @@ Quick check (before use): the entry’s factual claims verified against current 
 
 - Verify a memory’s factual claims against current files before recommending or acting on them.
 - Keep each scope’s index and topic files in sync.
-- Write the person as "the user" (「用户」), with neutral pronouns, and name no one in an entry, its title or its file name.
+- Write the person as "the user" (「用户」) every time, never a pronoun for them, and name no one in an entry, its title or its file name.
 - Trust current observation over a conflicting memory, and update the entry.
 
 ## Must not
 
 - Store conversation-only state in memory. *(← Must: memory holds cross-conversation facts; plans/tasks hold the rest)*
 - Act on a memory-named path or symbol without verifying it exists now. *(← Must: verify before acting)*
-- Put a person's name in a memory entry, its title or its file name. *(← Must: "the user", neutral pronouns)*
+- Put a person's name, or a pronoun for the user, in a memory entry, its title or its file name. *(← Must: "the user" every time)*
