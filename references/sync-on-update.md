@@ -27,7 +27,7 @@ Authoring detail: `skill-authoring.md` § Synchronize companion files.
 
 ## New skill added to the fleet
 
-1. Check it against `skill-authoring.md` (shape, companions, id, 叫法, language, invoke mode) — fix gaps in this turn.
+1. Check it against `skill-authoring.md` (shape, companions, id, trigger description, language, invoke mode) — fix gaps in this turn.
 2. Register the pointer in the skills fleet repo when the fleet tracks it (`.gitmodules` + gitlink), per that fleet’s own rules.
 3. Report the new skill and its invoke mode in the turn’s Chinese summary.
 
