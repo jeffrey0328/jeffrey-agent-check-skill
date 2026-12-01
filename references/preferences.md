@@ -14,6 +14,8 @@ The second half of the check standard (the first half is the current agent app�
 
 - Skill shape, companion files, 叫法 and file language: `skill-authoring.md` and `hub-norms.md`. Project human pages and progress log: `jeffrey-agent-workflow-skill` § Projects. Conversation language: `jeffrey-agent-workflow-skill` § Language.
 - Rewrite policy: each skill's `kind.txt` (`skill-authoring.md` § Skill kind).
+- Principles first, examples later: a skill states its principle and adds a concrete case only after the principle failed repeatedly in real use (`skill-authoring.md` § Loose where judgment is needed, tight where it is not).
+- Creating or changing any skill follows this skill's norms while writing, then the full check before reporting (`skill-authoring.md` § Post-write user brief).
 
 ## Working style
 
