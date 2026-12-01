@@ -9,9 +9,9 @@ Every covered content type is created and maintained to **two standards**: the *
 | Domain | What is covered | Norms file |
 |--------|-----------------|------------|
 | **skill** | Every skill under the current agent app’s default skills path (project skills and system skills: structure check only, no rename/id rule) | `skill-authoring.md` |
-| **plugin** | Installed plugins and any plugin being authored: manifests, bundled skills, MCP config, version pins, install records | `plugin-norms.md` |
+| **plugin** | Installed plugins and any plugin being authored: manifests, bundled skills, MCP config, version pins, install records, the settings file | `plugin-norms.md` |
 | **project** | A project’s governance files: `AGENTS.md`, `.agents/`, agent adapter files, `README.md`, `DEVLOG.md`, skill pointers — not product code | `project-norms.md` |
-| **rule** | User-level rules (`AGENTS.md` in the agent config home), project `.mdc` rules, global commands | `rule-norms.md` |
+| **rule** | User-level rules (`AGENTS.md` in the agent config home), project `.mdc` rules, global commands, hooks, subagent definitions | `rule-norms.md` |
 | **memory** | Auto-memory indexes and topic files, user scope and project scope | `memory-norms.md` |
 
 ## When (required)

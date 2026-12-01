@@ -38,7 +38,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `memory-norms.md` § Check list | § Person names |
 | `project-norms.md` § Check list | § Positive / negative norms |
 | `rule-norms.md` § Which home + § Check list | § Agent-specific spec file + § Positive / negative norms |
-| `preferences.md` § Skill shape & language | § Skill kind + § Loose where judgment is needed, tight where it is not + § Post-write user brief |
+| `preferences.md` § Skill shape & language | § Skill kind + § Loose where judgment is needed, tight where it is not + § Post-write user brief + § Description: when to load |
 | `sync-on-update.md` § Resident + § Companion sync | § Agent-specific spec file + § Synchronize companion files |
 | sibling `jeffrey-agent-workflow-skill/SKILL.md` § Updating skills + § Projects | § Spoken names + § Language |
 | `content-boundaries.md` § Rule vs Skill triage (Structure row + writing norms) + § Where agent-specific content lives | § File roles + § Agent-specific spec file + § Positive / negative norms |

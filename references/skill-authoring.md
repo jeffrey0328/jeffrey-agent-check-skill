@@ -262,6 +262,21 @@ Every skill answers to the names the user actually says. This skill owns that ru
 2. **Record them only in the YAML `description` of that skill’s own `SKILL.md`.** The agent app matches skills from `description`, so every spoken name goes there; that lets a Chinese-only invoke load the skill. The body needs no separate names section.
 3. **To look up a skill’s 叫法, open the `description` in its `SKILL.md`.** Product `AGENTS.md` files and `.mdc` files point at the skill and leave the name catalog to `SKILL.md`.
 
+## Description: when to load (required)
+
+The `description` is the only thing the agent sees when deciding whether to load a skill. A skill whose description does not name its situations is written but rarely called.
+
+**Must:**
+
+1. **Name every situation** that needs the skill, as action plus object (for example "creating or editing a skill", not "skill management"), and the words the user actually says (§ Spoken names). When unsure whether a situation belongs, ask the user before finalizing.
+2. **Put the trigger first.** The app's skill listing cuts a description at about 300 characters (seen in the current app's listing; confirm against the app's own spec). Everything that decides loading, including the user's spoken words, sits inside the first 300 characters; later text is detail.
+3. **Say when, not only what.** The opening states the moment to load ("Load before you …", "Use when …"), not a description of the skill's contents.
+4. **Keep the description and the body in step.** Every situation the description names has norms or steps in the body; a trigger with nothing behind it is removed or the body is written.
+
+**Must not:** open with what the skill is and leave the trigger to the tail, or list the user's spoken words after the cut. *(← Must: trigger and spoken words inside the first 300 characters)*
+
+The check script flags a description whose first 300 characters state no moment to load, whose spoken words start after the cut, or that has no spoken words.
+
 ## Language (required)
 
 | File | Language |

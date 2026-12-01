@@ -289,6 +289,21 @@ def check_readme_pair(report: Report, root: Path, depth: str):
                 report.must_fix("install-prompt", "no human git clone command in Install", path.name)
 
 
+DESCRIPTION_FRONT = 300
+
+
+def check_description(report: Report, desc: str):
+    """When: every skill check. The app's skill listing cuts a description near this length, so the trigger must sit in front of it."""
+    head = desc[:DESCRIPTION_FRONT]
+    if not re.search(r"\b(load|use|whenever|when|before)\b|当|触发|加载", head, re.I):
+        report.review("description", f"first {DESCRIPTION_FRONT} chars do not state when to load the skill", "SKILL.md")
+    first_cjk = re.search(r"[\u4e00-\u9fff]", desc)
+    if not first_cjk:
+        report.review("description", "no spoken names (叫法) in the description — ask the user for them", "SKILL.md")
+    elif first_cjk.start() >= DESCRIPTION_FRONT:
+        report.review("description", f"spoken names start at char {first_cjk.start()}, after the {DESCRIPTION_FRONT}-char listing cut — move them to the front", "SKILL.md")
+
+
 def check_skill(root: Path, depth: str) -> Report:
     report = Report(root)
     skill_md = root / "SKILL.md"
@@ -299,8 +314,11 @@ def check_skill(root: Path, depth: str) -> Report:
     name = frontmatter_field(text, "name")
     if name != root.name:
         report.must_fix("id", f"frontmatter name {name!r} != folder {root.name!r}", "SKILL.md")
-    if not frontmatter_field(text, "description"):
+    description = frontmatter_field(text, "description")
+    if not description:
         report.must_fix("structure", "frontmatter description missing", "SKILL.md")
+    else:
+        check_description(report, re.sub(r"\s+", " ", description).strip())
     if not re.fullmatch(r"jeffrey-[a-z0-9]+(?:-[a-z0-9]+)*-skill|stride-[a-z0-9]+(?:-[a-z0-9]+)*", root.name):
         report.must_fix("id", f"global skill id pattern broken: {root.name}")
     try:
