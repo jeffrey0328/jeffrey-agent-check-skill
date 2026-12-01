@@ -8,6 +8,10 @@ description: >-
   and run its check first. Once loaded, it stays in effect for the rest of
   the conversation. Norms and mandatory-check hub: everything is created and
   maintained per the current agent app's own spec plus the user's preferences.
+  Every skill that is created or modified follows these norms while it is
+  being written, not afterwards; before reporting, run the full check and
+  judge the person-judged items yourself (paired negatives, loose versus
+  tight, principles before examples).
   Triggers: 检查, 体检, agent 检查, agent-check, 内容规范, agent 规范, 规范检查,
   偏好, 创建skill, 更新skill, 改skill, 编辑skill, 写skill, skill规范, 插件规范,
   plugin, customize, MCP, 项目规范, AGENTS.md, 规则规范, memory, 记忆, 写记忆,
