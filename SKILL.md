@@ -1,12 +1,12 @@
 ---
 name: jeffrey-agent-check-skill
 description: >-
-  Load this skill whenever the conversation creates, edits, reviews, or uses
-  ANY agent-related content — skills, plugins (including customize), MCP
-  servers and config, memory, project rules (AGENTS.md, .agents/, .mdc),
-  agent specs. Do not wait to be asked; load it BEFORE touching such content
-  and run its check first. Once loaded, it stays in effect for the rest of
-  the conversation. Norms and mandatory-check hub: everything is created and
+  Load BEFORE you create, edit, review, install, rename, move or use any agent
+  content: skills, plugins, MCP, memory, rules (AGENTS.md, .mdc, hooks,
+  commands), subagents, settings, project README/DEVLOG.
+  触发词: 写skill 改skill 检查 规范 记忆 记到哪 插件 子代理 规则 偏好.
+  Do not wait to be asked; run its check first. It stays in effect for the
+  rest of the conversation. Norms and mandatory-check hub: everything is created and
   maintained per the current agent app's own spec plus the user's preferences.
   Every skill that is created or modified follows these norms while it is
   being written, not afterwards; before reporting, run the full check and
@@ -16,7 +16,9 @@ description: >-
   偏好, 创建skill, 更新skill, 改skill, 编辑skill, 写skill, skill规范, 插件规范,
   plugin, customize, MCP, 项目规范, AGENTS.md, 规则规范, memory, 记忆, 写记忆,
   改记忆, memory 规范, 记忆检查, 内容边界, 记到哪, 该写进哪个, 创建规则,
-  rule vs skill, 规则还是技能, 归属判断.
+  rule vs skill, 规则还是技能, 归属判断, 安装skill, 改名skill, 移动skill, 安装插件,
+  hook, 钩子, 全局命令, 命令, 子代理, subagent, 设置文件, settings, README, DEVLOG,
+  用户规则.
   Commands: /agent-check (all five domains); /agent-check <domain or target>.
 ---
 

@@ -19,7 +19,7 @@ Steps:
 
 ## Features
 
-- Covers five domains: skills, plugins, projects (governance files), rules, and memory — each with its own norms and check list, all measured against the current agent app’s spec plus the user’s preferences.
+- Covers five domains: skills, plugins (including the settings file), projects (governance files), rules (including global commands, hooks and subagent definitions), and memory — each with its own norms and check list, all measured against the current agent app’s spec plus the user’s preferences.
 - Record-boundary dispatch: when a statement is worth keeping, a decision tree picks its single home (skill / user-level AGENTS.md / project rules / auto-memory), with explicit conflict precedence; Rule-vs-Skill criteria, rule-creation steps, and content-ownership judgment (shared / current app / another app) live in the same boundary file.
 - Mandatory gate: a quick check before covered content is used, a full check before it is created or updated. Must-fix findings are fixed before proceeding; preference-level findings are listed for the user’s decision.
 - Scriptable checks run through a fixed check script (structure, id, pointers, machine-local values, file language, README pair shape, update log) instead of throwaway code each run; newly discovered repeatable checks are added to the script.
@@ -34,7 +34,7 @@ Steps:
 
 ## How to use
 
-**Content-triggered** — the agent attaches this skill on its own whenever the conversation creates, edits, reviews, or uses agent-related content (skills, plugins including customize, MCP, memory, project rules such as AGENTS.md, agent specs); you do not have to `@` it. Once loaded it stays in effect for the rest of the conversation. You can still say `/jeffrey-agent-check-skill` or `@jeffrey-agent-check-skill`.
+**Content-triggered** — the agent attaches this skill on its own whenever the conversation creates, edits, reviews, installs, renames, moves, or uses agent-related content (skills, plugins including customize, MCP, memory, project rules such as AGENTS.md and a project's README and DEVLOG, user-level rules, global commands, hooks, subagent definitions, the settings file, agent specs); you do not have to `@` it. Once loaded it stays in effect for the rest of the conversation. You can still say `/jeffrey-agent-check-skill` or `@jeffrey-agent-check-skill`.
 
 | You say | What happens |
 |---------|--------------|

@@ -34,6 +34,7 @@ Plugins are created and maintained per the **current agent app’s plugin spec**
 | Bundled skills | Pass `skill-authoring.md`; edited in source repos, not in the plugin tree |
 | Secrets / machine values | None in committed content; MCP only as sanitized examples |
 | Lock & settings | Lock inventory matches installed records and enabled settings; regenerated after the last install/remove/toggle |
+| Settings file | Edited per the current app's settings spec, read first; the tracked settings file holds only the enabled-plugin list and CLI settings, with no keys, absolute paths or other per-machine values |
 | Installed instance | The working agent’s installed copy matches the released version |
 
 Quick check (before use): enabled state, version fields present, no broken pin, installed instance loadable.
