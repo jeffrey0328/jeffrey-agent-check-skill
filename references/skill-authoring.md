@@ -254,12 +254,12 @@ Project skills (a skill that lives in a project, not in that default skills path
 
 **Must not:** Leave the old directory name in global skills, commands, or rules after the rename. *(← Must: update mentions after rename)*
 
-## Spoken names (required when creating)
+## Spoken names (optional)
 
-Every skill answers to the names the user actually says. This skill owns that rule for all skills.
+A skill is matched by the situation the user describes, not by a name. A spoken name (叫法) is recorded only when the user already has a name they say for the skill.
 
-1. **Ask the user for the 叫法 first**, before writing the skill. Use the names the user gives.
-2. **Record them only in the YAML `description` of that skill’s own `SKILL.md`.** The agent app matches skills from `description`, so every spoken name goes there; that lets a Chinese-only invoke load the skill. The body needs no separate names section.
+1. **Ask for a 叫法 only when the user has one in mind;** do not ask for names a skill does not need.
+2. **Record a given name only in the YAML `description` of that skill’s own `SKILL.md`,** after the situations (§ Description: when to load). The body needs no separate names section.
 3. **To look up a skill’s 叫法, open the `description` in its `SKILL.md`.** Product `AGENTS.md` files and `.mdc` files point at the skill and leave the name catalog to `SKILL.md`.
 
 ## Description: when to load (required)
@@ -268,14 +268,16 @@ The `description` is the only thing the agent sees when deciding whether to load
 
 **Must:**
 
-1. **Name every situation** that needs the skill, as action plus object (for example "creating or editing a skill", not "skill management"), and the words the user actually says (§ Spoken names). When unsure whether a situation belongs, ask the user before finalizing.
-2. **Put the trigger first.** The app's skill listing cuts a description at about 300 characters (seen in the current app's listing; confirm against the app's own spec). Everything that decides loading, including the user's spoken words, sits inside the first 300 characters; later text is detail.
-3. **Say when, not only what.** The opening states the moment to load ("Load before you …", "Use when …"), not a description of the skill's contents.
-4. **Keep the description and the body in step.** Every situation the description names has norms or steps in the body; a trigger with nothing behind it is removed or the body is written.
+1. **Name every situation** that needs the skill, as action plus object (for example "creating or editing a skill", not "skill management"), phrased the way a user would describe the need in their own words. When unsure whether a situation belongs, ask the user before finalizing.
+2. **Include questions about the skill itself.** When the user asks what the skill says or whether it has a rule or feature ("does the workflow have a rule for X"), that is a situation for loading it; the description says so.
+3. **Put the trigger first.** The app's skill listing cuts a description at about 300 characters (seen in the current app's listing; confirm against the app's own spec). Everything that decides loading sits inside the first 300 characters; later text is detail.
+4. **Say when, not only what.** The opening states the moment to load ("Load before you …", "Use when …"), not a description of the skill's contents.
+5. **Leave the skill auto-loadable.** `disable-model-invocation: true` means the skill is never loaded from its description; set it only when the user chose manual-only (§ Auto-invocation decision).
+6. **Keep the description and the body in step.** Every situation the description names has norms or steps in the body; a trigger with nothing behind it is removed or the body is written.
 
-**Must not:** open with what the skill is and leave the trigger to the tail, or list the user's spoken words after the cut. *(← Must: trigger and spoken words inside the first 300 characters)*
+**Must not:** open with what the skill is and leave the trigger to the tail. *(← Must: trigger inside the first 300 characters)*
 
-The check script flags a description whose first 300 characters state no moment to load, whose spoken words start after the cut, or that has no spoken words.
+The check script flags a description whose first 300 characters state no moment to load, and a skill set to manual-only; whether every situation is named stays a judgment for the person writing.
 
 ## Language (required)
 
@@ -286,7 +288,7 @@ The check script flags a description whose first 300 characters state no moment 
 | `DEVLOG.md` | Chinese (update log); paths, identifiers and commands keep their original form — § Update log |
 | Everything else: `SKILL.md`, `references/`, `examples/`, headings, body | English |
 
-- The YAML `description` is English and also carries the skill’s spoken names (which may be Chinese) — § Spoken names.
+- The YAML `description` is English and carries a spoken name (which may be Chinese) only when the user has one — § Spoken names.
 - Speak to the user in their language in conversation; the table above governs files only.
 - A language violation is **must-fix** at both depths: the quick check (before use) and the full check (before update) both verify this table — `agent-check.md` § Depth.
 - A product / project repo (not a skill) follows its own file rules in `jeffrey-agent-workflow-skill` § Projects.

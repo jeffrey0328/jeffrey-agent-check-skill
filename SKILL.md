@@ -1,10 +1,11 @@
 ---
 name: jeffrey-agent-check-skill
 description: >-
-  Load BEFORE you create, edit, review, install, rename, move or use any agent
-  content: skills, plugins, MCP, memory, rules (AGENTS.md, .mdc, hooks,
-  commands), subagents, settings, project README/DEVLOG.
-  触发词: 写skill 改skill 检查 规范 记忆 记到哪 插件 子代理 规则 偏好.
+  Load BEFORE you create a skill or add a norm or rule ("创建一个XX的skill",
+  "加一条XX规范"), and before you edit, review, install, rename, move or use any
+  agent content: skills, plugins, MCP, memory, rules (AGENTS.md, .mdc, hooks,
+  commands), subagents, settings, project README/DEVLOG; also when the user
+  asks what these norms say or whether they cover something.
   Do not wait to be asked; run its check first. It stays in effect for the
   rest of the conversation. Norms and mandatory-check hub: everything is created and
   maintained per the current agent app's own spec plus the user's preferences.
@@ -52,7 +53,7 @@ Thin control plane. **`/` and `@` paste this entire file** — keep routing-only
 | Project rules / AGENTS.md / DEVLOG / project layout check, 项目规范 | `references/project-norms.md` |
 | Rule / `.mdc` / user-rules check, 规则规范 | `references/rule-norms.md` |
 | Memory write/read/check, 记忆规范, memory 检查 | `references/memory-norms.md` |
-| Where recordable content goes (memory vs AGENTS.md vs skill), Rule vs Skill, 创建规则, 内容边界, 记到哪, 该写进哪个, judging which content belongs to the current agent, which home | `references/content-boundaries.md` |
+| Add a norm or rule (加一条规范), where recordable content goes (memory vs AGENTS.md vs skill), Rule vs Skill, 创建规则, 内容边界, 记到哪, 该写进哪个, judging which content belongs to the current agent, which home | `references/content-boundaries.md` |
 | The user’s standing preferences, 偏好 | `references/preferences.md` |
 | Norms / DoD / where is file X? | `references/hub-norms.md` |
 | Editing/renaming/moving any references/scripts/examples file or `##` heading | `references/cross-reference.md` **first** |
