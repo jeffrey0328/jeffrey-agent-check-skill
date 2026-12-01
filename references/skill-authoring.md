@@ -345,7 +345,9 @@ Judge each place in a skill yourself: does it need a judgment that depends on th
 - **No, the result is fixed:** write it concretely, step by step, leaving nothing for the model to guess. Long or easy-to-drop sequences belong here.
 - **Boundaries stay in both:** what must not be touched, what needs the user's decision first, hard requirements of the format or the platform.
 
-Authoring / update check (judged by a person, not scriptable; belongs with the `review` findings): flag, for the user's decision, a judgment place that prescribes the method or carries a ready-made answer, and a fixed place written vaguely. Reference for wording that passes: `jeffrey-design-taste-skill` (a firm flow, a concrete precedence order, no style templates).
+Examples follow principles: write the principle first, and add a concrete case only after the same failure has repeated despite it, taken from a real record, never invented. An empty case index satisfies the layer until then.
+
+Authoring / update check (judged by a person, not scriptable; belongs with the `review` findings): apply it while writing each section, not only when the check runs, because the script cannot catch it. Flag, for the user's decision, a judgment place that prescribes the method or carries a ready-made answer, and a fixed place written vaguely. Reference for wording that passes: `jeffrey-design-taste-skill` (a firm flow, a concrete precedence order, no style templates).
 
 ## Skill kind (rewrite policy)
 
@@ -433,7 +435,7 @@ Scope: a routine content or typo fix in one skill only needs **that** skill's `c
 
 ## Post-write user brief (required)
 
-After **create or meaningful update** of a Skill (new Route row, new `references/*.md`, new triggers, hub→child dispatch), the agent **must** end the turn with a clear user-facing brief — not only “已写入”. Cover:
+After **create or meaningful update** of a Skill (new Route row, new `references/*.md`, new triggers, hub→child dispatch), first run the full check and judge its person-judged items yourself (paired negatives, loose versus tight, no invented cases); fix what you find before reporting, and list only what is the user's to decide. Then the agent **must** end the turn with a clear user-facing brief — not only “已写入”. Cover:
 
 1. **怎么写的（分层）** — which files changed and why (hub Route / `description` vs long playbook in `references/`; companions touched or why skipped).
 2. **怎么调用 / 被触发** — every real entry path: `/` `@` paste, `description` auto-attach (or `disable-model-invocation: true` → no auto), parent hub Route, project `AGENTS.md` if any.
