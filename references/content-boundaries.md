@@ -63,58 +63,11 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 2. Scope: repo-wide vs one directory / file type?  
 3. Length estimate (&lt; 10 lines vs longer)
 
-**B. Place per `jeffrey-agent-workflow-skill/references/project-rules.md` §1.1.1**
+**B. Place** per `jeffrey-agent-workflow-skill/references/project-rules.md` §1.1.1 — the inline-vs-satellite gate (short repo-wide bullets inline in `AGENTS.md`; otherwise a satellite `.md` + an `AGENTS.md` pointer stating trigger + path + how to read; `.mdc` only for globs/alwaysApply).
 
-- **Both** &lt; 10 lines **and** not directory-only → write into **`AGENTS.md`** (no new satellite).
-- Otherwise → satellite (**any `.md` path**; use `.mdc` **only** if globs/alwaysApply is needed) + **`AGENTS.md` pointer that states trigger + path (+ section) + how to read**.
+**C. Format.** The `.mdc` template and frontmatter field table are `project-rules.md` §3 (Rule file format) + § Frontmatter; folder `.md` is fine when it fits better. Follow that home.
 
-**C. If writing `.mdc`** (optional — folder `.md` is fine when that fits better):
-
-```markdown
----
-description: Brief description of what this rule does
-globs: **/*.ts
-alwaysApply: false
----
-
-# Rule Title
-
-Rule content—concise, actionable, concrete examples.
-```
-
-**D. Constraints**
-
-- One concern per rule; do not invent satellites for short repo-wide bullets.
-- Actionable; good/bad examples; no narration that restates code.
-
-**E. Frontmatter** (`.mdc` only)
-
-| Field | Description |
-|-------|-------------|
-| `description` | Shown in rule picker |
-| `globs` | Applies when matching files are open |
-| `alwaysApply` | If `true`, every session |
-
-**F. Patterns**
-
-Always apply:
-
-```yaml
----
-description: Core coding standards for the project
-alwaysApply: true
----
-```
-
-File-specific:
-
-```yaml
----
-description: TypeScript conventions
-globs: "**/*.ts"
-alwaysApply: false
----
-```
+**D. Constraints.** `project-rules.md` § Constraints (one concern per file; actionable; positive/negative pairing; no narration that restates code).
 
 ## Where agent-specific content lives
 
