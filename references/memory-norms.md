@@ -11,13 +11,13 @@ Auto-memory (user scope and project scope) is written and read per the current a
 - Single home, no duplicate records (2026-11-21 「不要重复记录」): a fact's full content lives in exactly one file. The user's decision-tendency / language-system facts belong to the user-scope profile `user-decision-language-profile` — absorb them from other entries (move, then delete the source entry or trim it to a pointer). Index hooks and one-line profile pointers are navigation, not second records; behavioral rules live in the fitting skill, not memory.
 - Conversation-only state belongs in plans or tasks, not memory.
 - No secrets, tokens, or machine-local values in memory that syncs as committed content; project-scoped memory stays on disk (its folder name encodes machine paths).
-- Save immediately when the user explicitly asks to remember; find and remove the entry when the user asks to forget.
+- Ask the user before every write (user ruling 2026-12-03: 「以后写入记忆前必须问我」). Any create, update or delete of an entry in either scope — including the index line, the profile update, and an entry the user just asked to remember or forget — goes through one question card that shows the scope, the entry or the exact change, and the reason; write only after the user agrees. Batch several entries from one turn into one card round. The agent's judgment of what deserves memory is not trusted to run unattended; the user's yes is the gate.
 
 ## Read
 
 - Read the index and the linked topic files when relevant; always when the user asks to check/recall/remember.
 - Before acting on a memory that names a file, function, or flag: verify it still exists (Read / Grep). A repo-state snapshot in memory is frozen in time — for recent/current state prefer `git log` or the code.
-- When memory conflicts with what you observe now, trust the observation and update the entry.
+- When memory conflicts with what you observe now, trust the observation; propose the entry update to the user (§ Write) rather than writing it silently.
 - If the user says to ignore memory: do not apply, cite, or compare against it.
 
 ## Check list (full)
@@ -28,6 +28,7 @@ Auto-memory (user scope and project scope) is written and read per the current a
 | Type fit | Each entry matches its type (user / feedback / project / reference); conversation-only state is not stored |
 | Freshness | Entries naming files/functions/flags verified against current state; stale entries updated or marked |
 | Secrets / machine values | None in synced memory content |
+| Write consent | Every entry written this turn has the user's agreement on a card from before the write |
 | Scope | User-scope facts in user memory; project facts in project memory; no cross-scope duplication |
 | Person names | No person's name in an entry, its title or its file name; the person is "the user" (「用户」); identifiers that already carry a name (a skill id, a repository name, a URL) are exempt — `skill-authoring.md` § Person names |
 
@@ -35,13 +36,15 @@ Quick check (before use): the entry’s factual claims verified against current 
 
 ## Must
 
+- Get the user's agreement on a card before any memory write, in either scope, including entries the user asked to remember or forget.
 - Verify a memory’s factual claims against current files before recommending or acting on them.
 - Keep each scope’s index and topic files in sync.
 - Write the person as "the user" (「用户」) every time, never a pronoun for them, and name no one in an entry, its title or its file name.
-- Trust current observation over a conflicting memory, and update the entry.
+- Trust current observation over a conflicting memory; propose the entry update through the write gate.
 
 ## Must not
 
+- Write, edit or delete any memory entry without the user's prior agreement, even one the user asked to remember. *(← Must: ask before every write)*
 - Store conversation-only state in memory. *(← Must: memory holds cross-conversation facts; plans/tasks hold the rest)*
 - Act on a memory-named path or symbol without verifying it exists now. *(← Must: verify before acting)*
 - Put a person's name, or a pronoun for the user, in a memory entry, its title or its file name. *(← Must: "the user" every time)*
