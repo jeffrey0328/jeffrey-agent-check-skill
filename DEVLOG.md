@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-03 16:25 +08
+- 改了什么：content-boundaries § Rule creation workflow 的 B/C/D/E/F 去重：inline/satellite 门、.mdc 模板、frontmatter 字段表、约束、两个 YAML 范例原本整段复述工作流程技能 project-rules 的内容，现改为指向 project-rules §1.1.1 / §3 / § Frontmatter / § Constraints（唯一家），删掉本地模板与字段表。
+- 为何：用户 2026-12-03 下令跨家去重；本文件自称「Domain norms stay in their own files」，.mdc 格式属 project-rules。
+- 涉及：`references/content-boundaries.md`、`DEVLOG.md`；README 仍按高层能力描述，未改；关联记录无文件增删，未改。
+
 ## 2026-12-03 23:50 +08
 - 改了什么：记忆写入规范改为「写入前必须先问用户」：新增、修改、删除任何记忆条目（含索引行、用户画像更新，含用户亲口要求记住或忘记的）都先用问题卡片展示范围、改动和理由，用户同意后才写；检查表加「写入许可」一行；读取一节里「发现过期就直接更新」改为提出修改建议走同一道门；两份 README 的功能介绍各加一条。
 - 为何：用户 2026-12-03 明确「以后写入记忆前必须问我，我发现你还是没法判断什么该写入记忆」，适用所有写入。
