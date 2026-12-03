@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-03 17:05 +08
+- 改了什么：记忆单一 home 口径收紧：memory-norms § Write 与 content-boundaries § Precedence 的「规则进技能后记忆最多留指针」改为「整条删除记忆条目（先吸收独特事实）、不留指针」。
+- 为何：用户 2026-12-03 卡片裁定以其 2026-11-25 更严裁决「整条删、连指针都不留」为准。
+- 涉及：`references/memory-norms.md`、`references/content-boundaries.md`、`DEVLOG.md`；README 未涉及此细节，未改。
+
 ## 2026-12-03 16:25 +08
 - 改了什么：content-boundaries § Rule creation workflow 的 B/C/D/E/F 去重：inline/satellite 门、.mdc 模板、frontmatter 字段表、约束、两个 YAML 范例原本整段复述工作流程技能 project-rules 的内容，现改为指向 project-rules §1.1.1 / §3 / § Frontmatter / § Constraints（唯一家），删掉本地模板与字段表。
 - 为何：用户 2026-12-03 下令跨家去重；本文件自称「Domain norms stay in their own files」，.mdc 格式属 project-rules。
