@@ -101,5 +101,5 @@ A passage is **shared** when it is written app-agnostically ("the current agent 
 ## Precedence
 
 - Inside a project, project `AGENTS.md` overrides a skill rule it explicitly covers; report the conflict (`preferences.md` header).
-- A skill rule beats any memory restatement of it; memory keeps at most a pointer.
+- A skill rule beats any memory restatement of it; once a rule lives in a skill, delete the whole memory entry (absorb its unique facts first), leaving no pointer.
 - User-level `AGENTS.md` carries only what every session must follow; anything that applies to one kind of task lives in a skill.
