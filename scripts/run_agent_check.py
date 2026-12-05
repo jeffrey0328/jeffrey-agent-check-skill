@@ -1,4 +1,4 @@
-"""Fixed gate check script for agent content (skill-authoring / agent-check norms).
+"""Fixed gate check script for agent content (common / skill-authoring / agent-check norms).
 
 When: agent-check.md § Flow — run at quick depth before using covered content,
 full depth before updating it or on /agent-check. Scriptable checks live here;
@@ -44,7 +44,7 @@ NAME_EXCEPTION = re.compile(
     re.I,
 )
 # Dispatch-target home: CLI names in this file are external tools the agent
-# runs, not the host app (skill-authoring.md § Agent-app names exemption).
+# runs, not the host app (common.md § Agent-app names exemption).
 NAME_EXEMPT_FILES = {"external-cli-dispatch.md"}
 MACHINE_LOCAL = [
     (re.compile(r"\b[A-Za-z]:[\\/][\w.\- ]"), "drive-letter path"),

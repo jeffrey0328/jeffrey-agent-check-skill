@@ -20,7 +20,8 @@ Steps:
 ## Features
 
 - Covers five domains: skills, plugins (including the settings file), projects (governance files), rules (including global commands, hooks and subagent definitions), and memory — each with its own norms and check list, all measured against the current agent app’s spec plus the user’s preferences.
-- Record-boundary dispatch: when a statement is worth keeping, a decision tree picks its single home (skill / user-level AGENTS.md / project rules / auto-memory), with explicit conflict precedence; Rule-vs-Skill criteria, rule-creation steps, and content-ownership judgment (shared / current app / another app) live in the same boundary file.
+- Content is organized in four modules: Common (norms both homes follow, including nine structure principles), Global (skills / rules / user-level AGENTS.md / plugins / memory), In-project (when to write project AGENTS.md, when to use the current agent's rule-file format, how to write in-project skills), and Check (the gate's timing, depth, script and report). A norm's body lives in exactly one file; other places cite it with a condition, and every layer states when the reader must go deeper.
+- Record-boundary dispatch: when a statement is worth keeping, a decision tree picks its single home (skill / user-level AGENTS.md / project rules / auto-memory), with explicit conflict precedence; Rule-vs-Skill criteria, rule-creation steps, content-ownership judgment (shared / current app / another app), and whether a skill belongs globally or in a project live in the same boundary file.
 - Mandatory gate: a quick check before covered content is used, a full check before it is created or updated. Must-fix findings are fixed before proceeding; preference-level findings are listed for the user’s decision.
 - Ask before every memory write: creating, updating or deleting any memory entry (index lines and profile updates included, and entries the user asked to remember) first goes to the user on a question card showing the scope, the change and the reason; nothing is written until the user agrees.
 - Scriptable checks run through a fixed check script (structure, id, pointers, machine-local values, file language, README pair shape, update log) instead of throwaway code each run; newly discovered repeatable checks are added to the script.
@@ -53,6 +54,7 @@ Say one of these to the agent; it finds and edits the right file itself.
 | What to change | Say to the agent |
 |----------------|------------------|
 | The skill-authoring norms (how any skill must be written) | “Change the skill-authoring norms: `<new requirement>`, and roll it out to every skill” |
+| Common norms or structure principles (layering, one home, affirmative-first, description) | “Change the common norms: `<new requirement>`” |
 | A domain’s checking standards (plugin / project / rule / memory) | “Add a check to the `<domain>` norms: `<rule>`, and treat it as must-fix” |
 | When and how deep the gate checks | “Before use, also check `<item>`” / “Make the quick check cover `<item>`” |
 | What the fixed check script covers | “Add `<check>` to the check script” — new checks go into the script, not chat-only code |

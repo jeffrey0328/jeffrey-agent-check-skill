@@ -9,7 +9,7 @@ Plugins are created and maintained per the **current agent app’s plugin spec**
 - A plugin bundles its content in the layout the current app’s spec defines: manifests, bundled skills, agents, hooks, commands, MCP config — each where that spec puts them.
 - Bundled skills follow `skill-authoring.md` like any other skill, with the plugin’s packaging rules on top (e.g. a bundled skill pinned as a submodule is edited in its source repo, never hand-edited inside the plugin tree).
 - MCP config travels as sanitized examples only; no API keys, tokens, or machine-local paths in committed plugin content.
-- Wording: no specific agent app name or project name in shared plugin content — `skill-authoring.md` § Agent-app names.
+- Wording: no specific agent app name or project name in shared plugin content — `references/common.md` § Wording.
 
 ## Version & pins
 

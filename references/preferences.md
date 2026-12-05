@@ -12,9 +12,9 @@ The second half of the check standard (the first half is the current agent app�
 
 ## Skill shape & language
 
-- Skill shape, companion files, trigger description and file language: `skill-authoring.md` and `hub-norms.md`. Project human pages and progress log: `jeffrey-agent-workflow-skill` § Projects. Conversation language: `jeffrey-agent-workflow-skill` § Language.
+- Skill shape, companion files and trigger description: `skill-authoring.md` and `hub-norms.md`. Structure principles, file language, wording and body writing: `common.md`. Project human pages and progress log: `jeffrey-agent-workflow-skill` § Projects. Conversation language: `jeffrey-agent-workflow-skill` § Language.
 - Rewrite policy: each skill's `kind.txt` (`skill-authoring.md` § Skill kind).
-- Principles first, examples later: a skill states its principle and adds a concrete case only after the principle failed repeatedly in real use (`skill-authoring.md` § Loose where judgment is needed, tight where it is not).
+- Principles first, examples later: a skill states its principle and adds a concrete case only after the principle failed repeatedly in real use (`common.md` § Body writing).
 - Every skill is matched by situation and by content, not by a name: its description states the situations that need it and lists what it covers, with the trigger inside the first 300 characters. A spoken name is optional and only recorded when the user has one (`skill-authoring.md` § Description: when to load, § Spoken names).
 - Creating or changing any skill follows this skill's norms while writing, then the full check before reporting (`skill-authoring.md` § Post-write user brief).
 
