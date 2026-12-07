@@ -25,7 +25,7 @@ Every covered content type is created and maintained to **two standards**: the *
 | Depth | When | What it covers |
 |-------|------|----------------|
 | **Quick** | before use | Structure present (required files/fields), id/name consistency, pointers resolve to existing files/skills, no machine-local values in committed content, bind points match the current agent app, file language matches the domain norms (skill: English except Chinese `README.md` and `DEVLOG.md`, plus the English `README-EN.md` companion; project: Chinese `README.md`/`DEVLOG.md`, English `README-EN.md` companion, everything else English) |
-| **Full** | before update; `/agent-check` | Everything in Quick + the domain norms file’s full checklist + `preferences.md` + (skills) the current app’s skill-spec conformance and the agent-specific split (`skill-authoring.md` § Agent-specific spec file) |
+| **Full** | before update; `/agent-check` | Everything in Quick + the domain norms file's full checklist + `preferences.md` + (skills) the current app's skill-spec conformance and the agent-specific split (`skill-authoring.md` § Agent-specific spec file) + (cross-domain) the enforceable-prose row when agent-facing text is in scope (`de-prose-audit.md`) |
 
 A check reads the current app’s spec for that content type first (the same spec the skill Install prompt reads). Never check against another app’s spec from memory.
 
@@ -58,6 +58,8 @@ Run these on `/agent-check` (all) and whenever a rename or move happened:
 | **Pointer resolution** | Every skill/rule/memory-index pointer to another file resolves to an existing file |
 | **Machine-local values** | Committed content carries no absolute paths, drive letters, usernames, host names, local ports/URLs, account ids, or tokens; such values live in git-ignored `local.md` with a committed `local.example.md` |
 | **Preference drift** | Content that states a preference contradicts `preferences.md` → update the content or ask the user which wins |
+| **Enforceable prose** | No agent-facing claim restates code or states a rule a check could enforce, and the survivors earn their place under `de-prose-audit.md` |
+| **Rule enforcement table** | A project `AGENTS.md` pairs each rule with what enforces it, and every row carries an enforcement entry — script-checked at full depth: a missing table is a review finding, an empty enforcement cell is must-fix, a cell that names no mechanism is a review finding |
 
 ## Report
 
