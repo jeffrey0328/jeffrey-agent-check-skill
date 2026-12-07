@@ -25,6 +25,7 @@
 | `references/memory-norms.md` | Agent | **Global module** — memory write/read norms and checks |
 | `references/project-norms.md` | Agent | **In-project module** — when to write project AGENTS.md, agent-specific rule format, in-project skills, governance checks |
 | `references/agent-check.md` | Agent | **Check module** — the mandatory gate: when/depth/flow/report; `/agent-check` |
+| `references/de-prose-audit.md` | Agent | **Check module** — audit agent-facing prose: claim classes, enforce-then-delete, survivors earn their place |
 | `references/preferences.md` | Agent | The user's standing preferences (second half of the standard) |
 | `references/sync-on-update.md` | Agent | Sync after another skill is created/updated this turn |
 | `references/hub-norms.md` | Agent | This file |

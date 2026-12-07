@@ -53,6 +53,7 @@ Four modules: **Common** (read before writing anything), **Global** and **In-pro
 | Global | Memory write/read/check, either scope | `references/memory-norms.md` |
 | In-project | When to write project AGENTS.md, when to use the agent's rule-file format, in-project skills, governance check | `references/project-norms.md` |
 | Check | Before **using or updating** any covered content; `/agent-check`; 检查 / 体检 / 规范检查; depth, flow, script, report | `references/agent-check.md` |
+| Check | Audit agent-facing prose (root instruction files, rules, skills, docs): classify every claim, replace the enforceable ones with checks, prune the survivors on real tasks | `references/de-prose-audit.md` |
 | — | The user's standing preferences (second half of the standard) | `references/preferences.md` |
 | — | This skill's own file index, Must / DoD | `references/hub-norms.md` |
 | — | Editing/renaming/moving any references/scripts/examples file or `##` heading | `references/cross-reference.md` **first** |
