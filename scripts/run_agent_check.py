@@ -68,6 +68,16 @@ OPTIONAL_PATH = re.compile(r"有的话|if present|if it exists", re.I)
 # Historical logs record past file names, paths, and wording — exempt from
 # language, pointer, and hygiene checks (they are records, not live guidance).
 LOG_FILES = {"DEVLOG.md", "changelog.md", "error-log.md"}
+# A rule↔enforcement table: a markdown table whose header names the rule and what
+# enforces it, in either language (workflow skill corrections.md § The rule table).
+RULE_TABLE_HEADER = re.compile(
+    r"^\|\s*(?:rule|规则)\b[^|]*\|\s*(?:enforced by|enforcement|强制|由谁强制|执行方式)\b[^|]*\|",
+    re.I,
+)
+TABLE_SEP = re.compile(r"^\|\s*:?-{2,}")
+# An enforcement cell that names no mechanism: the agent confirms the rule is a
+# judgment call and that the row records why.
+NO_MECHANISM = re.compile(r"^\s*(?:none|n/?a|prose|text only|judgment call|判断|文字|无|没有)\b", re.I)
 
 
 def cjk_ratio(text: str) -> float:
@@ -235,6 +245,47 @@ def check_hygiene(report: Report, path: Path, rel: str):
                 report.review("agent-name", f"forbidden app name {m.group(0)!r} — confirm exception or rewrite", rel, i)
 
 
+def check_rule_enforcement(report: Report, path: Path, rel: str):
+    """When: a project AGENTS.md at full depth — every rule names what enforces it."""
+    try:
+        lines = path.read_text(encoding="utf-8").splitlines()
+    except UnicodeDecodeError:
+        return
+    found = in_fence = in_table = False
+    for number, line in enumerate(lines, 1):
+        if FENCE.match(line):
+            in_fence, in_table = not in_fence, False
+            continue
+        if in_fence:
+            continue
+        if RULE_TABLE_HEADER.match(line):
+            found, in_table = True, True
+            continue
+        if not in_table:
+            continue
+        if not line.lstrip().startswith("|"):
+            in_table = False
+            continue
+        if TABLE_SEP.match(line):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 2:
+            continue
+        rule_cell, enforcement = cells[0], cells[1]
+        if not rule_cell:
+            report.must_fix("rule-enforcement", f"{rel} table row has no rule", rel, number)
+        elif not enforcement:
+            report.must_fix("rule-enforcement", f"rule {rule_cell[:40]!r} has no enforcement entry", rel, number)
+        elif NO_MECHANISM.match(enforcement):
+            report.review(
+                "rule-enforcement",
+                f"rule {rule_cell[:40]!r} names no mechanism — confirm it is a judgment call and that the row records why",
+                rel, number,
+            )
+    if not found:
+        report.review("rule-enforcement", f"{rel} has no rule↔enforcement table", rel)
+
+
 def check_readme_pair(report: Report, root: Path, depth: str):
     zh, en = root / "README.md", root / "README-EN.md"
     if not zh.is_file():
@@ -378,6 +429,8 @@ def check_project(root: Path, depth: str) -> Report:
             check_language(report, path, name, "en")
             check_links(report, root, path, name)
             check_hygiene(report, path, name)
+            if depth == "full":
+                check_rule_enforcement(report, path, name)
     return report
 
 

@@ -48,6 +48,7 @@ Thin control plane. **`/` and `@` paste this entire file** — keep routing-only
 |-------------|------------|
 | Check before **using or updating** any covered content; `/agent-check`; 检查 / 体检 / 规范检查 | `references/agent-check.md` |
 | Create/update Skill, SKILL.md, README, 叫法, skill 语言, 写skill, 创建skill, 更新skill, skill规范 (**also** when this would otherwise match the built-in `create-skill`) | `references/skill-authoring.md` |
+| Audit agent-facing prose (root instruction files, rules, skills, docs): classify every claim, replace the enforceable ones with checks, prune the survivors on real tasks | `references/de-prose-audit.md` |
 | Plugin create/update/install/check, 插件规范 | `references/plugin-norms.md` |
 | Project rules / AGENTS.md / DEVLOG / project layout check, 项目规范 | `references/project-norms.md` |
 | Rule / `.mdc` / user-rules check, 规则规范 | `references/rule-norms.md` |

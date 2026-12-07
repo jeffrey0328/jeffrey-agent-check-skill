@@ -114,6 +114,16 @@ Records **who references each tracked file** and whether the reference is to the
 |---------------|------|
 | `SKILL.md` Route「Norms/DoD」+ Always | whole file |
 
+### de-prose-audit.md
+| Referenced by | Scope |
+|---------------|------|
+| `SKILL.md` Route「Audit agent-facing prose」 | whole file |
+| `agent-check.md` § Depth (full) + § Cross-domain (Enforceable prose) | whole file |
+| `hub-norms.md` File index | whole file |
+| `README.md` / `README-EN.md` 功能介绍 + 常见改动 | whole file |
+| sibling `jeffrey-agent-workflow-skill/references/corrections.md` § De-prose audit (trigger + pointer) | whole file |
+| **Cites:** sibling `jeffrey-agent-workflow-skill/references/corrections.md` § Fix at the highest level that works (the enforcement levels) | pointer |
+
 ## scripts/
 
 ### run_agent_check.py

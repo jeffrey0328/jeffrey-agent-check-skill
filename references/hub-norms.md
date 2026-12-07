@@ -27,6 +27,7 @@
 | `references/memory-norms.md` | Agent | Memory write/read norms and checks |
 | `references/content-boundaries.md` | Agent | Cross-home dispatcher: which home a recordable item goes to, Rule-vs-Skill triage and rule creation, ownership judgment, conflict precedence |
 | `references/preferences.md` | Agent | The user’s standing preferences (second half of the standard) |
+| `references/de-prose-audit.md` | Agent | Audit agent-facing prose: claim classes, enforce-then-delete, survivors earn their place |
 | `references/sync-on-update.md` | Agent | Sync after another skill is created/updated this turn |
 | `scripts/run_agent_check.py` | Agent / local | Fixed gate check script: structure, id, pointers, machine-local values, file language, README pair, DEVLOG; quick/full depth — `agent-check.md` § Flow |
 | `kind.txt` | Agent | This skill’s rewrite policy: one line `演进` or `底本` |
