@@ -16,7 +16,7 @@ Auto-memory (user scope and project scope) is written and read per the current a
 ## Read
 
 - Read the index and the linked topic files when relevant; always when the user asks to check/recall/remember.
-- Before acting on a memory that names a file, function, or flag: verify it still exists (Read / Grep). A repo-state snapshot in memory is frozen in time — for recent/current state prefer `git log` or the code.
+- Before acting on a memory that names a file, function, or flag: verify it still exists (using file-read / search tools). A repo-state snapshot in memory is frozen in time — for recent/current state prefer `git log` or the code.
 - When memory conflicts with what you observe now, trust the observation; propose the entry update to the user (§ Write) rather than writing it silently.
 - If the user says to ignore memory: do not apply, cite, or compare against it.
 

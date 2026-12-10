@@ -80,7 +80,7 @@ Applies to **every** Agent Skill created or materially reshaped under this workf
 | Must | Must not *(← overlapping Must)* |
 |------|----------------------------------|
 | Keep `SKILL.md` **routing-only**: frontmatter `description`, purpose one-liner, Commands, Route table, optional ≤5 always-on bullets | Stuff full Must/Must-not lists, Definition of Done checklists, large file indexes, or long procedures into `SKILL.md` *(← thin hub)* |
-| Put long agent content in `references/*.md` and route to them; after attach, read the matched reference(s) the task needs (by section when long) | Default-Read every `references/*.md` or the whole skill tree on attach *(← route + partial read)* |
+| Put long agent content in `references/*.md` and route to them; after attach, read the matched reference(s) the task needs (by section when long) | Read every `references/*.md` or the whole skill tree in full by default on attach *(← route + partial read)* |
 | Prefer a dedicated norms/DoD file when the hub would otherwise bloat (e.g. `references/hub-norms.md` or `references/<domain>-norms.md`) | Duplicate the same long norms in both hub and references *(← single source in references)* |
 
 **Shape checklist (create / update):**
@@ -326,7 +326,7 @@ Defaults if unanswered: **ask** — do not guess. Current set: **`jeffrey-agent-
 
 ## Partial read (skills & rules → context/cache)
 
-**Consuming** a Skill or project/plugin rules file: do **not** default-Read the whole file into context.
+**Consuming** a Skill or project/plugin rules file: do **not** read the whole file in full by default into context.
 
 Result wanted: the context holds what the task needs and little else. The hub `SKILL.md` routes to the matching `references/` file; a long multi-section file can be read by section. How to get there is the model's call; the same holds for `AGENTS.md` and plugin rules docs.
 
@@ -343,7 +343,7 @@ Write a negative (**Must not / Do not / Never / 禁止 / 不要**) **only when**
 | OK | Not OK |
 |----|--------|
 | Must: human pages = the README pair. Must not: create a separate `human-guide.html`. | Must not: create `human-guide.html`. *(alone)* |
-| Must: partial-read needed `##` only. Must not: default-Read whole multi-section file. | Must not: read whole file. *(alone)* |
+| Must: partial-read needed `##` only. Must not: read a whole multi-section file in full by default. | Must not: read whole file. *(alone)* |
 | 提交说明默认中文。 | 同句肯定后再加括号否定（例如默认中文后又写勿用英文）— 括号否定多余，只留肯定 |
 
 **If you cannot name the overlapping positive** → rewrite as **Must** only (state the allowed behavior); drop the orphan negative.
