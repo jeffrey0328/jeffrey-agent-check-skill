@@ -66,3 +66,4 @@ Thin control plane. **`/` and `@` paste this entire file** — keep routing-only
 - **Authoring:** creating or editing any skill → read `references/skill-authoring.md` first (then that skill’s own `cross-reference.md`). Global skills only: folder, frontmatter `name`, and git repo name are one `jeffrey-<function>-skill` id. After a global skill rename, update the old directory name in global skills, commands, and rules.
 - When any other skill is created or updated this turn, follow `references/sync-on-update.md`.
 - Before editing any file of this skill, read `references/cross-reference.md`; update it after any cross-reference change. Full Must / DoD → `references/hub-norms.md`.
+- `<agent>-spec.md` in this folder, on the current agent's base branch, carries the part only that agent app understands; read the one for the current agent app if it exists.

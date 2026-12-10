@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-10 11:45 +08
+- 改了什么：新增当前 Agent 专属说明文件 `antigravity-spec.md`（写明全局技能与配置发现路径、插件与 MCP 目录、工作区规则与技能路径、`SKILL.md` frontmatter 与按需加载方式、Windows 下 `run_agent_check.py` 调用方式、内置子代理类型及通用术语映射表）；在 `SKILL.md` 末尾补齐 `<agent>-spec.md` 索引行；并将共用文件中的 `AskQuestion`、`Read / Grep`、`Glob / Grep / Read`、`Default-Read` 改为通用描述。
+- 为何：用户要求按当前 Agent 规范完成适配，并将共用文件中的专属术语改为通用描述、专属术语写入 `antigravity-spec.md`。
+- 涉及：`antigravity-spec.md`（新）、`SKILL.md`、`references/content-boundaries.md`、`references/memory-norms.md`、`references/skill-authoring.md`、`examples/agent-snippet.md`、`DEVLOG.md`；人类自述页与关联记录未涉及能力或引用变化，未改。
+
 ## 2026-12-07 13:40 +08
 - 改了什么：新增 `references/de-prose-audit.md`——给代理看的文字逐条主张分三类（复述代码的删、可机械强制的变成类型／检查／测试并把原文删干净、不可约的判断留下且写短），留下的文字要在真实任务上挣到位置（预先登记去留标准、几种条件各跑几次、只评盲化的差异和产物、评审用另一家厂商的模型），运营／运行时／安全类规则在真正有强制代码并验证通过前不许删；路由表、检查门（深度与跨域表）、枢纽规范文件索引、关联记录、两份 README 同步。检查脚本新增「规则↔强制表」检查：项目 `AGENTS.md` 全查时认表头（规则＋强制，中英文都认），没有表算待判断，强制栏空算必须修，写了「没有机制」的算待判断；快查不跑这一项。
 - 为何：用户 2026-12-07 裁定两件：去文字审查的归属定在检查技能（内容审查的标准与做法回到检查门这一家，工作流程技能只留触发和指针）；规则↔强制表进体检脚本，让「每条规则写明什么东西强制它」变成机器检查，而不是又一段文字。
