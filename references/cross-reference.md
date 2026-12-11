@@ -163,6 +163,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `hub-norms.md` File index + § Must | whole file |
 | `preferences.md` § Working style | whole file |
 | `README.md` / `README-EN.md` 功能介绍 + 常见改动 | whole file |
+| **Cites:** sibling `jeffrey-agent-workflow-skill/scripts/git_state.py` (the `sync` check runs it as a subprocess) | pointer |
 
 ## examples/
 
