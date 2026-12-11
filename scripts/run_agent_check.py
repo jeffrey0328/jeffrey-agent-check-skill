@@ -90,12 +90,16 @@ SYNC_FLAGS = {
     "NOT_ON_EXPECTED": ("must-fix", "not resting on the branch it belongs on"),
     "BEHIND_REMOTE": ("must-fix", "behind its remote branch"),
     "BEHIND_TRUNK": ("must-fix", "does not contain the latest remote trunk"),
+    "EDITING_PROTECTED": ("must-fix", "uncommitted edits sit on the trunk or a base branch; move them to a work branch"),
     "DIRTY": ("review", "uncommitted changes"),
     "UNPUSHED": ("review", "commits not pushed"),
     "ON_WORK_BRANCH": ("review", "on a work branch"),
     "NO_UPSTREAM": ("review", "branch is not on the remote yet"),
     "DETACHED": ("review", "HEAD is detached"),
 }
+SKILL_MENTION = re.compile(r"\bjeffrey-[a-z0-9]+(?:-[a-z0-9]+)*-skill\b")
+SKILL_MENTION_SUFFIXES = {".md", ".py", ".ps1", ".yaml"}
+UPDATE_LOOP_TEXT = re.compile(r"更新标准|update[ -]loop", re.I)
 NO_MECHANISM = re.compile(r"^\s*(?:none|n/?a|prose|text only|judgment call|判断|文字|无|没有)\b", re.I)
 
 
@@ -392,6 +396,49 @@ def check_sync(report: Report, root: Path, skills_root: Path, agent: str | None,
         report.add("sync", severity, f"{flag}: {text}{where}")
 
 
+def check_skill_mention(report: Report, root: Path, skills_root: Path):
+    """When: every skill, both depths — a skill name cited in the text must be an installed skill."""
+    for path in sorted(root.rglob("*")):
+        if not path.is_file() or path.suffix not in SKILL_MENTION_SUFFIXES or path.name == "DEVLOG.md":
+            continue
+        rel = path.relative_to(root)
+        if any(part in {".git", "__pycache__"} for part in rel.parts):
+            continue
+        try:
+            lines = path.read_text(encoding="utf-8").splitlines()
+        except UnicodeDecodeError:
+            continue
+        seen = set()
+        for i, line in enumerate(lines, 1):
+            for m in SKILL_MENTION.finditer(line):
+                name = m.group(0)
+                if name in seen:
+                    continue
+                seen.add(name)
+                if not (skills_root / name).is_dir():
+                    report.review("skill-mention", f"mentions skill {name}, which is not installed", rel.as_posix(), i)
+
+
+def check_evolving_loop(report: Report, root: Path):
+    """When: every skill whose kind.txt is 演进, both depths — an update loop is documented."""
+    kind = root / "kind.txt"
+    if not kind.is_file() or kind.read_text(encoding="utf-8").strip() != "演进":
+        return
+    refs = root / "references"
+    if any((refs / n).is_file() for n in ("update-loop.md", "learn-from-runs.md")):
+        return
+    candidates = [root / "SKILL.md"]
+    if refs.is_dir():
+        candidates += [p for p in sorted(refs.glob("*.md")) if p.name != "cross-reference.md"]
+    for path in candidates:
+        try:
+            if path.is_file() and UPDATE_LOOP_TEXT.search(path.read_text(encoding="utf-8")):
+                return
+        except UnicodeDecodeError:
+            continue
+    report.review("evolving-loop", "evolving skill without a documented update loop", "kind.txt")
+
+
 DESCRIPTION_FRONT = 300
 
 
@@ -449,6 +496,8 @@ def check_skill(root: Path, depth: str, skills_root: Path, agent: str | None, fe
         report.must_fix("structure", "examples/ missing or empty (layer 3)", "examples/")
     check_readme_pair(report, root, depth)
     check_sync(report, root, skills_root, agent, fetch)
+    check_skill_mention(report, root, skills_root)
+    check_evolving_loop(report, root)
     if depth == "full":
         body = strip_frontmatter(text)
         if len(body.splitlines()) > 100 or len(body) > 4000:
