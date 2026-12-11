@@ -29,6 +29,8 @@ The second half of the check standard (the first half is the current agent app�
 - Tell-then-ask before push: `jeffrey-agent-workflow-skill` § Updating skills.
 - The user's decisions asked before execution: `jeffrey-agent-workflow-skill` § Workflow.
 
+- One correction, the whole class (2026-12-12): when the user points out one item, look for every other place the work has the same cause and fix them all in the same turn; do the judgments the user would otherwise have to ask for (where a lesson belongs, which tasks, files or checks the change also touches, whether a stub in a design has no owner) without waiting. The user must not have to name each instance, and a read-only turn that ends with no change is not an answer.
+
 ## Content hygiene
 
 - Machine-local values in committed content: `agent-check.md` (machine-local values check row).
