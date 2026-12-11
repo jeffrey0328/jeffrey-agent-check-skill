@@ -296,6 +296,10 @@ Must have a written update mechanism (how observation becomes a write). After ea
 - **更新依据** — what was observed (use / pitfall / implementation)
 - **更新条目** — which content changed, in plain words
 
+### Evolving kind — discover on your own
+
+Every evolving skill is fed by the agent's own initiative, not only by the user pointing at a problem. After any work that touches an evolving skill's domain, and before the report, ask once: did this work show anything the skill does not yet hold? Look for a manual step done a second time or one that a script could do, a preference the user stated, a failure with its cause, a case worth keeping, and text the work proved wrong or out of date. What is found goes into that skill through its update loop: a record first, then steps, a script or an in-place correction once it can stand as one (§ Experience records). A find that would change what the skill is for, or how it is triggered, is the user's to decide, so ask. The report names what was found in the report shape (更新标准 / 更新依据 / 更新条目, in plain words); when nothing was found, say nothing.
+
 ### Base-text kind — no spontaneous rewrite
 
 Do not add a learn-from-runs or agent-driven rewrite loop. Source-change updates still need one-line **依据** naming the source. Other writes only when the user directly commands them.
