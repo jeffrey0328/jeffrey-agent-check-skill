@@ -58,8 +58,8 @@ USER_PRONOUN = re.compile(r"\b(?:he|his|him|himself|she|her)\b|(?<![其另别])[
 USER_PRONOUN_EXAMPLE = re.compile(r"he / his|「他」")
 SKIP_FILE_NAMES = {"local.md", "local.example.md"}
 # Standard install locations and documented product defaults are generic, not
-# machine-local: Program Files paths, and Unreal Remote Control API port 30010.
-DEFAULT_PORTS = {"30010"}
+# machine-local: Program Files paths.
+DEFAULT_PORTS = set()
 # /home/box is the documented shared-agent-host alias (product AGENTS.md uses
 # it as a fixed convention), not a per-machine secret.
 DOCUMENTED_HOME_ALIASES = {"/home/box"}
