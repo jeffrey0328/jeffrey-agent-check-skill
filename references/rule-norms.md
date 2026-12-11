@@ -11,7 +11,7 @@ Triage before creating (Rule vs Skill, wait for the user's confirmation) follows
 | Content | Home |
 | --- | --- |
 | Rule, script, command or hook for one agent app, outside any skill | That app's own config repo (one repo per agent app, no branches), in its global config directory, not in a project |
-| Agent-only part of a skill that several agent apps share | That agent's base branch of the skill's own repo (`<agent>/main`), as one `<agent>-spec.md` in the skill folder root — `references/skill-authoring.md` § Agent-specific spec file |
+| Agent-only part of a skill that several agent apps share | That agent's base branch of the skill's own repo (`<agent>/main`, which exists only where the agent has such a file and is created when the first agent-only fix needs it), as one `<agent>-spec.md` in the skill folder root — `references/skill-authoring.md` § Agent-specific spec file |
 | Skill for one agent app only | That app's skills parent repo |
 | What every agent app reads | The shared parts: skill on the default branch, plugin, `AGENTS.md` |
 
