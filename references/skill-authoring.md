@@ -294,7 +294,7 @@ Must have a written update mechanism (how observation becomes a write). After ea
 
 - **更新标准** — which bar / rule this write is applying
 - **更新依据** — what was observed (use / pitfall / implementation)
-- **更新条目** — which files or bullets changed
+- **更新条目** — which content changed, in plain words
 
 ### Base-text kind — no spontaneous rewrite
 
@@ -355,11 +355,11 @@ Scope: a routine content or typo fix in one skill only needs **that skill's** `c
 
 ## Post-write user brief (required)
 
-After **create or meaningful update** of a Skill (new Route row, new `references/*.md`, new triggers, hub→child dispatch), first run the full check and judge its person-judged items yourself (paired negatives, loose versus tight, no invented cases); fix what you find before reporting, and list only what is the user's to decide. Then the agent **must** end the turn with a clear user-facing brief — not only "已写入". Cover:
+After **create or meaningful update** of a Skill (new Route row, new `references/*.md`, new triggers, hub→child dispatch), first run the full check and judge its person-judged items yourself (paired negatives, loose versus tight, no invented cases); fix what you find before reporting, and list only what is the user's to decide. Then the agent **must** end the turn with a user-facing brief in the shape of `jeffrey-agent-workflow-skill` § Language, Report shape, not only "已写入". It covers:
 
-1. **怎么写的（分层）** — which files changed and why (hub Route / `description` vs long playbook in `references/`; companions touched or why skipped).
-2. **怎么调用 / 被触发** — every real entry path: `/` `@` paste, `description` auto-attach (or `disable-model-invocation: true` → no auto), parent hub Route, project `AGENTS.md` if any.
-3. **执行逻辑** — step-by-step what the agent does when the new content matches (match intent → which file Read → what rules apply → report `Routed: …` when a hub is involved). Prefer a short numbered flow; name the exact reference path.
+1. **改了什么** — the change in plain words, by content, with no file list.
+2. **带来的变化** — what the change makes different in practice: the benefit, the risk, and what the user has to accept.
+3. **怎么触发** — only when how the skill is triggered changed: the entry paths in the user's own words (a slash or `@` mention, a description match, a project pointer) and what the agent now does when it matches, in plain steps.
 
 Skip only for pure typo/format fixes with no Route/`description`/workflow change — say so in one line.
 
