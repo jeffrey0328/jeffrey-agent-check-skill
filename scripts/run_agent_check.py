@@ -396,6 +396,46 @@ def check_sync(report: Report, root: Path, skills_root: Path, agent: str | None,
         report.add("sync", severity, f"{flag}: {text}{where}")
 
 
+DEVLOG_STAMP = re.compile(r"^## (\d{4}-\d{2}-\d{2}) (\d{2}:\d{2})\b")
+TIER_SCRIPT = ("jeffrey-agent-workflow-skill", "scripts", "tier_check.py")
+
+
+def check_devlog_order(report: Report, path: Path):
+    """When: every skill and project, both depths. The title line comes first, entries run newest first."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    first = next((i for i, l in enumerate(lines) if l.strip()), None)
+    for i, l in enumerate(lines):
+        if re.match(r"^# \S", l) and i != first:
+            report.must_fix("devlog-order", "entries sit above the title line: the title comes first", path.name, i + 1)
+            break
+    stamps = [(i + 1, m.group(1) + " " + m.group(2)) for i, l in enumerate(lines) if (m := DEVLOG_STAMP.match(l))]
+    for (_, older), (line_no, newer) in zip(stamps, stamps[1:]):
+        if newer > older:
+            report.must_fix("devlog-order", f"entry {newer} sits below the older entry {older}: newest first", path.name, line_no)
+            break
+
+
+def check_tiers(report: Report, root: Path, skills_root: Path, agent: str | None):
+    """When: every project check. The model tiers are set in the current agent; says whether the project has an override file."""
+    if not agent:
+        report.review("tiers", "tier check skipped: --agent / AGENT_APP is not set")
+        return
+    script = skills_root.joinpath(*TIER_SCRIPT)
+    if not script.is_file():
+        report.review("tiers", f"tier check skipped: {'/'.join(TIER_SCRIPT)} not found under the skills root")
+        return
+    cmd = [sys.executable, str(script), "--agent", agent, "--project", str(root), "--json"]
+    try:
+        run = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+        data = json.loads(run.stdout)
+    except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
+        report.review("tiers", f"tier check could not run: {type(exc).__name__}")
+        return
+    for f in data.get("findings", []):
+        text = f["text"] if f["severity"] != "info" else "info: " + f["text"]
+        report.add("tiers", "must-fix" if f["severity"] == "must-fix" else "review", f"{f['code']}: {text}")
+
+
 def check_skill_mention(report: Report, root: Path, skills_root: Path):
     """When: every skill, both depths — a skill name cited in the text must be an installed skill."""
     for path in sorted(root.rglob("*")):
@@ -488,6 +528,7 @@ def check_skill(root: Path, depth: str, skills_root: Path, agent: str | None, fe
         report.must_fix("structure", "DEVLOG.md (Chinese update log) missing", "DEVLOG.md")
     else:
         check_language(report, devlog, "DEVLOG.md", "zh")
+        check_devlog_order(report, devlog)
     xref = root / "references" / "cross-reference.md" if (root / "references").is_dir() else root / "cross-reference.md"
     if not xref.is_file():
         report.must_fix("structure", "cross-reference.md missing", str(xref.relative_to(root)))
@@ -513,8 +554,11 @@ def check_skill(root: Path, depth: str, skills_root: Path, agent: str | None, fe
     return report
 
 
-def check_project(root: Path, depth: str) -> Report:
+def check_project(root: Path, depth: str, skills_root: Path, agent: str | None) -> Report:
     report = Report(root)
+    check_tiers(report, root, skills_root, agent)
+    if (root / "DEVLOG.md").is_file():
+        check_devlog_order(report, root / "DEVLOG.md")
     for required in ("README.md", "README-EN.md", "DEVLOG.md", "AGENTS.md"):
         if not (root / required).is_file():
             report.must_fix("structure", f"{required} missing", required)
@@ -547,7 +591,7 @@ def main() -> int:
         roots = [Path(t).resolve() for t in args.targets]
         if not roots:
             parser.error("--project needs at least one target path")
-        reports = [check_project(r, args.depth) for r in roots]
+        reports = [check_project(r, args.depth, args.skills_root, args.agent) for r in roots]
     else:
         if args.targets:
             roots = []
