@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-11 10:20 +08
+- 改了什么：合入主干 2026-12-10 的一条改动（把工具术语通用化、补上专属说明文件的索引行）。入口、示例、内容边界、记忆规范四处自动合入；`references/skill-authoring.md` 里主干改措辞的三节（局部读取、正反面规范、该松该紧）在本分支已搬到 `references/common.md`，所以冲突按本分支结构解决：这几节在 `skill-authoring.md` 里保持已删，主干对它们的两处措辞改动（「default-Read」改成「按默认整篇读」的说法）落到 `references/common.md` 里它们的新位置。
+- 为何：用户要求把所有没进主干的技能按流程合并进主干；本分支比主干落后一条提交且有一处冲突，先把主干合进来再走合并请求。
+- 涉及：`SKILL.md`、`examples/agent-snippet.md`、`references/common.md`、`references/content-boundaries.md`、`references/memory-norms.md`、`references/skill-authoring.md`、`DEVLOG.md`；无 `##` 标题改动，`kind.txt` 不变。
+
 ## 2026-12-07 20:12 +08
 - 改了什么：把主干今天新增的去文字审查接进本分支的四模块结构——新增 `references/de-prose-audit.md`；入口路由表在「怎么检查」模块加一行；`references/agent-check.md` 的深度表与跨域检查表加「可强制的文字」和「规则↔强制表」两行；`references/hub-norms.md` 文件索引按模块登记新文件；检查脚本新增「规则↔强制表」检查（来自主干）；主干今天的日志原样并入。
 - 为何：用户要求拉取全局技能更新。本分支停在 12-03 的四模块重组版，主干今天新增的去文字审查与规则强制表检查没有进来；合并时保留本分支结构，把主干内容接进来，主干本身未改。

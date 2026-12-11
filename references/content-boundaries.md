@@ -49,7 +49,7 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 ### Triage and confirmation workflow
 
 1. **Analyze** the request: convention vs workflow.
-2. **Recommend** Rule or Skill with one-sentence reason. Use AskQuestion when available: "Yes, create a Rule" / "Yes, create a Skill" / "Let me clarify".
+2. **Recommend** Rule or Skill with one-sentence reason. Use the current agent app's question-card tool when available: "Yes, create a Rule" / "Yes, create a Skill" / "Let me clarify".
 3. **Wait for confirmation** — no files until confirmed.
 4. **Execute**:
    - **Rule** → § Rule creation workflow below.

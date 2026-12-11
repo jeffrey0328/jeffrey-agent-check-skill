@@ -84,7 +84,7 @@ Applies to **every** Agent Skill created or materially reshaped under this workf
 | Must | Must not *(← overlapping Must)* |
 |------|----------------------------------|
 | Keep `SKILL.md` **routing-only**: frontmatter `description`, purpose one-liner, Commands, Route table, optional ≤5 always-on bullets | Stuff full Must/Must-not lists, Definition of Done checklists, large file indexes, or long procedures into `SKILL.md` *(← thin hub)* |
-| Put long agent content in `references/*.md` and route to them; after attach, read the matched reference(s) the task needs (by section when long) | Default-Read every `references/*.md` or the whole skill tree on attach *(← route + partial read)* |
+| Put long agent content in `references/*.md` and route to them; after attach, read the matched reference(s) the task needs (by section when long) | Read every `references/*.md` or the whole skill tree in full by default on attach *(← route + partial read)* |
 | Prefer a dedicated norms/DoD file when the hub would otherwise bloat (e.g. `references/hub-norms.md` or `references/<domain>-norms.md`) | Duplicate the same long norms in both hub and references *(← single source in references)* |
 
 **Shape checklist (create / update):**

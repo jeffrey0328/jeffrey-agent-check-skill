@@ -95,7 +95,7 @@ Write a negative (**Must not / Do not / Never / 禁止 / 不要**) **only when**
 | OK | Not OK |
 |----|--------|
 | Must: human pages = the README pair. Must not: create a separate `human-guide.html`. | Must not: create `human-guide.html`. *(alone)* |
-| Must: partial-read needed `##` only. Must not: default-Read whole multi-section file. | Must not: read whole file. *(alone)* |
+| Must: partial-read needed `##` only. Must not: read a whole multi-section file in full by default. | Must not: read whole file. *(alone)* |
 | 提交说明默认中文。 | 同句肯定后再加括号否定（例如默认中文后又写勿用英文）— 括号否定多余，只留肯定 |
 
 **If you cannot name the overlapping positive** → rewrite as **Must** only (state the allowed behavior); drop the orphan negative.
@@ -120,7 +120,7 @@ Authoring / update check (judged by a person, not scriptable; belongs with the `
 
 ### Partial read
 
-**Consuming** a skill or project/plugin rules file: do not default-Read the whole file into context.
+**Consuming** a skill or project/plugin rules file: do not read the whole file in full by default into context.
 
 Result wanted: the context holds what the task needs and little else. The hub routes to the matching `references/` file; a long multi-section file can be read by section. How to get there is the model's call; the same holds for `AGENTS.md` and plugin rules docs.
 
