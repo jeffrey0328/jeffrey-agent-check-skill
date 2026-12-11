@@ -1,9 +1,24 @@
 # DEVLOG
 
+## 2026-12-11 10:20 +08
+- 改了什么：合入主干 2026-12-10 的一条改动（把工具术语通用化、补上专属说明文件的索引行）。入口、示例、内容边界、记忆规范四处自动合入；`references/skill-authoring.md` 里主干改措辞的三节（局部读取、正反面规范、该松该紧）在本分支已搬到 `references/common.md`，所以冲突按本分支结构解决：这几节在 `skill-authoring.md` 里保持已删，主干对它们的两处措辞改动（「default-Read」改成「按默认整篇读」的说法）落到 `references/common.md` 里它们的新位置。
+- 为何：用户要求把所有没进主干的技能按流程合并进主干；本分支比主干落后一条提交且有一处冲突，先把主干合进来再走合并请求。
+- 涉及：`SKILL.md`、`examples/agent-snippet.md`、`references/common.md`、`references/content-boundaries.md`、`references/memory-norms.md`、`references/skill-authoring.md`、`DEVLOG.md`；无 `##` 标题改动，`kind.txt` 不变。
+
+## 2026-12-07 20:12 +08
+- 改了什么：把主干今天新增的去文字审查接进本分支的四模块结构——新增 `references/de-prose-audit.md`；入口路由表在「怎么检查」模块加一行；`references/agent-check.md` 的深度表与跨域检查表加「可强制的文字」和「规则↔强制表」两行；`references/hub-norms.md` 文件索引按模块登记新文件；检查脚本新增「规则↔强制表」检查（来自主干）；主干今天的日志原样并入。
+- 为何：用户要求拉取全局技能更新。本分支停在 12-03 的四模块重组版，主干今天新增的去文字审查与规则强制表检查没有进来；合并时保留本分支结构，把主干内容接进来，主干本身未改。
+- 涉及：`SKILL.md`、`references/agent-check.md`、`references/hub-norms.md`、`references/cross-reference.md`、`references/de-prose-audit.md`（新）、`scripts/run_agent_check.py`、`README.md`、`README-EN.md`、`DEVLOG.md`；`kind.txt` 未改（仍为底本）。
+
 ## 2026-12-07 13:40 +08
 - 改了什么：新增 `references/de-prose-audit.md`——给代理看的文字逐条主张分三类（复述代码的删、可机械强制的变成类型／检查／测试并把原文删干净、不可约的判断留下且写短），留下的文字要在真实任务上挣到位置（预先登记去留标准、几种条件各跑几次、只评盲化的差异和产物、评审用另一家厂商的模型），运营／运行时／安全类规则在真正有强制代码并验证通过前不许删；路由表、检查门（深度与跨域表）、枢纽规范文件索引、关联记录、两份 README 同步。检查脚本新增「规则↔强制表」检查：项目 `AGENTS.md` 全查时认表头（规则＋强制，中英文都认），没有表算待判断，强制栏空算必须修，写了「没有机制」的算待判断；快查不跑这一项。
 - 为何：用户 2026-12-07 裁定两件：去文字审查的归属定在检查技能（内容审查的标准与做法回到检查门这一家，工作流程技能只留触发和指针）；规则↔强制表进体检脚本，让「每条规则写明什么东西强制它」变成机器检查，而不是又一段文字。
 - 涉及：`references/de-prose-audit.md`（新）、`SKILL.md`、`references/agent-check.md`、`references/hub-norms.md`、`references/cross-reference.md`、`scripts/run_agent_check.py`、`README.md`、`README-EN.md`、`DEVLOG.md`；`kind.txt` 未改（仍为底本，本次由用户直接下令）。
+
+## 2026-12-03 20:13 +08
+- 改了什么：按「内容大模块」逻辑重组全文。入口路由改为四个模块（通用／全局／项目内／怎么检查）；新建 `references/common.md`，承载两边共用的规范与九条结构原则（一个内容一个家、通用层是底线不是全文、判定条件写在上一层、特化只追加不推翻、结构按分类入口按处境、通用层短到能读完、深度不超过三层、先删再分、描述总结与触发同句）。文件语言、措辞禁令（应用名／人名）、肯定否定配对、松紧判据、局部读取、人类页一对与更新日志格式从 skill-authoring 迁入 common，成为唯一家；skill-authoring 只留技能特有内容，描述规范改为「总结与触发同句、触发词在前 300 字符」。content-boundaries 新增 § Skill placement（技能放全局还是项目内）；rule-norms 新增 § User-level AGENTS.md；project-norms 改为回答三个项目问题（何时写项目 AGENTS.md、何时用当前应用的特定规则格式、项目内技能怎么写）；agent-check 的域路由、深度、跨域检查接入 common，并新增「一个家」与「引用的 § 标题存在」两项；hub-norms 文件索引按模块重排，删掉与 common 重复的人类页／语言／措辞正文。
+- 为何：用户要求按「先通用后特殊、按内容大模块拆标题、同一内容不重复写」的原则重写检查技能，并把这套原则写进技能本身。卡片裁定：描述总结在前、边界／写法／语言都放通用、检查门禁独立顶层、插件与记忆归全局各一节。
+- 涉及：`SKILL.md`、`references/common.md`（新）、`skill-authoring.md`、`content-boundaries.md`、`rule-norms.md`、`project-norms.md`、`agent-check.md`、`hub-norms.md`、`plugin-norms.md`、`memory-norms.md`、`preferences.md`、`cross-reference.md`、`examples/agent-snippet.md`、`README.md`、`README-EN.md`、`DEVLOG.md`。外部指针同步：工作流程技能 `SKILL.md` § Updating skills、`AGENTS.md`、`references/project-rules.md` 三处、`references/external-cli-dispatch.md`、`references/cross-reference.md`；配置技能 `references/hub-norms.md` 两处；技能队根 `AGENTS.md`。`kind.txt` 未改（用户未要求换类型）；`sync-on-update.md` 引用的节仍在原位，未改。
 
 ## 2026-12-03 17:05 +08
 - 改了什么：记忆单一 home 口径收紧：memory-norms § Write 与 content-boundaries § Precedence 的「规则进技能后记忆最多留指针」改为「整条删除记忆条目（先吸收独特事实）、不留指针」。
