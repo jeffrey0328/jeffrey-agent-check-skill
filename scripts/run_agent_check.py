@@ -6,11 +6,14 @@ the agent judges `review` findings and everything this script does not cover.
 New repeatable checks are added to this file, not re-written as chat-only code.
 
 Usage:
-  python scripts/run_agent_check.py [--depth quick|full] [--json] [--skills-root PATH] [target ...]
+  python scripts/run_agent_check.py [--depth quick|full] [--agent NAME] [--no-fetch] [--json] [--skills-root PATH] [target ...]
   python scripts/run_agent_check.py --project PATH [--depth quick|full] [--json]
 
 Targets: skill folder names under the skills root, or absolute skill paths.
 No targets = every global skill under the skills root (dirs with SKILL.md).
+NAME is the lowercase name of the current agent app (default: environment variable
+AGENT_APP). The `sync` check runs at both depths on every skill that is a git checkout:
+it runs the workflow skill's scripts/git_state.py and maps its flags to findings.
 Exit code: 1 when any must-fix finding exists, else 0.
 
 Heuristics (language ratio, machine-local values, forbidden names) emit
@@ -22,6 +25,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -77,6 +81,21 @@ RULE_TABLE_HEADER = re.compile(
 TABLE_SEP = re.compile(r"^\|\s*:?-{2,}")
 # An enforcement cell that names no mechanism: the agent confirms the rule is a
 # judgment call and that the row records why.
+# git_state.py flags (workflow skill scripts/git_state.py) -> severity and wording.
+SYNC_SCRIPT = ("jeffrey-agent-workflow-skill", "scripts", "git_state.py")
+SYNC_FLAGS = {
+    "NO_REPO": ("must-fix", "not a git repository"),
+    "NO_REMOTE": ("must-fix", "repository has no remote"),
+    "FETCH_FAILED": ("must-fix", "fetch failed; the other sync flags are not judged"),
+    "NOT_ON_EXPECTED": ("must-fix", "not resting on the branch it belongs on"),
+    "BEHIND_REMOTE": ("must-fix", "behind its remote branch"),
+    "BEHIND_TRUNK": ("must-fix", "does not contain the latest remote trunk"),
+    "DIRTY": ("review", "uncommitted changes"),
+    "UNPUSHED": ("review", "commits not pushed"),
+    "ON_WORK_BRANCH": ("review", "on a work branch"),
+    "NO_UPSTREAM": ("review", "branch is not on the remote yet"),
+    "DETACHED": ("review", "HEAD is detached"),
+}
 NO_MECHANISM = re.compile(r"^\s*(?:none|n/?a|prose|text only|judgment call|判断|文字|无|没有)\b", re.I)
 
 
@@ -346,6 +365,33 @@ def check_readme_pair(report: Report, root: Path, depth: str):
                 report.must_fix("install-prompt", "no human git clone command in Install", path.name)
 
 
+def check_sync(report: Report, root: Path, skills_root: Path, agent: str | None, fetch: bool):
+    """When: every skill that is a git checkout, both depths ? level with the remote."""
+    if not (root / ".git").exists():
+        return
+    if not agent:
+        report.review("sync", "sync check skipped: --agent / AGENT_APP is not set")
+        return
+    script = skills_root.joinpath(*SYNC_SCRIPT)
+    if not script.is_file():
+        report.review("sync", f"sync check skipped: {'/'.join(SYNC_SCRIPT)} not found under the skills root")
+        return
+    cmd = [sys.executable, str(script), "--repo", str(root), "--agent", agent, "--json"]
+    if not fetch:
+        cmd.append("--no-fetch")
+    try:
+        run = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+        state = json.loads(run.stdout)
+    except (OSError, subprocess.TimeoutExpired, ValueError) as exc:
+        report.review("sync", f"sync check could not run: {type(exc).__name__}")
+        return
+    facts = state.get("facts", {})
+    for flag in state.get("flags", []):
+        severity, text = SYNC_FLAGS.get(flag, ("review", f"unknown flag {flag}"))
+        where = f" (on {facts['branch']}, belongs on {facts['expected']})" if facts.get("branch") and facts.get("expected") else ""
+        report.add("sync", severity, f"{flag}: {text}{where}")
+
+
 DESCRIPTION_FRONT = 300
 
 
@@ -357,7 +403,7 @@ def check_description(report: Report, desc: str):
 
 
 
-def check_skill(root: Path, depth: str) -> Report:
+def check_skill(root: Path, depth: str, skills_root: Path, agent: str | None, fetch: bool) -> Report:
     report = Report(root)
     skill_md = root / "SKILL.md"
     if not skill_md.is_file():
@@ -402,6 +448,7 @@ def check_skill(root: Path, depth: str) -> Report:
     if not examples.is_dir() or not any(examples.iterdir()):
         report.must_fix("structure", "examples/ missing or empty (layer 3)", "examples/")
     check_readme_pair(report, root, depth)
+    check_sync(report, root, skills_root, agent, fetch)
     if depth == "full":
         body = strip_frontmatter(text)
         if len(body.splitlines()) > 100 or len(body) > 4000:
@@ -442,6 +489,8 @@ def main() -> int:
     parser.add_argument("--skills-root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--depth", choices=["quick", "full"], default="quick")
     parser.add_argument("--project", action="store_true", help="treat targets as project repos")
+    parser.add_argument("--agent", default=os.environ.get("AGENT_APP") or None, help="lowercase agent app name (default: AGENT_APP)")
+    parser.add_argument("--no-fetch", action="store_true", help="sync check: skip git fetch")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -461,7 +510,7 @@ def main() -> int:
                 d for d in args.skills_root.iterdir()
                 if d.is_dir() and (d / "SKILL.md").is_file() and not d.name.startswith(".")
             )
-        reports = [check_skill(r, args.depth) for r in roots]
+        reports = [check_skill(r, args.depth, args.skills_root, args.agent, not args.no_fetch) for r in roots]
 
     must_fix = sum(1 for r in reports for f in r.findings if f["severity"] == "must-fix")
     if args.json:
