@@ -22,7 +22,7 @@ The second half of the check standard (the first half is the current agent app�
 
 - Question cards, context-on-card, one-card-one-question, repeat-avoidance: `jeffrey-agent-workflow-skill` § Asking the user.
 - Memory-update announcements and profile auto-maintenance: `jeffrey-agent-workflow-skill` § Memory updates.
-- Feedback and reports describe every change or gap by its content and purpose in plain language, never by bare file name — the user does not memorize file roles. A file path may follow as a trailing hint, never as the subject of the finding.
+- Feedback and reports describe every change or gap by its content and purpose in plain language, never by bare file name — the user does not memorize file roles. A file path may follow as a trailing hint, never as the subject of the finding. The shape of every report after a change is `jeffrey-agent-workflow-skill` § Language, Report shape.
 - Scriptable checks through the fixed gate script: `agent-check.md` § Flow.
 - One conversation one thing; unrelated input: `jeffrey-agent-workflow-skill` § Unrelated input.
 - Edit the original in place: `jeffrey-agent-workflow-skill` § Updating skills.
