@@ -16,6 +16,7 @@ A project's **governance files** are created and maintained per the current agen
 - When a passage only one agent app can follow (its tools, install paths, model keys, spec file), it goes to that app's adapter home: the project's `.agents/` directory and that app's adapter file, or the app's own rule-file format when the app defines one (a `.mdc` with globs / alwaysApply is one such format).
 - Ownership tests: `references/content-boundaries.md` § Judging agent-specific content. Which repo or branch holds it: `references/rule-norms.md` § Which home.
 - The neutral `AGENTS.md` keeps at most a pointer to the adapter, never the adapter's body.
+- The neutral `AGENTS.md` never names an agent's base branch (2026-12-11). The branch name is agent-specific, and a repository where the agent has no spec file has no such branch; the branch flow is `jeffrey-agent-workflow-skill` `references/git-workflow.md` § Git workflow, Default flow.
 
 ## In-project skills
 
@@ -38,6 +39,7 @@ A project's **governance files** are created and maintained per the current agen
 | Check | Pass |
 |-------|------|
 | Layout | `AGENTS.md` neutral + `.agents/` for agent-only content, per sibling `jeffrey-agent-workflow-skill/references/project-rules.md` |
+| Base branch | The neutral `AGENTS.md` names no agent's base branch (`<agent>/main`) |
 | Required-skill gates | Every must-load skill named in `AGENTS.md` exists and is loadable in the current app |
 | Pointers | All file/skill pointers resolve; no leftover path to a renamed skill |
 | Human pages | Pair per `references/common.md`; project shape per sibling `jeffrey-agent-workflow-skill` § Projects |
