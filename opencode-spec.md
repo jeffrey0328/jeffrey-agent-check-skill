@@ -1,13 +1,14 @@
 # opencode specification
 
-opencode-specific paths, formats and tooling bindings for `jeffrey-agent-check-skill`. Every fact below names where it was read (source file in the opencode repository, or an observation on this machine) and the date it was read: 2026-12-11. A fact with no such mark is not recorded here.
+opencode-specific paths, formats and tooling bindings for `jeffrey-agent-check-skill`. Every fact below names where it was read (source file in the opencode repository, or an observation on this machine) and the date it was read: source facts 2026-12-11, machine observations re-checked 2026-12-15. A fact with no such mark is not recorded here.
 
 ## Discovery paths
 
-- Global skills: `~/.config/opencode/skills/<id>/SKILL.md` (observed: the skills of this user are loaded from there). More directories or HTTP catalogs go in the `skills` array of the config. Source: `packages/core/src/plugin/skill/extend.md` § Skill.
+- Global skills: `~/.blackbean/skills/<id>/SKILL.md` (observed 2026-12-15: the skills of this user live under that directory on this machine). More directories or HTTP catalogs go in the `skills` array of the config. Source: `packages/core/src/plugin/skill/extend.md` § Skill.
 - Project skills: `.opencode/skills/<id>/SKILL.md`. Source: `extend.md` § Skill, the example path.
-- Global config: `~/.config/opencode/opencode.json` (observed); plugins are listed in its `plugins` entries (`extend.md` § Plugin).
-- Global instructions: `~/.config/opencode/AGENTS.md`; project instructions: `AGENTS.md` where the guidance applies; files are combined, nearest last, and conflicts are not resolved. Source: `extend.md` § Instructions.
+- Global config: `~/.blackbean/opencode.json` (observed 2026-12-15: the file exists on this machine); plugins are listed in its `plugins` entries (`extend.md` § Plugin).
+- Global instructions: `~/.blackbean/AGENTS.md` (source: `extend.md`; not present on this machine, observed 2026-12-15); project instructions: `AGENTS.md` where the guidance applies; files are combined, nearest last, and conflicts are not resolved. Source: `extend.md` § Instructions.
+- The pre-2026-12-15 root `~/.config/opencode` is legacy and unused (the root moved to `~/.blackbean` on 2026-12-15); global paths belong under `~/.blackbean`.
 
 ## Skill spec (`SKILL.md`)
 
