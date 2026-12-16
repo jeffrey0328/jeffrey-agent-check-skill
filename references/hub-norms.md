@@ -39,7 +39,7 @@
 
 ## Must
 
-- **The gate runs before use and before update** of any covered content (skill, plugin, project governance files, rule, memory): quick before use, full before update — `references/agent-check.md`. Scriptable checks run through the fixed `scripts/run_agent_check.py`; a newly discovered repeatable check is added to that script (or the owning skill's `scripts/`), not re-written as chat-only code each run.
+- **The gate runs before use and before update** of any covered content (skill, plugin, project governance files, rule, memory): quick before use, full before update — `references/agent-check.md`. Scriptable checks run through the fixed `scripts/run_agent_check.py`; a newly discovered repeatable check is placed by scope — that script, the owning skill's `scripts/`, or, when it only targets one project, the project itself with a row in its `AGENTS.md` rule table (sibling `jeffrey-agent-workflow-skill` `references/corrections.md` § From the first correction) — not re-written as chat-only code each run.
 - The standard is the current agent app's spec for that content type + `references/preferences.md`; read the current app's spec first.
 - **Common before specific:** writing any skill, rule or project governance file reads `references/common.md` first, then the module file. Creating or editing a skill then reads `references/skill-authoring.md`.
 - This skill is content-triggered (loads when agent-related content is touched) and stays in effect once loaded: other skills created or updated this turn follow `references/sync-on-update.md`.
