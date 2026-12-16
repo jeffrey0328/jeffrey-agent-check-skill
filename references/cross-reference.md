@@ -64,6 +64,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `skill-authoring.md` header | whole file (gate) |
 | `plugin-norms.md` / `project-norms.md` / `rule-norms.md` / `memory-norms.md` headers + check lists | § Depth / § Flow |
 | `sync-on-update.md` § Resident | whole file (full depth) |
+| **Cites:** sibling `jeffrey-agent-workflow-skill/references/corrections.md` § From the first correction (check placement by scope) | Pointer |
 
 ### skill-authoring.md
 | Referenced by | Scope |
@@ -143,6 +144,7 @@ Records **who references each tracked file** and whether the reference is to the
 |---------------|------|
 | `SKILL.md` Route「own file index / DoD」+ Always | whole file |
 | `common.md` § Partial read (thin-hub reference layout) | whole file |
+| **Cites:** sibling `jeffrey-agent-workflow-skill/references/corrections.md` § From the first correction (check placement by scope) | Pointer |
 
 ### de-prose-audit.md
 | Referenced by | Scope |
