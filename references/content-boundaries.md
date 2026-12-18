@@ -13,7 +13,7 @@ Four homes: **Skill**, **user-level AGENTS.md** (agent config home), **project r
    - About the user (role, decision tendency, language habit, preference stated as fact) or an external-resource pointer → auto-memory **user scope**; decision/language facts go to the single-home profile `user-decision-language-profile`.
    - A project fact not derivable from code or git (decision, owner, absolute deadline) → auto-memory **project scope**.
 3. **A directive — how the agent must act?**
-   - Applies only inside one project → project `AGENTS.md` / `.agents/` (`jeffrey-agent-workflow-skill/references/project-rules.md`).
+   - Applies only inside one project → project `AGENTS.md` / `.agents/` (`references/project-rules.md`).
    - One agent app only → that app's config repo, or the owning skill's `<agent>/main` spec (`rule-norms.md` § Which home).
    - Every session must follow it, whatever the task → user-level `AGENTS.md`; this is its only entry condition, at most 10 lines in total.
    - Needed only in one kind of situation or task (including work on the agent config home: sync, plugin inventory, machine setup) → the owning skill, whose description is the trigger; shared operating rules → `jeffrey-agent-workflow-skill`. Rule-vs-Skill triage and the user's confirmation come first (§ Rule vs Skill triage below).
@@ -37,7 +37,7 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 | **Examples** | Naming, error-handling, path-scoped plugin norms | PR workflow, migrations, domain codegen |
 | **Analogy** | Traffic rules | Driving tutorial |
 
-**Heuristic**: A **few bullets** (&lt; 10 lines) that apply repo-wide → **inline in `AGENTS.md`**. Same length but **one directory only**, or **≥ 10 lines** → satellite **`.md` anywhere** + AGENTS pointer with **trigger** — no fixed `docs/` layout; **`.mdc` only** for globs/alwaysApply. **Steps / deep workflow** → **Skill**. Details: `jeffrey-agent-workflow-skill/references/project-rules.md` §1.1.1.
+**Heuristic**: A **few bullets** (&lt; 10 lines) that apply repo-wide → **inline in `AGENTS.md`**. Same length but **one directory only**, or **≥ 10 lines** → satellite **`.md` anywhere** + AGENTS pointer with **trigger** — no fixed `docs/` layout; **`.mdc` only** for globs/alwaysApply. **Steps / deep workflow** → **Skill**. Details: `references/project-rules.md` §1.1.1.
 
 **Core tests when skill-vs-rule is ambiguous (2026-11-22):**
 
@@ -80,7 +80,7 @@ In-project skills still follow `references/common.md` and `references/skill-auth
 2. Scope: repo-wide vs one directory / file type?  
 3. Length estimate (&lt; 10 lines vs longer)
 
-**B. Place** per `jeffrey-agent-workflow-skill/references/project-rules.md` §1.1.1 — the inline-vs-satellite gate (short repo-wide bullets inline in `AGENTS.md`; otherwise a satellite `.md` + an `AGENTS.md` pointer stating trigger + path + how to read; `.mdc` only for globs/alwaysApply).
+**B. Place** per `references/project-rules.md` §1.1.1 — the inline-vs-satellite gate (short repo-wide bullets inline in `AGENTS.md`; otherwise a satellite `.md` + an `AGENTS.md` pointer stating trigger + path + how to read; `.mdc` only for globs/alwaysApply).
 
 **C. Format.** The `.mdc` template and frontmatter field table are `project-rules.md` §3 (Rule file format) + § Frontmatter; folder `.md` is fine when it fits better. Follow that home.
 

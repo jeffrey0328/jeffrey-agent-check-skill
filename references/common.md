@@ -35,7 +35,7 @@ Whole-file test: pick a situation, walk from the hub down; reach the right secti
 - `README.md` is the Chinese default human page; `README-EN.md` is the English companion. Same facts, mutual top links.
 - `DEVLOG.md` is the Chinese update log: newest first, one entry per meaningful update (content, scripts, layout). Entry heading `## YYYY-MM-DD HH:MM +08` (local time). Each entry carries three bullets: **改了什么** (the concrete change), **为何** (the trigger: the user's instruction, an observed pitfall, a cited source change), **涉及** (files touched; companions checked, or why skipped). A pure typo/format fix may skip the entry but still runs the companion check. Entries already written in another language are translated into Chinese in place (same facts), not left bilingual. Missing `DEVLOG.md`, or a non-Chinese body, is must-fix at both check depths.
 - Writing a skill → its README shape (install prompt, the three content sections) is `references/skill-authoring.md` § README at skill root + § Install prompt.
-- Writing a project → its README shape (intro, progress log) is sibling `jeffrey-agent-workflow-skill` § Projects.
+- Writing a project → its README shape (intro, progress log) is sibling `jeffrey-agent-workflow-skill` `references/startup-and-layout.md` § Projects.
 
 ## File language (required)
 
@@ -86,7 +86,7 @@ Do not write the name of any person (the user, a teammate, a reviewer, an owner)
 
 ### Positive / negative norms
 
-Applies to skill `SKILL.md` / `references/` and project rules (`AGENTS.md`, satellites, `.mdc`). Same rule in sibling `jeffrey-agent-workflow-skill/references/project-rules.md` § Writing norms.
+Applies to skill `SKILL.md` / `references/` and project rules (`AGENTS.md`, satellites, `.mdc`). Same rule in `references/project-rules.md` § Writing norms.
 
 **Prefer affirmative** imperatives (**Must** / **Do** / **When→Then**).
 
@@ -130,8 +130,8 @@ Result wanted: the context holds what the task needs and little else. The hub ro
 
 No machine-local values (absolute paths with a username, device serials, addresses, account or session ids, tokens, keys, phone numbers, emails) and no secrets in committed content. Such values live in a git-ignored `local.md` beside the file that needs them, with a committed `local.example.md` carrying the same keys and `<PLACEHOLDER>` values; committed text refers to the key, not the value.
 
-The full rule, the staged-diff scan and the private-input procedure are sibling `jeffrey-agent-workflow-skill` § Privacy in committed content. The check side is `references/agent-check.md` § Cross-domain.
+The full rule, the staged-diff scan and the private-input procedure are sibling `jeffrey-agent-workflow-skill` `references/git-workflow.md` § Privacy in committed content. The check side is `references/agent-check.md` § Cross-domain.
 
 ## Before writing
 
-Read the current original and edit in place; explore the source, examples and docs before writing; read the target skill's `references/cross-reference.md` before changing its files. Canonical: sibling `jeffrey-agent-workflow-skill` § Updating skills. Skill-specific exploration order → `references/skill-authoring.md` § Exploration checklist.
+Read the current original and edit in place; explore the source, examples and docs before writing; read the target skill's `references/cross-reference.md` before changing its files. Canonical: sibling `jeffrey-agent-workflow-skill` `references/configuration-updates.md` § Updating skills. Skill-specific exploration order → `references/skill-authoring.md` § Exploration checklist.

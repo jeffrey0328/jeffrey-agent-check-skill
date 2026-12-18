@@ -1,6 +1,6 @@
 # Rule norms & checks
 
-Rules (user-level `AGENTS.md` in the agent config home, project `.mdc`, global commands, hooks, subagent definitions) are created and maintained per the current agent app's rule spec plus `references/preferences.md`. Shared norms — structure principles, file language, wording, body writing — are `references/common.md`; read that first. Canonical decision criteria, triage and rule-creation steps live in `references/content-boundaries.md` § Rule vs Skill triage / § Rule creation workflow; project placement detail in sibling `jeffrey-agent-workflow-skill/references/project-rules.md`; placement of agent-only content is canonical in § Which home below. This file routes there and adds the check standard.
+Rules (user-level `AGENTS.md` in the agent config home, project `.mdc`, global commands, hooks, subagent definitions) are created and maintained per the current agent app's rule spec plus `references/preferences.md`. Shared norms — structure principles, file language, wording, body writing — are `references/common.md`; read that first. Canonical decision criteria, triage and rule-creation steps live in `references/content-boundaries.md` § Rule vs Skill triage / § Rule creation workflow; project placement detail in `references/project-rules.md`; placement of agent-only content is canonical in § Which home below. This file routes there and adds the check standard.
 
 **读法:** § Which home for placement; § User-level AGENTS.md when the home is the config file; § Check list for the gate.
 
@@ -32,7 +32,7 @@ When the home is the user-level `AGENTS.md` in the agent config home, not a skil
 |-------|------|
 | Placement | Content sits in the home § Which home assigns; agent-only content is on the `<agent>/main` base branch, not in shared files |
 | User-level scope | § User-level AGENTS.md holds: every line applies to every session, at most 10 lines, situation-bound content in a skill with at most a pointer here |
-| Format | `.mdc` frontmatter and structure per sibling `jeffrey-agent-workflow-skill/references/project-rules.md` § 3; user `AGENTS.md` sections current |
+| Format | `.mdc` frontmatter and structure per `references/project-rules.md` § 3; user `AGENTS.md` sections current |
 | Subagent definitions | Structure and fields per the current app's subagent spec, read first; every skill, tool or file it names exists; it holds the role and its limits, and procedures that other work reuses live in a skill |
 | Writing norms | Positive/negative pairing and partial-read friendliness per `references/common.md` § Body writing (sectioned, 读法 table when long) |
 | Pointers | Every skill/file pointer resolves; no leftover path to a renamed skill directory |
