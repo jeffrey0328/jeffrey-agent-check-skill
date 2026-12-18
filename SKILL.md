@@ -47,6 +47,7 @@ Four modules: **Common** (read before writing anything), **Global** and **In-pro
 |--------|-------------|------------|
 | Common | Structure principles, human pages, update log, file language, wording, body writing — anything both homes share | `references/common.md` |
 | Common | Where a content goes: skill vs rule vs AGENTS.md vs memory; triage; ownership; global vs in-project skill | `references/content-boundaries.md` |
+| Common | Create or update a project's agent rules: AGENTS.md, satellites, `.mdc`, templates, DoD; large-repo exploration | `references/project-rules.md` · `references/repo-exploration.md` |
 | Global | Create/update a skill: shape, layers, companions, id, description, invoke mode, kind, experience, sync, brief (**also** overrides the built-in `create-skill`) | `references/skill-authoring.md` |
 | Global | Rules, user-level AGENTS.md, `.mdc`, global commands, hooks, subagent definitions | `references/rule-norms.md` |
 | Global | Plugin create/update/install/check, manifests, version pins, install records | `references/plugin-norms.md` |

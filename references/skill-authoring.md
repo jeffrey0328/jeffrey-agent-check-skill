@@ -1,6 +1,6 @@
 # Agent Skill authoring workflow
 
-Read this when **creating or updating** any Agent Skill. Shared norms — structure principles, file language, wording, body writing, human-page pair — are `references/common.md`; read that first. This file adds what is specific to a skill. For large-repo exploration, also read **`jeffrey-agent-workflow-skill/references/repo-exploration.md`**. Checks run through the gate in `references/agent-check.md`; sync after an update: `references/sync-on-update.md`.
+Read this when **creating or updating** any Agent Skill. Shared norms — structure principles, file language, wording, body writing, human-page pair — are `references/common.md`; read that first. This file adds what is specific to a skill. For large-repo exploration, also read **`repo-exploration.md`**. Checks run through the gate in `references/agent-check.md`; sync after an update: `references/sync-on-update.md`.
 
 **读法:** § Exploration checklist before editing; § File roles / § Three layers / § Thin hub for shape; § README / § Install prompt for human pages; § Global skill id / § Spoken names / § Description / § Auto-invocation for naming and triggering; § Skill kind / § Experience records for rewrite policy; § Synchronize / § Post-write brief before closing.
 
@@ -184,7 +184,7 @@ Steps:
 
 The wording ban and its exceptions are `references/common.md` § Wording. This section is the mechanism for the one file where an agent app name may appear.
 
-A skill repo can be referenced by several agent apps (each app's skills parent repo pins it). The part only one agent app understands lives on that app's own **base branch** of the skill repo (the trunk plus that agent's specific files; branch set and work-branch naming are shared rules written with `<agent>` placeholders in `jeffrey-agent-workflow-skill` § Git workflow), as **one file in the skill folder root**, and nowhere else.
+A skill repo can be referenced by several agent apps (each app's skills parent repo pins it). The part only one agent app understands lives on that app's own **base branch** of the skill repo (the trunk plus that agent's specific files; branch set and work-branch naming are shared rules written with `<agent>` placeholders in `jeffrey-agent-workflow-skill` `references/git-workflow.md` § Git workflow), as **one file in the skill folder root**, and nowhere else.
 
 - **Naming rule:** `<agent>-spec.md`, where `<agent>` is the lowercase agent app name (one lowercase word, no spaces). It is the only file in a skill where an agent app name may appear, in its name and in its text.
 - **Index:** `SKILL.md` on the default branch carries one line that states this naming rule and where the file sits (`<agent>-spec.md` in this folder, on the current agent's base branch; read the one for the current agent app if it exists). It names no agent and does not describe the file.
@@ -359,7 +359,7 @@ Scope: a routine content or typo fix in one skill only needs **that skill's** `c
 
 ## Post-write user brief (required)
 
-After **create or meaningful update** of a Skill (new Route row, new `references/*.md`, new triggers, hub→child dispatch), first run the full check and judge its person-judged items yourself (paired negatives, loose versus tight, no invented cases); fix what you find before reporting, and list only what is the user's to decide. Then the agent **must** end the turn with a user-facing brief in the shape of `jeffrey-agent-workflow-skill` § Language, Report shape, not only "已写入". It covers:
+After **create or meaningful update** of a Skill (new Route row, new `references/*.md`, new triggers, hub→child dispatch), first run the full check and judge its person-judged items yourself (paired negatives, loose versus tight, no invented cases); fix what you find before reporting, and list only what is the user's to decide. Then the agent **must** end the turn with a user-facing brief in the shape of `jeffrey-agent-workflow-skill` `references/conversation-norms.md` § Language, Report shape, not only "已写入". It covers:
 
 1. **改了什么** — the change in plain words, by content, with no file list.
 2. **带来的变化** — what the change makes different in practice: the benefit, the risk, and what the user has to accept.
