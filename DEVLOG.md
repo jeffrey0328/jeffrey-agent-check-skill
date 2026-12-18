@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-18 22:07 +08
+- 改了什么：接收工作流程技能迁来的项目规则编写正文（`references/project-rules.md`，原 §1–11）与两个示例模板（`examples/agent-adapter.md`、`examples/project-rule-bootstrap.mdc`），并接收大仓库探索（`references/repo-exploration.md`）；原来指向工作流程技能的路径改为本技能内路径，总目录路由加一行「项目规则与仓库探索」。关联记录补上三份新文件与两个示例的条目，项目规范、规则规范、公共规范、内容边界和技能编写里的指针同步改为本地节（项目规则的写作模板和完成清单随正文一起进来）。工作流程技能的验收实践未迁来，留在那边的 `references/acceptance.md`。
+- 为何：采纳 Opus 5.5 的工作流程技能优化方案——项目规则的编写规范与检查口径本来就同属规范检查，迁到同一技能后指针本地化，工作流程技能只留工作流程本身。用户要求按方案改完做测试。
+- 涉及：`references/project-rules.md`、`references/repo-exploration.md`（新迁入）、`examples/agent-adapter.md`、`examples/project-rule-bootstrap.mdc`（新迁入）、`SKILL.md`、`references/cross-reference.md`、`references/content-boundaries.md`、`references/common.md`、`references/project-norms.md`、`references/rule-norms.md`、`references/skill-authoring.md`、`examples/agent-snippet.md`、`DEVLOG.md`；两份说明页未写项目规则细节，未改。
+
 ## 2026-12-16 22:15 +08
 - 改了什么：新检查的放置口径补上适用范围判断，与工作流程技能的纠错规则同步：只针对一个项目的检查留在该项目里并记进其 AGENTS.md 的规则↔强制表，跨技能的进固定体检脚本，单技能领域的进该技能脚本目录；门禁流程、必备条、关联记录与两份介绍同步。
 - 为何：用户提出建检查前要判断它是否只针对当前项目，是则只存项目里并记进 AGENTS.md；正文在工作流程技能的纠错规则，本技能各处口径随之同步。
