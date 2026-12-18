@@ -34,11 +34,11 @@ Records **who references each tracked file** and whether the reference is to the
 | `memory-norms.md` § Check list | § Wording |
 | `preferences.md` § Skill shape & language | § Body writing / § File language |
 | `examples/agent-snippet.md` § Norms | § Body writing |
-| sibling `jeffrey-agent-workflow-skill/references/project-rules.md` (§ Partial read line + § Writing norms + DoD) | § Partial read / § Positive / negative norms |
+| `references/project-rules.md` (§ Partial read line + § Writing norms + DoD) | § Partial read / § Positive / negative norms |
 | sibling `jeffrey-agent-workflow-skill/references/external-cli-dispatch.md` (intro) | § Agent-app names (dispatch-target exemption) |
-| sibling `jeffrey-agent-workflow-skill/SKILL.md` § Updating skills + `AGENTS.md` | § File language / § Wording / § Body writing |
+| sibling `jeffrey-agent-workflow-skill` `references/configuration-updates.md` § Updating skills + `AGENTS.md` | § File language / § Wording / § Body writing |
 | sibling `jeffrey-agent-config-skill/references/hub-norms.md` | § Agent-app names / § Positive / negative norms |
-| **Cites:** `skill-authoring.md` § README / § Install prompt / § Spoken names / § Agent-specific spec file / § Thin hub / § Exploration checklist; `content-boundaries.md`; `agent-check.md` § Depth / § Cross-domain; sibling `jeffrey-agent-workflow-skill` § Projects / § Privacy in committed content / § Updating skills / `references/project-rules.md` § Writing norms / `references/external-cli-dispatch.md`; sibling `jeffrey-design-taste-skill` | pointer |
+| **Cites:** `skill-authoring.md` § README / § Install prompt / § Spoken names / § Agent-specific spec file / § Thin hub / § Exploration checklist; `content-boundaries.md`; `agent-check.md` § Depth / § Cross-domain; `references/project-rules.md` § Writing norms; sibling `jeffrey-agent-workflow-skill` `references/startup-and-layout.md` § Projects, `references/git-workflow.md` § Privacy in committed content, `references/configuration-updates.md` § Updating skills, `references/external-cli-dispatch.md`; sibling `jeffrey-design-taste-skill` | pointer |
 
 ### content-boundaries.md
 | Referenced by | Scope |
@@ -50,10 +50,10 @@ Records **who references each tracked file** and whether the reference is to the
 | `project-norms.md` § When to write project AGENTS.md + § Agent-specific rule format + § In-project skills + § Check list | § Rule vs Skill triage / § Judging agent-specific content / § Where agent-specific content lives / § Skill placement |
 | `skill-authoring.md` § Global skill id + § Experience records | § Skill placement / whole file |
 | `preferences.md` § Naming & creation | § Rule vs Skill triage |
-| sibling `jeffrey-agent-workflow-skill/SKILL.md` § Rules, Skills and repos + § Agent-specific spec index | § Rule vs Skill triage / § Judging agent-specific content |
-| sibling `jeffrey-agent-workflow-skill/references/project-rules.md` (triage gate + templates table) + `delegate-new-chat.md` § Agent-specific procedure | § Rule vs Skill triage / § Where agent-specific content lives |
+| sibling `jeffrey-agent-workflow-skill/SKILL.md` § Situations + § Agent-specific spec index | § Rule vs Skill triage / § Judging agent-specific content |
+| `references/project-rules.md` (triage gate + templates table) + sibling `jeffrey-agent-workflow-skill/references/delegate-new-chat.md` § Agent-specific procedure | § Rule vs Skill triage / § Where agent-specific content lives |
 | sibling `jeffrey-agent-workflow-skill/README.md` / `README-EN.md` | whole file |
-| **Cites:** `memory-norms.md` § Write; `rule-norms.md` § Which home; `skill-authoring.md` § File roles / § Agent-specific spec file / § Global skill id; `common.md` § Body writing; `project-norms.md`; `preferences.md` header; sibling `jeffrey-agent-workflow-skill/references/project-rules.md` §1.1.1 + `SKILL.md` § Agent-specific spec index | pointer |
+| **Cites:** `memory-norms.md` § Write; `rule-norms.md` § Which home; `skill-authoring.md` § File roles / § Agent-specific spec file / § Global skill id; `common.md` § Body writing; `project-norms.md`; `preferences.md` header; `references/project-rules.md` §1.1.1 + sibling `jeffrey-agent-workflow-skill/SKILL.md` § Agent-specific spec index | pointer |
 
 ### agent-check.md
 | Referenced by | Scope |
@@ -79,7 +79,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `rule-norms.md` § Which home | § Agent-specific spec file |
 | `preferences.md` § Skill shape & language | § Skill kind + § Post-write user brief + § Description: when to load |
 | `sync-on-update.md` § Resident + § Companion sync | § Agent-specific spec file + § Synchronize companion files |
-| sibling `jeffrey-agent-workflow-skill/SKILL.md` § Updating skills + § Layout | § Spoken names + § Experience records |
+| sibling `jeffrey-agent-workflow-skill` `references/configuration-updates.md` § Updating skills + `references/startup-and-layout.md` § Layout | § Spoken names + § Experience records |
 | sibling `jeffrey-agent-workflow-skill/AGENTS.md` + skills-root `AGENTS.md` | whole file (authoring pointer) |
 | sibling `jeffrey-agent-toolbox-skill/SKILL.md` + `memory/android-host.md` | § Experience records |
 | sibling `jeffrey-agent-config-skill/references/hub-norms.md` | § Thin hub + § Prefer static skill assets |
@@ -87,7 +87,7 @@ Records **who references each tracked file** and whether the reference is to the
 | sibling `jeffrey-video-edit-skill/references/update-loop.md`, `jeffrey-human-like-skill/references/update-loop.md` | § Experience records + § Skill kind |
 | `examples/three-layer-layout.md` | § Three layers |
 | `examples/agent-snippet.md` | § Prefer static skill assets |
-| **Cites:** `common.md`; `agent-check.md`; `sync-on-update.md`; `cross-reference.md`; `hub-norms.md`; `content-boundaries.md`; `examples/*`; sibling `jeffrey-agent-workflow-skill/references/repo-exploration.md` + `SKILL.md` § Git workflow | pointer |
+| **Cites:** `common.md`; `agent-check.md`; `sync-on-update.md`; `cross-reference.md`; `hub-norms.md`; `content-boundaries.md`; `examples/*`; `references/repo-exploration.md` + sibling `jeffrey-agent-workflow-skill` `references/git-workflow.md` § Git workflow | pointer |
 
 ### plugin-norms.md
 | Referenced by | Scope |
@@ -104,7 +104,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `agent-check.md` § Covered content + § Domains | whole file |
 | `content-boundaries.md` § Skill placement | whole file (project-side check) |
 | `rule-norms.md` § User-level AGENTS.md | whole file (project home) |
-| **Cites:** sibling `jeffrey-agent-workflow-skill/references/project-rules.md` + `SKILL.md` § Projects; `common.md`; `content-boundaries.md`; `rule-norms.md` § Which home; `skill-authoring.md` | pointer |
+| **Cites:** `references/project-rules.md` + sibling `jeffrey-agent-workflow-skill` `references/startup-and-layout.md` § Projects; `common.md`; `content-boundaries.md`; `rule-norms.md` § Which home; `skill-authoring.md` | pointer |
 
 ### rule-norms.md
 | Referenced by | Scope |
@@ -114,7 +114,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `agent-check.md` § Covered content + § Domains | whole file |
 | `content-boundaries.md` § Where agent-specific content lives + § Judging agent-specific content | § Which home |
 | `project-norms.md` § Agent-specific rule format | § Which home |
-| **Cites:** `content-boundaries.md`; `common.md`; `skill-authoring.md` § Agent-specific spec file; `project-norms.md`; sibling `jeffrey-agent-workflow-skill/references/project-rules.md` § 3 | pointer |
+| **Cites:** `content-boundaries.md`; `common.md`; `skill-authoring.md` § Agent-specific spec file; `project-norms.md`; `references/project-rules.md` § 3 | pointer |
 
 ### memory-norms.md
 | Referenced by | Scope |
@@ -156,6 +156,29 @@ Records **who references each tracked file** and whether the reference is to the
 | sibling `jeffrey-agent-workflow-skill/references/corrections.md` § De-prose audit (trigger + pointer) | whole file |
 | **Cites:** sibling `jeffrey-agent-workflow-skill/references/corrections.md` § Fix at the highest level that works (the enforcement levels) | pointer |
 
+### project-rules.md
+| Referenced by | Scope |
+|---------------|-------|
+| `SKILL.md` Route「Common」+ project-rule authoring rows | whole file |
+| `content-boundaries.md` § Rule vs Skill triage + § Rule creation workflow | § Rule vs Skill triage / § 1.1.1 / § 3 / § Constraints |
+| `common.md` § Body writing | § 3 |
+| `project-norms.md` header + § When to write project AGENTS.md + § Governance files + § Check list + § Must | Whole file / § 1.0 / § 1.1.1 / § 2–3 |
+| `rule-norms.md` header + § Check list | § 3 |
+| `hub-norms.md` File index | whole file |
+| `examples/agent-adapter.md` + `examples/project-rule-bootstrap.mdc` | Templates |
+| sibling `jeffrey-agent-workflow-skill` `references/tier-models.md` § Not configured here (writer model, § 8.5) | § 8.5 |
+| **Cites:** `references/content-boundaries.md` § Rule vs Skill triage; `references/rule-norms.md` § Which home; `references/common.md` § Positive / negative norms; sibling `jeffrey-agent-workflow-skill/references/git-workflow.md` § Git workflow; sibling `jeffrey-agent-workflow-skill/references/tier-models.md` § Not configured here; `repo-exploration.md`; `../examples/agent-adapter.md`; `../examples/project-rule-bootstrap.mdc` | Pointer |
+
+### repo-exploration.md
+| Referenced by | Scope |
+|---------------|-------|
+| `SKILL.md` Route「Common」+ large-repo rows | whole file |
+| `skill-authoring.md` header + § Exploration checklist (large repos) | whole file |
+| `references/project-rules.md` § 2.1 + § 11 (templates table) | whole file |
+| `examples/agent-snippet.md` § Workflow | pointer |
+| sibling `jeffrey-agent-workflow-skill/SKILL.md` § Situations (large repo row) | whole file |
+| **Cites:** none in-repo | — |
+
 ## scripts/
 
 ### run_agent_check.py
@@ -181,7 +204,17 @@ Records **who references each tracked file** and whether the reference is to the
 |---------------|------|
 | `hub-norms.md` File index | whole file |
 | `skill-authoring.md` § Thin hub (Reference layout line) | whole file |
-| **Cites:** `skill-authoring.md` § Prefer static; `common.md` § Body writing; sibling `jeffrey-agent-workflow-skill/references/repo-exploration.md` | pointer |
+| **Cites:** `skill-authoring.md` § Prefer static; `common.md` § Body writing; `references/repo-exploration.md` | pointer |
+
+### agent-adapter.md
+| Referenced by | Scope |
+|---------------|-------|
+| `references/project-rules.md` § 1.2, § 4, § 8, § 10.2, § 11 (adapter steps + templates table + DoD) | whole file |
+
+### project-rule-bootstrap.mdc
+| Referenced by | Scope |
+|---------------|-------|
+| `references/project-rules.md` § 11 (templates table) | whole file |
 
 ## kind.txt
 | Referenced by | Scope |

@@ -4,7 +4,7 @@ Layout of a skill folder: `examples/three-layer-layout.md`. This file only shows
 
 ## Workflow (example)
 
-1. Read user-provided `src/…` and `docs/…`; on large trees use scoped file-search / file-read tools (`jeffrey-agent-workflow-skill/references/repo-exploration.md`).
+1. Read user-provided `src/…` and `docs/…`; on large trees use scoped file-search / file-read tools (`repo-exploration.md`).
 2. Search the repo for key symbols; confirm signatures and call sites.
 3. Write steps only from files you read; list questions if missing.
 
