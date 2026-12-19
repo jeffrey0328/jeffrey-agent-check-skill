@@ -4,7 +4,7 @@ Single dispatcher for placement decisions: which of the four homes a recordable 
 
 Four homes: **Skill**, **user-level AGENTS.md** (agent config home), **project rules** (project `AGENTS.md` / `.agents/` / `.mdc`), **auto-memory** (user scope and project scope — 记忆 and Memory are this one mechanism, two scopes).
 
-**读法:** § Decision tree for which home; § Rule vs Skill triage + § Rule creation workflow for behavior guidance; § Judging agent-specific content for shared-vs-app ownership; § Precedence for conflicts.
+**读法:** § Decision tree for which home; § Rule vs Skill triage + § Rule creation workflow for behavior guidance; § Skill placement for global vs in-project; § Judging agent-specific content for shared-vs-app ownership; § Precedence for conflicts.
 
 ## Decision tree (apply in order, stop at the first match)
 
@@ -13,7 +13,7 @@ Four homes: **Skill**, **user-level AGENTS.md** (agent config home), **project r
    - About the user (role, decision tendency, language habit, preference stated as fact) or an external-resource pointer → auto-memory **user scope**; decision/language facts go to the single-home profile `user-decision-language-profile`.
    - A project fact not derivable from code or git (decision, owner, absolute deadline) → auto-memory **project scope**.
 3. **A directive — how the agent must act?**
-   - Applies only inside one project → project `AGENTS.md` / `.agents/` (`jeffrey-agent-workflow-skill/references/project-rules.md`).
+   - Applies only inside one project → project `AGENTS.md` / `.agents/` (`references/project-rules.md`).
    - One agent app only → that app's config repo, or the owning skill's `<agent>/main` spec (`rule-norms.md` § Which home).
    - Every session must follow it, whatever the task → user-level `AGENTS.md`; this is its only entry condition, at most 10 lines in total.
    - Needed only in one kind of situation or task (including work on the agent config home: sync, plugin inventory, machine setup) → the owning skill, whose description is the trigger; shared operating rules → `jeffrey-agent-workflow-skill`. Rule-vs-Skill triage and the user's confirmation come first (§ Rule vs Skill triage below).
@@ -37,14 +37,14 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 | **Examples** | Naming, error-handling, path-scoped plugin norms | PR workflow, migrations, domain codegen |
 | **Analogy** | Traffic rules | Driving tutorial |
 
-**Heuristic**: A **few bullets** (&lt; 10 lines) that apply repo-wide → **inline in `AGENTS.md`**. Same length but **one directory only**, or **≥ 10 lines** → satellite **`.md` anywhere** + AGENTS pointer with **trigger** — no fixed `docs/` layout; **`.mdc` only** for globs/alwaysApply. **Steps / deep workflow** → **Skill**. Details: `jeffrey-agent-workflow-skill/references/project-rules.md` §1.1.1.
+**Heuristic**: A **few bullets** (&lt; 10 lines) that apply repo-wide → **inline in `AGENTS.md`**. Same length but **one directory only**, or **≥ 10 lines** → satellite **`.md` anywhere** + AGENTS pointer with **trigger** — no fixed `docs/` layout; **`.mdc` only** for globs/alwaysApply. **Steps / deep workflow** → **Skill**. Details: `references/project-rules.md` §1.1.1.
 
 **Core tests when skill-vs-rule is ambiguous (2026-11-22):**
 
 1. **Existing accumulation**: is there already a skill on this topic, with many entries accumulated in it? Yes → iterate that skill in place; do not spawn a parallel rule beside it.
 2. **Step-writability**: can the content be written as step-by-step execution steps? Yes → skill (a procedure). No — it stays a declarative constraint that cannot be turned into steps → rule.
 
-**Writing norms (Skills and Rules):** prefer affirmative Must; Must not only when it **contains/overlaps** a Must — `skill-authoring.md` § Positive / negative norms.
+**Writing norms (Skills and Rules):** prefer affirmative Must; Must not only when it **contains/overlaps** a Must — `references/common.md` § Body writing.
 
 ### Triage and confirmation workflow
 
@@ -55,6 +55,23 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
    - **Rule** → § Rule creation workflow below.
    - **Skill** → `skill-authoring.md`.
 
+## Skill placement (global or in-project)
+
+A skill lives either in the current agent app's default skills path (**global**) or in a project's skills path (**in-project**). Decide before creating; the same content never keeps two copies.
+
+| Test | → Global | → In-project |
+|------|----------|--------------|
+| Who needs it | More than one project, or the user's own operating workflow | Only this project, and both the people and the agents working in it |
+| Travels with | The user's config / skills fleet | The project repository |
+| Naming | One `jeffrey-<function>-skill` id: folder = frontmatter `name` = origin repo (`skill-authoring.md` § Global skill id) | Out of the global id rule; the project's own naming applies |
+| Companions and shape | Required | Required — same common norms |
+
+**Must:** place a skill in the project when its content only makes sense inside that project and ships with it; place it globally when another project or session would reuse it. When genuinely unsure, ask the user on a card.
+
+**Must not:** keep one skill in both homes, or copy a global skill into a project to adapt it. *(← Must: one home — choose one placement; adapt in place)*
+
+In-project skills still follow `references/common.md` and `references/skill-authoring.md` for shape, companions and trigger description; only the global id rule is out of scope. The project-side check is `references/project-norms.md`.
+
 ## Rule creation workflow
 
 **A. Gather requirements**
@@ -63,7 +80,7 @@ When the user asks to create behavior guidance, **triage first**. Do **not** ass
 2. Scope: repo-wide vs one directory / file type?  
 3. Length estimate (&lt; 10 lines vs longer)
 
-**B. Place** per `jeffrey-agent-workflow-skill/references/project-rules.md` §1.1.1 — the inline-vs-satellite gate (short repo-wide bullets inline in `AGENTS.md`; otherwise a satellite `.md` + an `AGENTS.md` pointer stating trigger + path + how to read; `.mdc` only for globs/alwaysApply).
+**B. Place** per `references/project-rules.md` §1.1.1 — the inline-vs-satellite gate (short repo-wide bullets inline in `AGENTS.md`; otherwise a satellite `.md` + an `AGENTS.md` pointer stating trigger + path + how to read; `.mdc` only for globs/alwaysApply).
 
 **C. Format.** The `.mdc` template and frontmatter field table are `project-rules.md` §3 (Rule file format) + § Frontmatter; folder `.md` is fine when it fits better. Follow that home.
 
@@ -89,7 +106,7 @@ A passage is **shared** when it is written app-agnostically ("the current agent 
 
 **Litmus when unclear**: could another agent app follow this passage as-is, substituting nothing but its own name and paths for `<agent>`-style placeholders? Yes → shared. Only the current app can → current app. Only another app can → another app's.
 
-**Dispatch-target naming is not host naming (2026-11-24).** A passage naming an external CLI as the *target* of a shell dispatch (its commands, launcher/config paths, its model keys) is shared when any agent app can run it as-is — ownership tests 1 and 5 name the *host* app, not the dispatched tool. The naming exemption: `skill-authoring.md` § Agent-app names (external CLI dispatch targets).
+**Dispatch-target naming is not host naming (2026-11-24).** A passage naming an external CLI as the *target* of a shell dispatch (its commands, launcher/config paths, its model keys) is shared when any agent app can run it as-is — ownership tests 1 and 5 name the *host* app, not the dispatched tool. The naming exemption: `references/common.md` § Agent-app names (external CLI dispatch targets).
 
 **Act on the judgment**:
 

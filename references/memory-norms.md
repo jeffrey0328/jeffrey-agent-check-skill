@@ -30,7 +30,7 @@ Auto-memory (user scope and project scope) is written and read per the current a
 | Secrets / machine values | None in synced memory content |
 | Write consent | Every entry written this turn has the user's agreement on a card from before the write |
 | Scope | User-scope facts in user memory; project facts in project memory; no cross-scope duplication |
-| Person names | No person's name in an entry, its title or its file name; the person is "the user" (「用户」); identifiers that already carry a name (a skill id, a repository name, a URL) are exempt — `skill-authoring.md` § Person names |
+| Person names | No person's name in an entry, its title or its file name; the person is "the user" (「用户」); identifiers that already carry a name (a skill id, a repository name, a URL) are exempt — `references/common.md` § Wording |
 
 Quick check (before use): the entry’s factual claims verified against current state; index link resolves.
 
