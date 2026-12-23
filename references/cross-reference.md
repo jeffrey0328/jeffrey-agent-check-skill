@@ -95,6 +95,7 @@ Records **who references each tracked file** and whether the reference is to the
 | `SKILL.md` Route「Global / plugin」 | whole file |
 | `hub-norms.md` File index | whole file |
 | `agent-check.md` § Covered content + § Domains | whole file |
+| `preferences.md` § Naming & creation / § Content hygiene | § Structure / § Check list |
 
 ### project-norms.md
 | Referenced by | Scope |
@@ -185,6 +186,7 @@ Records **who references each tracked file** and whether the reference is to the
 | Referenced by | Scope |
 |---------------|------|
 | `agent-check.md` § Flow + § Must | whole file (script-first gate) |
+| `plugin-norms.md` § Check list | plugin package check |
 | `hub-norms.md` File index + § Must | whole file |
 | `preferences.md` § Working style | whole file |
 | `README.md` / `README-EN.md` 功能介绍 + 常见改动 | whole file |
