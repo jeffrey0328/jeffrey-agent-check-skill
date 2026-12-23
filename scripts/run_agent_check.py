@@ -8,6 +8,7 @@ New repeatable checks are added to this file, not re-written as chat-only code.
 Usage:
   python scripts/run_agent_check.py [--depth quick|full] [--agent NAME] [--no-fetch] [--json] [--skills-root PATH] [target ...]
   python scripts/run_agent_check.py --project PATH [--depth quick|full] [--json]
+  python scripts/run_agent_check.py --plugin PATH [--depth quick|full] [--json]
 
 Targets: skill folder names under the skills root, or absolute skill paths.
 No targets = every global skill under the skills root (dirs with SKILL.md).
@@ -574,6 +575,56 @@ def check_project(root: Path, depth: str, skills_root: Path, agent: str | None) 
     return report
 
 
+def check_plugin(root: Path) -> Report:
+    """Check the portable layout and identity of an authored plugin package."""
+    report = Report(root)
+    manifest_path = root / "plugin.json"
+    if not manifest_path.is_file():
+        report.must_fix("plugin-root", "portable plugin.json missing at the plugin directory root", "plugin.json")
+        return report
+
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8-sig"))
+    except (OSError, ValueError) as error:
+        report.must_fix("plugin-manifest", f"cannot read portable manifest: {error}", "plugin.json")
+        return report
+    if not isinstance(manifest, dict):
+        report.must_fix("plugin-manifest", "portable manifest must be a JSON object", "plugin.json")
+        return report
+
+    name = manifest.get("name")
+    if name != root.name:
+        report.must_fix("plugin-id", f"manifest name {name!r} != plugin folder {root.name!r}", "plugin.json")
+    if not isinstance(name, str) or not re.fullmatch(r"(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]{0,62}[a-z0-9])?", name):
+        report.must_fix("plugin-id", f"invalid portable plugin ID: {name!r}", "plugin.json")
+
+    schema = manifest.get("$schema")
+    if not isinstance(schema, str) or not re.fullmatch(r"https://agent-plugins\.org/schemas/[^/]+/plugin\.schema\.json", schema):
+        report.must_fix("plugin-schema", "root manifest must declare the Agent Plugins schema", "plugin.json")
+
+    for overlay in sorted(root.glob(".*-plugin/plugin.json")):
+        relative = overlay.relative_to(root).as_posix()
+        try:
+            data = json.loads(overlay.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError) as error:
+            report.must_fix("plugin-manifest", f"cannot read compatibility manifest: {error}", relative)
+            continue
+        if not isinstance(data, dict) or data.get("name") != name:
+            report.must_fix("plugin-id", f"compatibility manifest must use plugin ID {name!r}", relative)
+
+    mcp_path = root / "mcp.json"
+    if mcp_path.is_file():
+        try:
+            mcp = json.loads(mcp_path.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError) as error:
+            report.must_fix("plugin-mcp", f"cannot read portable MCP config: {error}", "mcp.json")
+        else:
+            expected = schema.replace("/plugin.schema.json", "/mcp.schema.json") if isinstance(schema, str) else None
+            if not isinstance(mcp, dict) or mcp.get("$schema") != expected or not isinstance(mcp.get("mcpServers"), dict):
+                report.must_fix("plugin-mcp", "root MCP config must use the matching Agent Plugins schema and mcpServers object", "mcp.json")
+    return report
+
+
 def main() -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -581,17 +632,19 @@ def main() -> int:
     parser.add_argument("targets", nargs="*", help="skill folder names or absolute paths")
     parser.add_argument("--skills-root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--depth", choices=["quick", "full"], default="quick")
-    parser.add_argument("--project", action="store_true", help="treat targets as project repos")
+    domains = parser.add_mutually_exclusive_group()
+    domains.add_argument("--project", action="store_true", help="treat targets as project repos")
+    domains.add_argument("--plugin", action="store_true", help="treat targets as authored plugin directories")
     parser.add_argument("--agent", default=os.environ.get("AGENT_APP") or None, help="lowercase agent app name (default: AGENT_APP)")
     parser.add_argument("--no-fetch", action="store_true", help="sync check: skip git fetch")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
-    if args.project:
+    if args.project or args.plugin:
         roots = [Path(t).resolve() for t in args.targets]
         if not roots:
-            parser.error("--project needs at least one target path")
-        reports = [check_project(r, args.depth, args.skills_root, args.agent) for r in roots]
+            parser.error("--project or --plugin needs at least one target path")
+        reports = [check_plugin(r) if args.plugin else check_project(r, args.depth, args.skills_root, args.agent) for r in roots]
     else:
         if args.targets:
             roots = []

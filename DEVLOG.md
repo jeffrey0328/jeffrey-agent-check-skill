@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-23 10:16 +08
+- 改了什么：新增插件根目录、目录名与插件 ID 一致、主流 Agent 兼容三项规范；检查脚本增加插件目录与通用清单校验，执行规范与偏好索引同步。
+- 为何：用户要求将刚完成的插件迁移经验固化为后续通用插件原则。
+- 涉及：`references/plugin-norms.md`、`references/preferences.md`、`references/agent-check.md`、`references/cross-reference.md`、`scripts/run_agent_check.py`、`README.md`、`README-EN.md`、`DEVLOG.md`。路由与技能类型不变。
+
 ## 2026-12-18 22:07 +08
 - 改了什么：接收工作流程技能迁来的项目规则编写正文（`references/project-rules.md`，原 §1–11）与两个示例模板（`examples/agent-adapter.md`、`examples/project-rule-bootstrap.mdc`），并接收大仓库探索（`references/repo-exploration.md`）；原来指向工作流程技能的路径改为本技能内路径，总目录路由加一行「项目规则与仓库探索」。关联记录补上三份新文件与两个示例的条目，项目规范、规则规范、公共规范、内容边界和技能编写里的指针同步改为本地节（项目规则的写作模板和完成清单随正文一起进来）。工作流程技能的验收实践未迁来，留在那边的 `references/acceptance.md`。
 - 为何：采纳 Opus 5.5 的工作流程技能优化方案——项目规则的编写规范与检查口径本来就同属规范检查，迁到同一技能后指针本地化，工作流程技能只留工作流程本身。用户要求按方案改完做测试。
@@ -19,6 +24,7 @@
 - 改了什么：在 `references/preferences.md` 的 Working style 里加了一条“一次纠正，整类处理”：用户指出一处问题时，同一原因的其他位置在同一轮一起改掉，用户本来要追问的判断（教训写到哪、还牵连哪些任务和文件、设计里的占位入口有没有负责的任务）自己先做，不等他逐条点名。
 - 为何：用户 2026-12-12 说“你能不能别我说一句你做一点”，当天同一条对话里他连续逐条指出了同一类遗漏（任务台没有按定稿原型全面对齐、没挂回调、设置页被裁掉一行）。
 - 涉及：`references/preferences.md`、`DEVLOG.md`。没有改标题和文件名，不需要同步交叉引用；没有新增可脚本化的检查。
+
 ## 2026-12-12 00:10 +08
 - 改了什么：①体检脚本新增三项检查：更新日志的顺序（标题行必须在最前面、条目按时间从新到旧）；项目检查里新增「模型档位」检查，调用工作流技能里的档位检查脚本，看当前 agent 的各档位模型是否都指定好、当前项目有没有覆盖文件；演进型技能的更新机制检查保留。②技能写作规范里，演进型新增「主动发掘」一节：做完与演进型技能领域有关的事后，主动想一次这次的工作暴露了什么是技能还没有的（重复手动步骤、用户说过的偏好、带原因的失败、值得留的案例、被证明写错或过时的内容），按更新机制放进该技能；会改变技能用途或触发方式的先问用户。③把此前被我写在标题行上方的两条更新日志挪回标题下面。
 - 为何：用户 2026-12-11 要求：项目里要检查各档位模型是否在当前 agent 里指定好、项目有没有覆盖文件；所有演进型技能由我主动发掘能变成技能一部分的内容；每个被指出的错都要想能不能变成脚本检查——更新日志顺序写错就是这样一个错。
@@ -54,16 +60,15 @@
 - 为何：用户要求把所有没进主干的技能按流程合并进主干；本分支比主干落后一条提交且有一处冲突，先把主干合进来再走合并请求。
 - 涉及：`SKILL.md`、`examples/agent-snippet.md`、`references/common.md`、`references/content-boundaries.md`、`references/memory-norms.md`、`references/skill-authoring.md`、`DEVLOG.md`；无 `##` 标题改动，`kind.txt` 不变。
 
-## 2026-12-07 20:12 +08
-- 改了什么：把主干今天新增的去文字审查接进本分支的四模块结构——新增 `references/de-prose-audit.md`；入口路由表在「怎么检查」模块加一行；`references/agent-check.md` 的深度表与跨域检查表加「可强制的文字」和「规则↔强制表」两行；`references/hub-norms.md` 文件索引按模块登记新文件；检查脚本新增「规则↔强制表」检查（来自主干）；主干今天的日志原样并入。
-- 为何：用户要求拉取全局技能更新。本分支停在 12-03 的四模块重组版，主干今天新增的去文字审查与规则强制表检查没有进来；合并时保留本分支结构，把主干内容接进来，主干本身未改。
-- 涉及：`SKILL.md`、`references/agent-check.md`、`references/hub-norms.md`、`references/cross-reference.md`、`references/de-prose-audit.md`（新）、`scripts/run_agent_check.py`、`README.md`、`README-EN.md`、`DEVLOG.md`；`kind.txt` 未改（仍为底本）。
-
 ## 2026-12-10 11:45 +08
 - 改了什么：新增当前 Agent 专属说明文件 `antigravity-spec.md`（写明全局技能与配置发现路径、插件与 MCP 目录、工作区规则与技能路径、`SKILL.md` frontmatter 与按需加载方式、Windows 下 `run_agent_check.py` 调用方式、内置子代理类型及通用术语映射表）；在 `SKILL.md` 末尾补齐 `<agent>-spec.md` 索引行；并将共用文件中的 `AskQuestion`、`Read / Grep`、`Glob / Grep / Read`、`Default-Read` 改为通用描述。
 - 为何：用户要求按当前 Agent 规范完成适配，并将共用文件中的专属术语改为通用描述、专属术语写入 `antigravity-spec.md`。
 - 涉及：`antigravity-spec.md`（新）、`SKILL.md`、`references/content-boundaries.md`、`references/memory-norms.md`、`references/skill-authoring.md`、`examples/agent-snippet.md`、`DEVLOG.md`；人类自述页与关联记录未涉及能力或引用变化，未改。
 
+## 2026-12-07 20:12 +08
+- 改了什么：把主干今天新增的去文字审查接进本分支的四模块结构——新增 `references/de-prose-audit.md`；入口路由表在「怎么检查」模块加一行；`references/agent-check.md` 的深度表与跨域检查表加「可强制的文字」和「规则↔强制表」两行；`references/hub-norms.md` 文件索引按模块登记新文件；检查脚本新增「规则↔强制表」检查（来自主干）；主干今天的日志原样并入。
+- 为何：用户要求拉取全局技能更新。本分支停在 12-03 的四模块重组版，主干今天新增的去文字审查与规则强制表检查没有进来；合并时保留本分支结构，把主干内容接进来，主干本身未改。
+- 涉及：`SKILL.md`、`references/agent-check.md`、`references/hub-norms.md`、`references/cross-reference.md`、`references/de-prose-audit.md`（新）、`scripts/run_agent_check.py`、`README.md`、`README-EN.md`、`DEVLOG.md`；`kind.txt` 未改（仍为底本）。
 
 ## 2026-12-07 13:40 +08
 - 改了什么：新增 `references/de-prose-audit.md`——给代理看的文字逐条主张分三类（复述代码的删、可机械强制的变成类型／检查／测试并把原文删干净、不可约的判断留下且写短），留下的文字要在真实任务上挣到位置（预先登记去留标准、几种条件各跑几次、只评盲化的差异和产物、评审用另一家厂商的模型），运营／运行时／安全类规则在真正有强制代码并验证通过前不许删；路由表、检查门（深度与跨域表）、枢纽规范文件索引、关联记录、两份 README 同步。检查脚本新增「规则↔强制表」检查：项目 `AGENTS.md` 全查时认表头（规则＋强制，中英文都认），没有表算待判断，强制栏空算必须修，写了「没有机制」的算待判断；快查不跑这一项。
@@ -265,4 +270,3 @@
 - 改了什么：新增 skill 必备配套「全中文更新日志」规范。`references/skill-authoring.md`：§ File roles 加 `DEVLOG.md` 行；新增 § Update log（根目录、全中文、最新在前、每条 改了什么/为何/涉及、每次实质更新一条、缺失或非中文两档均 must-fix、旧外文条目就地翻译）；§ Language 表加 `DEVLOG.md` 中文行；§ Synchronize companion files、§ Post-write user brief、§ Prefer static 同步。`references/hub-norms.md`：File index 加行、Human entry 段、配套必备条、语言条、DoD 同步。`references/agent-check.md` Quick 档语言口径与 § Flow 脚本描述同步。`references/preferences.md` skill 形态语言条同步。`references/sync-on-update.md` 配套表加 `DEVLOG.md` 行。`scripts/run_agent_check.py`：`check_skill` 加 DEVLOG 存在与中文检查，英文语言循环豁免 `DEVLOG.md`。本 skill 补建本文件；`jeffrey-agent-config-skill`、`jeffrey-repo-sync-skill` 补建种子日志；`jeffrey-agent-workflow-skill` 英文日志就地转中文并补记当日更新。
 - 为何：用户 2026-11-21：skill 除了中文 README.md 其余全英文（README 中英对仍强制必备，经卡片确认维持现状），并再加一个全中文的更新日志。
 - 涉及：`references/skill-authoring.md`、`references/hub-norms.md`、`references/agent-check.md`、`references/preferences.md`、`references/sync-on-update.md`、`references/cross-reference.md`、`scripts/run_agent_check.py`、两份 README、`DEVLOG.md`（新建）；舰队其余 skill 的 DEVLOG 补齐与检查另记。
-
