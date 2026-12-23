@@ -7,6 +7,7 @@ The second half of the check standard (the first half is the current agent app�
 ## Naming & creation
 
 - Global skill id and prefixed-name proposal: `skill-authoring.md` § Global skill id.
+- Plugin package root, one matching directory/manifest ID, and mainstream agent compatibility: `plugin-norms.md` § Structure and § Check list.
 - Before creating any skill files: confirm the exact name, then ask whether to create a git repo and whether private or public. Never infer a default from silence or from a previous skill.
 - Rule vs Skill triage and confirmation: `content-boundaries.md` § Rule vs Skill triage.
 
@@ -34,7 +35,7 @@ The second half of the check standard (the first half is the current agent app�
 ## Content hygiene
 
 - Machine-local values in committed content: `agent-check.md` (machine-local values check row).
-- MCP config travels as sanitized `*.example.json` snippets only; never commit auth files or API keys.
+- User-specific MCP config travels as sanitized `*.example.json` snippets; bundled portable MCP declarations follow `plugin-norms.md` § Structure.
 - Plugins: only the sanitized lock inventory travels; install output and per-machine runtime state never get committed.
 
 ## Product & UI taste

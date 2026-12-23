@@ -1,5 +1,10 @@
 # DEVLOG
 
+## 2026-12-23 10:16 +08
+- 改了什么：新增插件根目录、目录名与插件 ID 一致、主流 Agent 兼容三项规范；检查脚本增加插件目录与通用清单校验，执行规范与偏好索引同步。
+- 为何：用户要求将刚完成的插件迁移经验固化为后续通用插件原则。
+- 涉及：`references/plugin-norms.md`、`references/preferences.md`、`references/agent-check.md`、`references/cross-reference.md`、`scripts/run_agent_check.py`、`README.md`、`README-EN.md`、`DEVLOG.md`。路由与技能类型不变。
+
 ## 2026-12-18 22:07 +08
 - 改了什么：接收工作流程技能迁来的项目规则编写正文（`references/project-rules.md`，原 §1–11）与两个示例模板（`examples/agent-adapter.md`、`examples/project-rule-bootstrap.mdc`），并接收大仓库探索（`references/repo-exploration.md`）；原来指向工作流程技能的路径改为本技能内路径，总目录路由加一行「项目规则与仓库探索」。关联记录补上三份新文件与两个示例的条目，项目规范、规则规范、公共规范、内容边界和技能编写里的指针同步改为本地节（项目规则的写作模板和完成清单随正文一起进来）。工作流程技能的验收实践未迁来，留在那边的 `references/acceptance.md`。
 - 为何：采纳 Opus 5.5 的工作流程技能优化方案——项目规则的编写规范与检查口径本来就同属规范检查，迁到同一技能后指针本地化，工作流程技能只留工作流程本身。用户要求按方案改完做测试。
