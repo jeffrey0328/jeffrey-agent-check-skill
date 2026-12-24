@@ -38,7 +38,7 @@ Records **who references each tracked file** and whether the reference is to the
 | sibling `jeffrey-agent-workflow-skill/references/external-cli-dispatch.md` (intro) | § Agent-app names (dispatch-target exemption) |
 | sibling `jeffrey-agent-workflow-skill` `references/configuration-updates.md` § Updating skills + `AGENTS.md` | § File language / § Wording / § Body writing |
 | sibling `jeffrey-agent-config-skill/references/hub-norms.md` | § Agent-app names / § Positive / negative norms |
-| **Cites:** `skill-authoring.md` § README / § Install prompt / § Spoken names / § Agent-specific spec file / § Thin hub / § Exploration checklist; `content-boundaries.md`; `agent-check.md` § Depth / § Cross-domain; `references/project-rules.md` § Writing norms; sibling `jeffrey-agent-workflow-skill` `references/startup-and-layout.md` § Projects, `references/git-workflow.md` § Privacy in committed content, `references/configuration-updates.md` § Updating skills, `references/external-cli-dispatch.md`; sibling `jeffrey-design-taste-skill` | pointer |
+| **Cites:** `skill-authoring.md` § README / § Install prompt / § Spoken names / § Agent-specific spec file / § Thin hub / § Exploration checklist; `content-boundaries.md`; `agent-check.md` § Depth / § Cross-domain; `references/project-rules.md` § Writing norms; sibling `jeffrey-agent-workflow-skill` `references/startup-and-layout.md` § Projects, `references/git-workflow.md` § Privacy in committed content, `references/configuration-updates.md` § Updating skills, `references/external-cli-dispatch.md`; sibling `jeffrey-product-design-skill` | pointer |
 
 ### content-boundaries.md
 | Referenced by | Scope |
