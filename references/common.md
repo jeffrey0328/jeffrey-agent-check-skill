@@ -116,7 +116,7 @@ Judge each place yourself: does it need a judgment that depends on the actual si
 
 Examples follow principles: write the principle first, and add a concrete case only after the same failure has repeated despite it, taken from a real record, never invented. An empty case index satisfies the layer until then.
 
-Authoring / update check (judged by a person, not scriptable; belongs with the `review` findings): apply it while writing each section, not only when the check runs, because the script cannot catch it. Flag, for the user's decision, a judgment place that prescribes the method or carries a ready-made answer, and a fixed place written vaguely. Reference for wording that passes: sibling `jeffrey-design-taste-skill` (a firm flow, a concrete precedence order, no style templates).
+Authoring / update check (judged by a person, not scriptable; belongs with the `review` findings): apply it while writing each section, not only when the check runs, because the script cannot catch it. Flag, for the user's decision, a judgment place that prescribes the method or carries a ready-made answer, and a fixed place written vaguely. Reference for wording that passes: sibling `jeffrey-product-design-skill` (a firm flow, a concrete precedence order, no style templates).
 
 ### Partial read
 
